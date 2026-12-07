@@ -23,6 +23,8 @@ const docsByGithub: Record<string, string> = {
   "https://github.com/ritvikindupuri/Chaff": "/docs/chaff.pdf",
   "https://github.com/ritvikindupuri/BotJail": "/docs/botjail.pdf",
   "https://github.com/ritvikindupuri/LiveCVE": "https://github.com/ritvikindupuri/LiveCVE/blob/main/docs/TECHNICAL.md",
+  "https://github.com/ritvikindupuri/ShellReach": "https://github.com/ritvikindupuri/ShellReach/blob/main/docs/TECHNICAL.md",
+  "https://github.com/ritvikindupuri/DigestWatch": "https://github.com/ritvikindupuri/DigestWatch/blob/main/docs/DEMO-REPORT.md",
 };
 
 export function docUrlForGithub(url?: string | null): string | undefined {
