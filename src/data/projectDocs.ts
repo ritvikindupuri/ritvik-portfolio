@@ -25,9 +25,12 @@ const docsByGithub: Record<string, string> = {
   "https://github.com/ritvikindupuri/assumebound": "/docs/assumebound.pdf",
   "https://github.com/ritvikindupuri/Chaff": "/docs/chaff.pdf",
   "https://github.com/ritvikindupuri/BotJail": "/docs/botjail.pdf",
-  "https://github.com/ritvikindupuri/LiveCVE": "https://github.com/ritvikindupuri/LiveCVE/blob/main/docs/TECHNICAL.md",
-  "https://github.com/ritvikindupuri/ShellReach": "https://github.com/ritvikindupuri/ShellReach/blob/main/docs/TECHNICAL.md",
-  "https://github.com/ritvikindupuri/DigestWatch": "https://github.com/ritvikindupuri/DigestWatch/blob/main/docs/DEMO-REPORT.md",
+  "https://github.com/ritvikindupuri/LiveCVE": "/docs/livecve.pdf",
+  "https://github.com/ritvikindupuri/ShellReach": "/docs/shellreach.pdf",
+  "https://github.com/ritvikindupuri/DigestWatch": "/docs/digestwatch.pdf",
+  "https://github.com/ritvikindupuri/FalcoMCP": "/docs/falco-triage.pdf",
+  "https://github.com/ritvikindupuri/Deflectra-WAF": "/docs/deflectra.pdf",
+  "https://github.com/ritvikindupuri/grok-bot-aws-attack-path-team": "/docs/aws-attack-paths.pdf",
 };
 
 export function docUrlForGithub(url?: string | null): string | undefined {
