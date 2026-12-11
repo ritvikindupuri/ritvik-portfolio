@@ -19,7 +19,7 @@ The site is hosted on Cloudflare Pages. Page content and resume files are loaded
 ## Key Features
 
 - **Portfolio content.** About, skills, experience, certifications, and a resume that can be viewed or downloaded. This material is loaded from the content database and file storage.
-- **Projects.** Featured work plus boards for Security Engineering, Cloud Security, Container and Kubernetes Security, and AI and Cybersecurity, with links to GitHub and project documentation.
+- **Projects.** Featured work plus boards for Security Engineering, Cloud Security & Reliability, Container and Kubernetes Security, and AI and Cybersecurity, with links to GitHub and project documentation.
 - **Agentic Security Systems.** A showcase of agent-based security projects, including descriptions, feature lists, and architecture views.
 - **Security Tools.** Shipped tools that can be tried or installed, including AgentPot and related skills.
 - **Technical documentation.** Featured write-ups that open as PDFs in a new tab.

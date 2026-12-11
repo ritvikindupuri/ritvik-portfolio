@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 
 export const PROJECT_CATEGORIES = [
   { id: "security", label: "Security Engineering" },
-  { id: "cloud", label: "Cloud Security" },
+  { id: "cloud", label: "Cloud Security & Reliability" },
   { id: "devsecops", label: "Container & Kubernetes Security" },
   { id: "ai", label: "AI & Cybersecurity" },
 ];
@@ -320,7 +320,7 @@ export const Projects = () => {
                   className="flex items-center gap-3 data-[state=active]:bg-primary/20 data-[state=active]:text-primary data-[state=active]:shadow-lg transition-all py-3 md:py-4 px-5 md:px-6 rounded-xl hover:bg-primary/10 border border-transparent data-[state=active]:border-primary/40"
                 >
                   <Cloud className="w-5 h-5 flex-shrink-0" />
-                  <span className="text-sm font-semibold">Cloud Security Projects</span>
+                  <span className="text-sm font-semibold">Cloud Security & Reliability</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="devsecops"
