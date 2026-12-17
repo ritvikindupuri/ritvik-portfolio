@@ -32,6 +32,7 @@ const docsByGithub: Record<string, string> = {
   "https://github.com/ritvikindupuri/Deflectra-WAF": "/docs/deflectra.pdf",
   "https://github.com/ritvikindupuri/grok-bot-aws-attack-path-team": "/docs/aws-attack-paths.pdf",
   "https://github.com/ritvikindupuri/EgressGate": "/docs/egressgate.pdf",
+  "https://github.com/ritvikindupuri/ForkGuard": "/docs/forkguard.pdf",
 };
 
 export function docUrlForGithub(url?: string | null): string | undefined {
