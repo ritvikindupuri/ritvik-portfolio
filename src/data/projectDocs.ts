@@ -33,6 +33,10 @@ const docsByGithub: Record<string, string> = {
   "https://github.com/ritvikindupuri/grok-bot-aws-attack-path-team": "/docs/aws-attack-paths.pdf",
   "https://github.com/ritvikindupuri/EgressGate": "/docs/egressgate.pdf",
   "https://github.com/ritvikindupuri/ForkGuard": "/docs/forkguard.pdf",
+  "https://github.com/ritvikindupuri/RuleProof": "/docs/ruleproof.pdf",
+  "https://github.com/ritvikindupuri/Wireshark_MCP": "/docs/wireshark-mcp.pdf",
+  "https://github.com/ritvikindupuri/PacketSentry": "/docs/packetsentry.pdf",
+  "https://github.com/ritvikindupuri/PULSE-ML": "/docs/pulse.pdf",
 };
 
 export function docUrlForGithub(url?: string | null): string | undefined {
