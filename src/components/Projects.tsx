@@ -4,12 +4,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useVisitorTracker } from "@/components/VisitorTrackerProvider";
 import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
-import { Brain, Cloud, Container, ExternalLink, FileText, Github, Shield, Target } from "lucide-react";
+import { Brain, Cloud, Container, ExternalLink, FileText, Github, Network, Shield, Target } from "lucide-react";
 import { docUrlForGithub } from "@/data/projectDocs";
 import { useEffect, useState } from "react";
 
 export const PROJECT_CATEGORIES = [
   { id: "security", label: "Security Engineering" },
+  { id: "network", label: "Network Security" },
   { id: "cloud", label: "Cloud Security & Reliability" },
   { id: "devsecops", label: "Container & Kubernetes Security" },
   { id: "ai", label: "AI & Cybersecurity" },
@@ -221,6 +222,7 @@ const initialProjects: Record<string, Project[]> = {
       description: "NLP-based system for analyzing security threat reports",
     },
   ],
+  network: [],
 };
 
 export const Projects = () => {
@@ -247,6 +249,7 @@ export const Projects = () => {
     if (data && data.length > 0) {
       const categorizedProjects: Record<string, Project[]> = {
         security: [],
+        network: [],
         cloud: [],
         devsecops: [],
         ai: [],
@@ -269,6 +272,12 @@ export const Projects = () => {
         const rawCategory = (project.category || "security").toLowerCase().trim();
         if (rawCategory === "security") {
           categorizedProjects.security.push(proj);
+        } else if (
+          rawCategory === "network" ||
+          rawCategory === "network-security" ||
+          rawCategory === "network security"
+        ) {
+          categorizedProjects.network.push(proj);
         } else if (rawCategory === "cloud") {
           categorizedProjects.cloud.push(proj);
         } else if (
@@ -314,6 +323,13 @@ export const Projects = () => {
                 >
                   <Shield className="w-5 h-5 flex-shrink-0" />
                   <span className="text-sm font-semibold">Security Engineering Projects</span>
+                </TabsTrigger>
+                <TabsTrigger
+                  value="network"
+                  className="flex items-center gap-3 data-[state=active]:bg-primary/20 data-[state=active]:text-primary data-[state=active]:shadow-lg transition-all py-3 md:py-4 px-5 md:px-6 rounded-xl hover:bg-primary/10 border border-transparent data-[state=active]:border-primary/40"
+                >
+                  <Network className="w-5 h-5 flex-shrink-0" />
+                  <span className="text-sm font-semibold">Network Security</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="cloud"
