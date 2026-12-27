@@ -4,7 +4,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useVisitorTracker } from "@/components/VisitorTrackerProvider";
 import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
-import { Brain, Cloud, Container, ExternalLink, FileText, Github, Network, Shield, Target } from "lucide-react";
+import { Brain, Cloud, Container, ExternalLink, FileText, Github, Network, Play, Shield, Target } from "lucide-react";
+import { DemoPlayerModal } from "@/components/DemoPlayerModal";
+import { demoForGithub, ProjectDemo } from "@/data/projectDemos";
 import { docUrlForGithub } from "@/data/projectDocs";
 import { useEffect, useState } from "react";
 
@@ -31,12 +33,15 @@ interface Project {
 interface SortableProjectProps {
   project: Project;
   onProjectClick: (name: string, url?: string) => void;
+  onWatchDemo: (project: Project, demo: ProjectDemo) => void;
 }
 
-const SortableProject = ({ project, onProjectClick }: SortableProjectProps) => {
+const SortableProject = ({ project, onProjectClick, onWatchDemo }: SortableProjectProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const shouldShowMore = project.description.length > 120;
   const displayDescription = isExpanded ? project.description : project.description.slice(0, 120);
+  const demo = demoForGithub(project.github);
+  const docUrl = docUrlForGithub(project.github);
 
   return (
     <div className="group relative h-full">
@@ -95,9 +100,19 @@ const SortableProject = ({ project, onProjectClick }: SortableProjectProps) => {
             ))}
           </div>
 
-          {/* GitHub and documentation links */}
-          {(project.github || docUrlForGithub(project.github)) && (
+          {/* Demo, GitHub, and documentation links */}
+          {(demo || project.github || docUrl) && (
             <div className="mt-auto space-y-3">
+              {demo && (
+                <button
+                  type="button"
+                  onClick={() => onWatchDemo(project, demo)}
+                  className="inline-flex items-center gap-3 text-primary hover:text-accent transition-colors font-medium text-sm group/link bg-primary/5 hover:bg-primary/10 px-5 py-3 rounded-xl border border-primary/20 hover:border-primary/40"
+                >
+                  <Play className="w-5 h-5" />
+                  <span>Watch Demo</span>
+                </button>
+              )}
               {project.github && (
                 <a
                   href={project.github}
@@ -111,9 +126,9 @@ const SortableProject = ({ project, onProjectClick }: SortableProjectProps) => {
                   <ExternalLink className="w-4 h-4" />
                 </a>
               )}
-              {docUrlForGithub(project.github) && (
+              {docUrl && (
                 <a
-                  href={docUrlForGithub(project.github)}
+                  href={docUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 text-primary hover:text-accent transition-colors font-medium text-sm group/link bg-primary/5 hover:bg-primary/10 px-5 py-3 rounded-xl border border-primary/20 hover:border-primary/40"
@@ -229,6 +244,8 @@ export const Projects = () => {
   const { trackProjectClick } = useVisitorTracker();
   const [activeTab, setActiveTab] = useState("security");
   const [projects, setProjects] = useState(initialProjects);
+  const [activeDemo, setActiveDemo] = useState<{ title: string; demo: ProjectDemo } | null>(null);
+  const [demoOpen, setDemoOpen] = useState(false);
   useEffect(() => {
     fetchProjects();
   }, []);
@@ -386,7 +403,15 @@ export const Projects = () => {
                             },
                           }}
                         >
-                          <SortableProject key={project.id} project={project} onProjectClick={trackProjectClick} />
+                          <SortableProject
+                            key={project.id}
+                            project={project}
+                            onProjectClick={trackProjectClick}
+                            onWatchDemo={(selected, demo) => {
+                              setActiveDemo({ title: selected.title, demo });
+                              setDemoOpen(true);
+                            }}
+                          />
                         </motion.div>
                       ))}
                   </motion.div>
@@ -396,6 +421,12 @@ export const Projects = () => {
           </Tabs>
         </div>
       </div>
+      <DemoPlayerModal
+        open={demoOpen}
+        title={activeDemo?.title ?? "Project"}
+        demo={activeDemo?.demo ?? null}
+        onOpenChange={setDemoOpen}
+      />
     </section>
   );
 };

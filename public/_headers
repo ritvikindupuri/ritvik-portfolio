@@ -17,3 +17,14 @@
 /videos/traceveil-demo.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=86400
+
+/videos/spectra-demo.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=86400
+
+/demos/videos/*
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=86400
+
+/demos/posters/*
+  Cache-Control: public, max-age=86400
