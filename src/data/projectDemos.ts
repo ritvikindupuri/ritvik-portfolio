@@ -20,6 +20,12 @@ interface DemoRecord {
 
 const demoRecords: DemoRecord[] = [
   {
+    slug: "patchgap",
+    githubUrls: ["https://github.com/ritvikindupuri/PatchGap"],
+    poster: "/demos/posters/patchgap.jpg",
+    videoSrc: "/demos/videos/patchgap.mp4",
+  },
+  {
     slug: "domvault",
     githubUrls: ["https://github.com/ritvikindupuri/DOMVault"],
     poster: "/demos/posters/domvault.jpg",
