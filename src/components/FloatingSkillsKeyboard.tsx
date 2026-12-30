@@ -1,6 +1,6 @@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { supabase } from "@/integrations/supabase/client";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 interface Skill {
@@ -10,9 +10,16 @@ interface Skill {
   display_order: number | null;
 }
 
-// Web Audio API for keycap sounds
 const createKeycapSound = () => {
-  const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+  const AudioContextClass = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AudioContextClass) {
+    return {
+      playHover: () => undefined,
+      playClick: () => undefined,
+    };
+  }
+
+  const audioContext = new AudioContextClass();
 
   return {
     playHover: () => {
@@ -62,14 +69,14 @@ interface KeycapProps {
   skill: Skill;
   index: number;
   onClick: () => void;
-  isDragging?: boolean;
+  reduceMotion: boolean;
 }
 
-const Keycap = ({ skill, index, onClick, isDragging }: KeycapProps) => {
+const Keycap = ({ skill, index, onClick, reduceMotion }: KeycapProps) => {
   const hasPlayedHoverSound = useRef(false);
 
   const handleMouseEnter = useCallback(() => {
-    if (!hasPlayedHoverSound.current && !isDragging) {
+    if (!hasPlayedHoverSound.current) {
       hasPlayedHoverSound.current = true;
       try {
         getKeycapSound().playHover();
@@ -77,150 +84,107 @@ const Keycap = ({ skill, index, onClick, isDragging }: KeycapProps) => {
         // Audio context may not be available
       }
     }
-  }, [isDragging]);
+  }, []);
 
   const handleMouseLeave = useCallback(() => {
     hasPlayedHoverSound.current = false;
   }, []);
 
   const handleClick = useCallback(() => {
-    if (isDragging) return;
     try {
       getKeycapSound().playClick();
     } catch {
       // Audio context may not be available
     }
     onClick();
-  }, [onClick, isDragging]);
+  }, [onClick]);
 
   return (
     <TooltipProvider delayDuration={200}>
       <Tooltip>
         <TooltipTrigger asChild>
           <motion.button
+            type="button"
+            aria-label={skill.name}
             onClick={handleClick}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            className="relative focus:outline-none group touch-none"
+            className="group relative touch-none focus:outline-none"
             style={{ transformStyle: "preserve-3d" }}
-            initial={{ opacity: 0, scale: 0.9, y: 0 }}
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.9, y: 0 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{
-              duration: 0.2,
-              delay: index * 0.03,
+              duration: reduceMotion ? 0 : 0.2,
+              delay: reduceMotion ? 0 : index * 0.03,
               y: { type: "spring", stiffness: 400, damping: 15 },
             }}
-            whileHover={{
-              y: -3,
-              transition: { duration: 0.1, ease: "easeOut" },
-            }}
-            whileTap={{
-              y: 8,
-              scale: 0.92,
-              transition: { duration: 0.04, ease: "easeIn" },
-            }}
+            whileHover={reduceMotion ? undefined : { y: -3, transition: { duration: 0.1, ease: "easeOut" } }}
+            whileTap={reduceMotion ? undefined : { y: 6, scale: 0.94, transition: { duration: 0.04, ease: "easeIn" } }}
           >
-            {/* 3D Keycap with real depth */}
-            <div
-              className="relative"
-              style={{
-                transformStyle: "preserve-3d",
-                transform: "translateZ(0px)",
-              }}
-            >
-              {/* Keycap stem/base - bottom layer */}
+            <div className="relative" style={{ transformStyle: "preserve-3d", transform: "translateZ(0px)" }}>
               <div
-                className="absolute inset-0 rounded-md"
+                className="absolute inset-0 rounded-[5px] border border-border"
                 style={{
-                  transform: "translateZ(-14px)",
-                  background: "hsl(230 25% 7%)",
+                  transform: "translateZ(-10px)",
+                  background: "hsl(28 10% 7%)",
                 }}
               />
 
-              {/* Front face */}
               <div
                 className="absolute left-0 right-0"
                 style={{
-                  height: "14px",
+                  height: "10px",
                   bottom: "0",
                   transformOrigin: "bottom",
                   transform: "rotateX(-90deg)",
-                  borderRadius: "0 0 6px 6px",
-                  background: "linear-gradient(to bottom, hsl(230 20% 25%), hsl(230 20% 18%))",
+                  borderRadius: "0 0 5px 5px",
+                  background: "hsl(28 9% 12%)",
+                  borderTop: "1px solid hsl(30 8% 22%)",
                 }}
               />
 
-              {/* Right side face */}
               <div
                 className="absolute top-0 bottom-0"
                 style={{
-                  width: "14px",
+                  width: "10px",
                   right: "0",
                   transformOrigin: "right",
                   transform: "rotateY(90deg)",
-                  borderRadius: "0 6px 6px 0",
-                  background: "linear-gradient(to left, hsl(230 20% 22%), hsl(230 20% 16%))",
+                  borderRadius: "0 5px 5px 0",
+                  background: "hsl(28 8% 11%)",
                 }}
               />
 
-              {/* Left side face */}
               <div
                 className="absolute top-0 bottom-0"
                 style={{
-                  width: "14px",
+                  width: "10px",
                   left: "0",
                   transformOrigin: "left",
                   transform: "rotateY(-90deg)",
-                  borderRadius: "6px 0 0 6px",
-                  background: "linear-gradient(to right, hsl(230 20% 28%), hsl(230 20% 20%))",
+                  borderRadius: "5px 0 0 5px",
+                  background: "hsl(28 9% 14%)",
                 }}
               />
 
-              {/* Back face */}
               <div
                 className="absolute left-0 right-0"
                 style={{
-                  height: "14px",
+                  height: "10px",
                   top: "0",
                   transformOrigin: "top",
                   transform: "rotateX(90deg)",
-                  borderRadius: "6px 6px 0 0",
-                  background: "linear-gradient(to top, hsl(230 20% 20%), hsl(230 20% 16%))",
+                  borderRadius: "5px 5px 0 0",
+                  background: "hsl(28 8% 13%)",
                 }}
               />
 
-              {/* Main keycap top surface */}
-              <div
-                className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-md flex items-center justify-center transition-all duration-100"
-                style={{
-                  transformStyle: "preserve-3d",
-                  background: "linear-gradient(135deg, hsl(230 20% 22%) 0%, hsl(230 20% 16%) 100%)",
-                  boxShadow: "inset 0 1px 0 hsl(230 20% 30%), inset 0 -1px 0 hsl(230 25% 10%)",
-                }}
-              >
-                {/* Top surface highlight */}
-                <div
-                  className="absolute inset-[3px] rounded pointer-events-none"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, hsl(185 100% 50% / 0.08) 0%, transparent 50%, hsl(230 25% 4% / 0.3) 100%)",
-                  }}
-                />
-
-                {/* Inner shadow for concave look */}
-                <div
-                  className="absolute inset-[2px] rounded pointer-events-none"
-                  style={{
-                    boxShadow: "inset 0 3px 6px hsl(230 25% 4% / 0.3), inset 0 -1px 3px hsl(185 100% 50% / 0.1)",
-                  }}
-                />
-
+              <div className="relative flex h-9 w-9 items-center justify-center rounded-[5px] border border-border bg-card transition-colors duration-150 group-hover:border-primary/70 group-focus-visible:border-primary sm:h-11 sm:w-11">
                 {skill.icon ? (
                   <img
                     src={skill.icon}
-                    alt={skill.name}
-                    className="w-7 h-7 sm:w-8 sm:h-8 object-contain relative z-10 opacity-90 group-hover:opacity-100 transition-opacity"
-                    style={{ filter: "drop-shadow(0 1px 2px hsl(230 25% 4% / 0.5))" }}
+                    alt=""
+                    className="relative z-10 h-5 w-5 object-contain opacity-90 transition-opacity group-hover:opacity-100 sm:h-7 sm:w-7"
                     draggable={false}
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
@@ -229,21 +193,14 @@ const Keycap = ({ skill, index, onClick, isDragging }: KeycapProps) => {
                     }}
                   />
                 ) : null}
-                <span
-                  className={`font-bold text-sm relative z-10 ${skill.icon ? "hidden" : ""}`}
-                  style={{ color: "hsl(185 100% 50%)", textShadow: "0 0 8px hsl(185 100% 50% / 0.4)" }}
-                >
+                <span className={`relative z-10 text-[10px] font-medium text-primary sm:text-xs ${skill.icon ? "hidden" : ""}`}>
                   {skill.name.slice(0, 2).toUpperCase()}
                 </span>
               </div>
             </div>
           </motion.button>
         </TooltipTrigger>
-        <TooltipContent
-          side="top"
-          sideOffset={8}
-          className="bg-card/95 backdrop-blur-sm border-accent/30 text-foreground font-medium px-3 py-1.5 z-[200]"
-        >
+        <TooltipContent side="top" sideOffset={8} className="border-border bg-card px-3 py-1.5 text-foreground shadow-none">
           {skill.name}
         </TooltipContent>
       </Tooltip>
@@ -256,13 +213,14 @@ export const FloatingSkillsKeyboard = () => {
   const [loading, setLoading] = useState(true);
   const [hasAnimated, setHasAnimated] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
   const springConfig = { damping: 20, stiffness: 150 };
-  const parallaxRotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [25, 15]), springConfig);
-  const parallaxRotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-15, -5]), springConfig);
+  const parallaxRotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [18, 10]), springConfig);
+  const parallaxRotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-12, -4]), springConfig);
 
   const fetchSecuritySkills = useCallback(async () => {
     const { data, error } = await supabase
@@ -288,11 +246,9 @@ export const FloatingSkillsKeyboard = () => {
   useEffect(() => {
     fetchSecuritySkills();
 
-    // Subscribe to realtime changes on skills table
     const channel = supabase
       .channel("skills-keyboard-realtime")
       .on("postgres_changes", { event: "*", schema: "public", table: "skills" }, () => {
-        // Re-fetch skills on any change
         fetchSecuritySkills();
       })
       .subscribe();
@@ -304,13 +260,14 @@ export const FloatingSkillsKeyboard = () => {
 
   useEffect(() => {
     if (!loading && skills.length > 0 && !hasAnimated) {
-      const timer = setTimeout(() => setHasAnimated(true), 1000);
+      const timer = setTimeout(() => setHasAnimated(true), reduceMotion ? 0 : 1000);
       return () => clearTimeout(timer);
     }
-  }, [loading, skills, hasAnimated]);
+  }, [loading, skills, hasAnimated, reduceMotion]);
 
   useEffect(() => {
-    if (!hasAnimated) return;
+    if (!hasAnimated || reduceMotion) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
     const handleMouseMove = (e: MouseEvent) => {
       const normalizedX = e.clientX / window.innerWidth - 0.5;
@@ -322,105 +279,66 @@ export const FloatingSkillsKeyboard = () => {
 
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY, hasAnimated]);
+  }, [mouseX, mouseY, hasAnimated, reduceMotion]);
 
   const handleKeycapClick = (skillId: string) => {
-    if (false) return;
     const skillsSection = document.getElementById("skills-section");
-    if (skillsSection) {
-      skillsSection.scrollIntoView({ behavior: "smooth" });
+    if (!skillsSection) return;
 
-      setTimeout(() => {
-        const securityTab = document.querySelector('[data-value="security"]') as HTMLElement;
-        if (securityTab) securityTab.click();
-
-        setTimeout(() => {
-          const skillElement = document.querySelector(`[data-skill-id="${skillId}"]`) as HTMLElement;
-          if (skillElement) {
-            skillElement.scrollIntoView({ behavior: "smooth", block: "center" });
-            skillElement.classList.add("ring-2", "ring-primary", "ring-offset-2", "ring-offset-background");
-            setTimeout(() => {
-              skillElement.classList.remove("ring-2", "ring-primary", "ring-offset-2", "ring-offset-background");
-            }, 3000);
-          }
-        }, 300);
-      }, 600);
-    }
+    skillsSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    window.dispatchEvent(new CustomEvent("portfolio:focus-skill", { detail: { skillId } }));
   };
+
   if (loading || skills.length === 0) return null;
 
   const keysPerRow = Math.min(skills.length, 8);
+  const staticTilt = { rotateX: 12, rotateY: -8, rotateZ: 1 };
 
   return (
-    <div ref={containerRef} className="relative pt-4" style={{ perspective: "1200px" }}>
+    <div ref={containerRef} className="relative mx-auto mb-12 w-full max-w-[28rem] pt-2 lg:mx-0 lg:mb-0" style={{ perspective: "1200px" }}>
       <motion.div
         className="relative"
         style={{
           transformStyle: "preserve-3d",
-          rotateX: parallaxRotateX,
-          rotateY: parallaxRotateY,
+          rotateX: reduceMotion ? staticTilt.rotateX : parallaxRotateX,
+          rotateY: reduceMotion ? staticTilt.rotateY : parallaxRotateY,
           rotateZ: 1,
         }}
-        initial={{ opacity: 0, x: 100, rotateY: -25 }}
+        initial={reduceMotion ? false : { opacity: 0, x: 40, rotateY: -18 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{
-          duration: 0.8,
+          duration: reduceMotion ? 0 : 0.7,
           ease: [0.25, 0.46, 0.45, 0.94],
-          delay: 0.3,
+          delay: reduceMotion ? 0 : 0.2,
         }}
       >
-        {/* Keyboard base with depth */}
         <div className="relative" style={{ transformStyle: "preserve-3d" }}>
-          {/* Keyboard shadow on surface */}
           <div
-            className="absolute inset-0 rounded-xl blur-xl"
-            style={{
-              transform: "translateZ(-20px) translateY(15px)",
-              background: "hsl(230 25% 2% / 0.6)",
-            }}
-          />
-
-          {/* Keyboard case bottom */}
-          <div
-            className="absolute inset-0 rounded-xl"
+            className="absolute inset-0 rounded-lg"
             style={{
               transform: "translateZ(-8px)",
-              background: "hsl(230 25% 7%)",
+              background: "hsl(28 10% 7%)",
             }}
           />
 
-          {/* Keyboard case */}
-          <div
-            className="relative p-3 sm:p-4 rounded-xl border shadow-2xl"
-            style={{
-              transformStyle: "preserve-3d",
-              background: "linear-gradient(135deg, hsl(230 20% 14%) 0%, hsl(230 25% 9%) 100%)",
-              borderColor: "hsl(230 20% 20%)",
-            }}
-          >
-            {/* Inner bezel with subtle glow */}
+          <div className="relative rounded-lg border border-border bg-card p-2.5 sm:p-3.5" style={{ transformStyle: "preserve-3d" }}>
             <div
-              className="absolute inset-2 rounded-lg pointer-events-none"
+              className="flex flex-wrap justify-center gap-1.5 sm:gap-2"
               style={{
-                border: "1px solid hsl(185 100% 50% / 0.1)",
-                boxShadow: "inset 0 0 20px hsl(185 100% 50% / 0.03)",
+                transformStyle: "preserve-3d",
+                maxWidth: `${keysPerRow * 52}px`,
               }}
-            />
-
-            {/* Key layout */}
-            {
-              <div
-                className="flex flex-wrap gap-2 sm:gap-2.5 justify-center"
-                style={{
-                  transformStyle: "preserve-3d",
-                  maxWidth: `${keysPerRow * 56}px`,
-                }}
-              >
-                {skills.map((skill, index) => (
-                  <Keycap key={skill.id} skill={skill} index={index} onClick={() => handleKeycapClick(skill.id)} />
-                ))}
-              </div>
-            }
+            >
+              {skills.map((skill, index) => (
+                <Keycap
+                  key={skill.id}
+                  skill={skill}
+                  index={index}
+                  reduceMotion={Boolean(reduceMotion)}
+                  onClick={() => handleKeycapClick(skill.id)}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </motion.div>

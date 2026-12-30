@@ -1,29 +1,32 @@
+import { SectionHeading } from "@/components/SectionHeading";
+import { SiteIcon } from "@/components/SiteIcon";
 import { supabase } from "@/integrations/supabase/client";
-import { motion } from "framer-motion";
-import { Bot, Box, Cloud, Quote } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Bot, Box, Cloud, User } from "lucide-react";
 import { useEffect, useState } from "react";
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export const About = () => {
   const [profileImage, setProfileImage] = useState<string>("");
+  const reduceMotion = useReducedMotion();
   const aboutText =
-    "I am a passionate cybersecurity student at Purdue University, dedicated to protecting digital assets and building secure systems. My journey in cybersecurity is driven by curiosity and a commitment to staying ahead of emerging threats.";
-  const closingText =
-    "I'm constantly learning and applying my knowledge through hands-on projects, from hardening containers and Kubernetes clusters to automating security workflows. My top focus is cloud security and container security, and I want to bring that work to a cybersecurity firm, protecting the cloud and container platforms that modern companies run on. My goal is to make a meaningful impact in safeguarding our digital future.";
+    "I'm a cybersecurity student at Purdue University, and I learn by building: hardening containers and Kubernetes clusters, writing IAM and admission controls, building and evaluating controls for AI agents, and automating security workflows. My first focus is cloud security and container security, and I want to do that work at a cybersecurity firm, on the cloud and container platforms companies run in production.";
   const interests = [
     {
-      icon: "Cloud",
+      icon: Cloud,
       title: "Cloud Security",
       description:
         "Securing cloud infrastructure, implementing IAM policies, and ensuring data protection across distributed systems.",
     },
     {
-      icon: "Bot",
+      icon: Bot,
       title: "AI Agent Security",
       description:
         "Using AI agents in security workflows and securing agents with sandboxes, egress controls, and prompt injection guardrails.",
     },
     {
-      icon: "Box",
+      icon: Box,
       title: "Container Security",
       description:
         "Hardening container images, Kubernetes clusters, and runtimes with least privilege, supply chain checks, and admission controls.",
@@ -48,133 +51,61 @@ export const About = () => {
   };
 
   return (
-    <section className="py-24 px-4 bg-background relative overflow-hidden">
-      {/* Subtle background accents */}
-      <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-primary/5 blur-[120px] rounded-full" />
-      <div className="absolute bottom-0 left-0 w-1/4 h-1/4 bg-accent/5 blur-[100px] rounded-full" />
+    <section className="section-block">
+      <div className="site-shell">
+        <SectionHeading title="About" icon={User} />
 
-      <div className="container mx-auto max-w-6xl relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          viewport={{ once: true }}
-          className="space-y-16"
-        >
-          {/* Header */}
-          <div className="text-center space-y-4">
-            <h2 className="text-4xl md:text-5xl font-bold font-sans text-gradient-cyber">About Me</h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
-          </div>
+        <div className="grid gap-10 lg:grid-cols-[200px_1fr] lg:gap-14">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: reduceMotion ? 0 : 0.5, ease }}
+          >
+            <div className="overflow-hidden border border-border bg-card">
+              {profileImage ? (
+                <img src={profileImage} alt="Ritvik Indupuri" className="aspect-[4/5] w-full object-cover" />
+              ) : (
+                <div className="flex aspect-[4/5] items-center justify-center bg-muted text-2xl text-muted-foreground">
+                  RI
+                </div>
+              )}
+            </div>
+            <p className="mt-3 text-sm text-muted-foreground">Cybersecurity, Purdue University, 2028</p>
+          </motion.div>
 
-          {/* Main Content - Profile + Bio */}
-          <div className="relative">
-            <div className="grid lg:grid-cols-[280px_1fr] gap-10 items-start">
-              {/* Profile Image Card */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : 0.06, ease }}
+          >
+            <p className="leading-relaxed text-muted-foreground">{aboutText}</p>
+          </motion.div>
+        </div>
+
+        <div className="mt-14">
+          <h3 className="font-serif text-2xl text-foreground">Core interests</h3>
+          <div className="mt-6 divide-y divide-border border-y border-border">
+            {interests.map((interest, index) => (
               <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
+                key={interest.title}
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={reduceMotion ? undefined : { y: -2 }}
                 viewport={{ once: true }}
-                className="flex flex-col items-center lg:sticky lg:top-24"
+                transition={{ duration: reduceMotion ? 0 : 0.4, delay: reduceMotion ? 0 : index * 0.05, ease }}
+                className="row-hover -mx-3 grid gap-2 px-3 py-5 sm:grid-cols-[200px_1fr] sm:gap-8"
               >
-                <div className="relative group">
-                  {/* Glow effect behind image */}
-                  <div className="absolute -inset-1 bg-gradient-to-br from-primary/40 via-accent/30 to-primary/40 rounded-2xl blur-lg opacity-60 group-hover:opacity-80 transition-opacity" />
-
-                  {/* Profile image container */}
-                  <div className="relative w-56 h-56 rounded-2xl overflow-hidden border-2 border-primary/30 bg-card shadow-xl">
-                    {profileImage ? (
-                      <img src={profileImage} alt="Profile" className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                        <span className="text-6xl font-bold text-primary/50">RI</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Quick stats / highlight */}
-                <div className="mt-6 text-center space-y-2">
-                  <p className="text-sm text-muted-foreground font-medium">Cybersecurity Major</p>
-                  <div className="flex items-center justify-center gap-2 text-xs text-primary">
-                    <span className="px-2 py-1 bg-primary/10 rounded-full">Purdue '28</span>
-                  </div>
-                </div>
+                <h4 className="flex items-center gap-2 font-medium text-foreground">
+                  <SiteIcon icon={interest.icon} brass />
+                  {interest.title}
+                </h4>
+                <p className="text-sm leading-relaxed text-muted-foreground">{interest.description}</p>
               </motion.div>
-
-              {/* Bio Content */}
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3, duration: 0.6 }}
-                viewport={{ once: true }}
-                className="space-y-8"
-              >
-                {/* Quote-style intro */}
-                <div className="relative">
-                  <Quote className="absolute -left-2 -top-2 w-8 h-8 text-primary/30" />
-                  <div className="pl-8 pr-8 border-l-2 border-primary/30">
-                    {<p className="text-lg text-muted-foreground leading-relaxed italic">{aboutText}</p>}
-                  </div>
-                </div>
-
-                {/* Closing paragraph */}
-                <div className="bg-card/50 backdrop-blur-sm rounded-xl p-6 border border-border/50">
-                  {<p className="text-muted-foreground leading-relaxed">{closingText}</p>}
-                </div>
-              </motion.div>
-            </div>
+            ))}
           </div>
-
-          {/* Core Interests Section */}
-          <div className="space-y-8 pt-8">
-            <div className="flex items-center justify-center gap-3">
-              <h3 className="text-2xl font-bold text-foreground text-center">Core Interests</h3>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {interests.map((interest, index) => {
-                const iconMap: Record<string, any> = {
-                  Cloud: Cloud,
-                  Bot: Bot,
-                  Box: Box,
-                };
-                const Icon = iconMap[interest.icon];
-                const gradients = [
-                  "from-primary/20 to-cyber-purple/20",
-                  "from-cyber-purple/20 to-accent/20",
-                  "from-accent/20 to-primary/20",
-                ];
-
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.15, duration: 0.5 }}
-                    viewport={{ once: true }}
-                    whileHover={{ y: -6, transition: { duration: 0.3 } }}
-                    className="group/card relative"
-                  >
-                    <div
-                      className={`absolute inset-0 bg-gradient-to-br ${gradients[index % 3]} rounded-xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 blur-xl`}
-                    />
-                    <div className="relative bg-card/60 backdrop-blur-sm rounded-xl p-6 border border-border/50 hover:border-primary/40 transition-all duration-500 h-full space-y-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center group-hover/card:scale-110 transition-transform duration-300">
-                          <Icon className="w-5 h-5 text-primary" />
-                        </div>
-                        {<h4 className="text-lg font-semibold text-foreground">{interest.title}</h4>}
-                      </div>
-                      {<p className="text-sm text-muted-foreground leading-relaxed">{interest.description}</p>}
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

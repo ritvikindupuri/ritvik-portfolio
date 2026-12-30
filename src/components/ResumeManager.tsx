@@ -1,8 +1,9 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useVisitorTracker } from "@/components/VisitorTrackerProvider";
 import { supabase } from "@/integrations/supabase/client";
-import { AnimatePresence, motion } from "framer-motion";
-import { Download, FileText } from "lucide-react";
+import { SiteIcon } from "@/components/SiteIcon";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Download, Eye } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -21,6 +22,8 @@ export const ResumeManager = () => {
   const [loading, setLoading] = useState(true);
   const [showViewDialog, setShowViewDialog] = useState(false);
   const [selectedResume, setSelectedResume] = useState<Resume | null>(null);
+  const reduceMotion = useReducedMotion();
+
   useEffect(() => {
     fetchResumes();
   }, []);
@@ -49,9 +52,10 @@ export const ResumeManager = () => {
       console.error("Failed to track resume event:", error);
     }
   };
+
   const handleDownload = async (resume: Resume) => {
     trackResumeEvent("download");
-    trackResumeDownload(resume.name); // Track for visitor analytics
+    trackResumeDownload(resume.name);
     try {
       const response = await fetch(resume.file_url);
       const blob = await response.blob();
@@ -72,72 +76,61 @@ export const ResumeManager = () => {
 
   const handleView = (resume: Resume) => {
     trackResumeEvent("view");
-    trackResumeView(resume.name); // Track for visitor analytics
+    trackResumeView(resume.name);
     setSelectedResume(resume);
     setShowViewDialog(true);
   };
 
   if (loading) {
-    return (
-      <div className="flex items-center gap-2 px-6 py-3 bg-card/50 border border-border rounded-full animate-pulse">
-        <FileText className="w-5 h-5 text-muted-foreground" />
-        <span className="text-sm">Loading resumes...</span>
-      </div>
-    );
+    return <p className="text-sm text-muted-foreground">Loading resumes...</p>;
   }
 
-  // No resumes - don't show anything
   if (resumes.length === 0) {
     return null;
   }
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        {/* Resume List */}
+      <div className="divide-y divide-border border-y border-border">
         <AnimatePresence>
           {resumes.map((resume) => (
             <motion.div
               key={resume.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="group relative"
+              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              whileHover={reduceMotion ? undefined : { y: -1 }}
+              className="row-hover -mx-3 flex flex-col gap-3 px-3 py-4 sm:flex-row sm:items-center sm:justify-between"
             >
-              {
-                <button
-                  onClick={() => handleView(resume)}
-                  className="flex items-center gap-2 px-5 py-2.5 bg-primary/20 hover:bg-primary/30 border border-primary/50 hover:border-primary rounded-full transition-all duration-300 hover:shadow-elegant"
-                >
-                  <FileText className="w-4 h-4 text-primary" />
-                  <span className="font-medium text-sm text-primary">{resume.name}</span>
-                  {resume.is_primary && (
-                    <span className="text-xs bg-primary/30 px-1.5 py-0.5 rounded text-primary">Primary</span>
-                  )}
+              <div>
+                <p className="font-medium text-foreground">{resume.name}</p>
+                {resume.is_primary ? <p className="text-sm text-muted-foreground">Primary</p> : null}
+              </div>
+              <div className="flex gap-4 text-sm">
+                <button type="button" onClick={() => handleView(resume)} className="text-link">
+                  <SiteIcon icon={Eye} brass />
+                  View
                 </button>
-              }
+                <button type="button" onClick={() => handleDownload(resume)} className="text-link">
+                  <SiteIcon icon={Download} brass />
+                  Download
+                </button>
+              </div>
             </motion.div>
           ))}
         </AnimatePresence>
       </div>
 
-      {/* Upload Dialog */}
-
-      {/* View Resume Dialog */}
       <Dialog open={showViewDialog} onOpenChange={setShowViewDialog}>
-        <DialogContent className="max-w-4xl h-[85vh]">
+        <DialogContent className="h-[85vh] max-w-4xl border-border bg-background">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <FileText className="w-5 h-5 text-primary" />
-              {selectedResume?.name}
-            </DialogTitle>
+            <DialogTitle className="font-serif text-2xl font-medium">{selectedResume?.name}</DialogTitle>
           </DialogHeader>
-          <div className="flex-1 h-full min-h-0">
-            {selectedResume && (
+          <div className="h-full min-h-0 flex-1">
+            {selectedResume ? (
               <>
                 <iframe
                   src={selectedResume.file_url}
-                  className="w-full h-[calc(85vh-120px)] rounded-lg border border-border"
+                  className="h-[calc(85vh-120px)] w-full border border-border"
                   title={selectedResume.name}
                 />
                 <div className="mt-4 flex justify-end gap-3">
@@ -145,20 +138,20 @@ export const ResumeManager = () => {
                     href={selectedResume.file_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 bg-secondary hover:bg-secondary/80 rounded-lg transition-colors text-sm font-medium"
+                    className="inline-flex h-10 items-center rounded-md border border-border px-4 text-sm hover:bg-accent"
                   >
-                    Open in New Tab
+                    Open in new tab
                   </a>
                   <button
+                    type="button"
                     onClick={() => handleDownload(selectedResume)}
-                    className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg transition-colors text-sm font-medium"
+                    className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
                   >
-                    <Download className="w-4 h-4" />
                     Download
                   </button>
                 </div>
               </>
-            )}
+            ) : null}
           </div>
         </DialogContent>
       </Dialog>

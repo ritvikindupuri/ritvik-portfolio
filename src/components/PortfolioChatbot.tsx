@@ -5,8 +5,8 @@ import { useVisitorTracker } from "@/components/VisitorTrackerProvider";
 import { useChatbot } from "@/contexts/ChatbotContext";
 import { supabase } from "@/integrations/supabase/client";
 import DOMPurify from "dompurify";
-import { AnimatePresence, motion } from "framer-motion";
-import { Bot, MessageCircle, Send, Trash2, User as UserIcon, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { MessageCircle, Send, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -19,6 +19,7 @@ interface Message {
 export const PortfolioChatbot = () => {
   const { trackChatbotQuery } = useVisitorTracker();
   const { isChatOpen, setIsChatOpen } = useChatbot();
+  const reduceMotion = useReducedMotion();
 
   const initialMessage: Message = {
     role: "assistant",
@@ -32,7 +33,6 @@ export const PortfolioChatbot = () => {
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom when messages change
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -53,7 +53,6 @@ export const PortfolioChatbot = () => {
       timestamp: new Date(),
     };
 
-    // Track the chatbot query for visitor analytics
     trackChatbotQuery(input.trim());
 
     setMessages((prev) => [...prev, userMessage]);
@@ -61,7 +60,6 @@ export const PortfolioChatbot = () => {
     setIsLoading(true);
 
     try {
-      // Build conversation history for context (exclude the message we just added)
       const conversationHistory = messages.map((m) => ({
         role: m.role,
         content: m.content,
@@ -89,8 +87,6 @@ export const PortfolioChatbot = () => {
     } catch (error) {
       console.error("Chatbot error:", error);
       toast.error("Failed to get response. Please try again.");
-
-      // Remove the user message on error
       setMessages((prev) => prev.filter((m) => m !== userMessage));
     } finally {
       setIsLoading(false);
@@ -104,99 +100,98 @@ export const PortfolioChatbot = () => {
     }
   };
 
+  const panelMotion = reduceMotion
+    ? { initial: false, animate: { opacity: 1 }, exit: { opacity: 1 } }
+    : {
+        initial: { opacity: 0, y: 16, scale: 0.97 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        exit: { opacity: 0, y: 12, scale: 0.98 },
+      };
+
   return (
     <>
-      {/* Chatbot Button */}
       <AnimatePresence>
         {!isChatOpen && (
           <motion.div
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0, opacity: 0 }}
-            className="fixed bottom-6 right-6 z-50"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.86, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, scale: 0.9, y: 8 }}
+            transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-3 z-50 sm:bottom-5 sm:right-5"
           >
             <Button
               onClick={() => setIsChatOpen(true)}
-              size="lg"
-              className="h-14 w-14 rounded-full shadow-elegant bg-primary hover:bg-primary/90 text-primary-foreground"
+              className="h-9 rounded-md border border-border bg-card px-3 text-sm text-foreground shadow-none hover:bg-accent sm:h-11 sm:px-4"
+              aria-label="Open portfolio assistant"
             >
-              <MessageCircle className="h-6 w-6" />
+              <MessageCircle className="h-4 w-4 text-primary" strokeWidth={1.5} />
+              Ask
             </Button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Chat Panel */}
       <AnimatePresence>
         {isChatOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="fixed bottom-6 right-6 z-50 w-[380px] h-[600px] bg-card border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+            {...panelMotion}
+            transition={{ duration: reduceMotion ? 0 : 0.2 }}
+            className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex h-[min(32rem,calc(100dvh-5.5rem))] flex-col overflow-hidden border border-border bg-card sm:inset-x-auto sm:bottom-5 sm:right-5 sm:h-[34rem] sm:w-[24rem]"
+            role="dialog"
+            aria-label="Portfolio assistant"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-border bg-gradient-to-r from-primary/10 to-accent/10">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
-                  <Bot className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-sm">Portfolio Assistant</h3>
-                  <p className="text-xs text-muted-foreground">Ask me about Ritvik</p>
-                </div>
+            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+              <div>
+                <h3 className="text-sm font-medium text-foreground">Portfolio Assistant</h3>
+                <p className="text-xs text-muted-foreground">Ask me about Ritvik</p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 <Button
                   onClick={handleClearChat}
                   variant="ghost"
                   size="sm"
-                  className="h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive transition-colors"
+                  className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
                   title="Clear chat history"
                 >
-                  <Trash2 className="h-4 w-4" />
+                  <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                 </Button>
-                <Button onClick={() => setIsChatOpen(false)} variant="ghost" size="sm" className="h-8 w-8 p-0">
-                  <X className="h-4 w-4" />
+                <Button
+                  onClick={() => setIsChatOpen(false)}
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+                  aria-label="Close portfolio assistant"
+                >
+                  <X className="h-4 w-4" strokeWidth={1.5} />
                 </Button>
               </div>
             </div>
 
-            {/* Messages */}
             <ScrollArea ref={scrollRef} className="flex-1 p-4">
               <div className="space-y-4">
                 {messages.map((message, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={reduceMotion ? false : { opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                    className={`flex gap-3 ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                    transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                    className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
                   >
-                    {message.role === "assistant" && (
-                      <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                        <Bot className="w-4 h-4 text-primary" />
-                      </div>
-                    )}
                     <div
-                      className={`max-w-[75%] rounded-2xl px-4 py-3 ${
+                      className={`max-w-[85%] px-3 py-2 ${
                         message.role === "user"
                           ? "bg-primary text-primary-foreground"
-                          : "bg-secondary text-secondary-foreground"
+                          : "border border-border bg-secondary text-secondary-foreground"
                       }`}
                     >
                       <div
-                        className="text-sm leading-relaxed [&>p]:mb-3 [&>p:last-child]:mb-0 [&_br]:block [&_br]:my-1 [&_strong]:font-semibold [&_ul]:space-y-2 [&_ul]:mt-2"
+                        className="text-sm leading-relaxed [&>p]:mb-3 [&>p:last-child]:mb-0 [&_br]:block [&_br]:my-1 [&_strong]:font-semibold [&_ul]:mt-2 [&_ul]:space-y-2"
                         dangerouslySetInnerHTML={{
                           __html: DOMPurify.sanitize(
                             message.content
-                              // Convert **text** to <strong>text</strong>
                               .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-                              // Split by double newlines for paragraphs
                               .split("\n\n")
                               .map((p) => {
-                                // Check if paragraph contains bullet points
                                 if (p.includes("•")) {
                                   const lines = p.split("\n");
                                   const bullets = lines.filter((l) => l.trim().startsWith("•"));
@@ -214,7 +209,6 @@ export const PortfolioChatbot = () => {
                                   }
                                   return html;
                                 }
-                                // Regular paragraph with line breaks
                                 return `<p>${p.replace(/\n/g, "<br>")}</p>`;
                               })
                               .join(""),
@@ -226,41 +220,28 @@ export const PortfolioChatbot = () => {
                         }}
                       />
                     </div>
-                    {message.role === "user" && (
-                      <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
-                        <UserIcon className="w-4 h-4 text-accent" />
-                      </div>
-                    )}
                   </motion.div>
                 ))}
                 {isLoading && (
-                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3 justify-start">
-                    <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                      <Bot className="w-4 h-4 text-primary" />
-                    </div>
-                    <div className="bg-secondary text-secondary-foreground rounded-2xl px-4 py-2">
-                      <div className="flex gap-1">
-                        <div
-                          className="w-2 h-2 bg-primary rounded-full animate-bounce"
-                          style={{ animationDelay: "0ms" }}
-                        />
-                        <div
-                          className="w-2 h-2 bg-primary rounded-full animate-bounce"
-                          style={{ animationDelay: "150ms" }}
-                        />
-                        <div
-                          className="w-2 h-2 bg-primary rounded-full animate-bounce"
-                          style={{ animationDelay: "300ms" }}
-                        />
-                      </div>
-                    </div>
+                  <motion.div
+                    initial={reduceMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="inline-flex items-center gap-1.5 border border-border bg-secondary px-3 py-2"
+                    aria-label="Thinking"
+                  >
+                    {[0, 1, 2].map((dot) => (
+                      <span
+                        key={dot}
+                        className={`h-1.5 w-1.5 rounded-full bg-primary ${reduceMotion ? "" : "animate-bounce"}`}
+                        style={reduceMotion ? undefined : { animationDelay: `${dot * 120}ms` }}
+                      />
+                    ))}
                   </motion.div>
                 )}
               </div>
             </ScrollArea>
 
-            {/* Input */}
-            <div className="p-4 border-t border-border bg-background/50 backdrop-blur-sm">
+            <div className="border-t border-border p-3">
               <div className="flex gap-2">
                 <Input
                   value={input}
@@ -269,13 +250,14 @@ export const PortfolioChatbot = () => {
                   placeholder="Ask about Ritvik..."
                   disabled={isLoading}
                   maxLength={2000}
-                  className="flex-1 bg-background border-border focus:border-primary"
+                  className="flex-1 border-border bg-background"
                 />
                 <Button onClick={handleSend} disabled={!input.trim() || isLoading} size="sm" className="px-3">
-                  <Send className="h-4 w-4" />
+                  <Send className="h-4 w-4" strokeWidth={1.5} />
+                  <span className="sr-only">Send</span>
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground mt-2 text-center">AI-powered assistant • Answers may vary</p>
+              <p className="mt-2 text-center text-xs text-muted-foreground">AI-powered assistant. Answers may vary.</p>
             </div>
           </motion.div>
         )}
