@@ -53,6 +53,16 @@ function iconFromKeywords(text: string, category: ProjectCategoryId | null): Pro
   return null;
 }
 
+export function projectIconSeed(input: ProjectIconInput): number {
+  const source = (input.github || input.title || input.category || "project").trim().toLowerCase();
+  let hash = 2166136261;
+  for (let i = 0; i < source.length; i += 1) {
+    hash ^= source.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
 export function resolveProjectIcon(input: ProjectIconInput): ProjectIconName {
   const override = input.icon?.trim().toLowerCase();
   if (override && isIconName(override)) return override;

@@ -215,82 +215,357 @@
   border-top-color: hsl(28 9% 12%);
 }
 
-.project-glyph .glyph-cloud {
-  transform-origin: 24px 24px;
+.project-mark {
+  position: relative;
+  display: flex;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.25rem;
+  color: hsl(36 46% 64%);
+  background:
+    linear-gradient(180deg, hsl(28 10% 12%), hsl(28 11% 8%));
+  border: 1px solid hsl(36 22% 28%);
+  box-shadow:
+    inset 0 0 0 1px hsl(28 12% 16%),
+    inset 0 1px 0 hsl(36 30% 32% / 0.35);
 }
 
-.project-glyph.is-live .glyph-cloud {
-  animation: glyph-float 3.4s ease-in-out infinite;
+.project-mark::before,
+.project-mark::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  border-color: hsl(36 42% 58% / 0.7);
+  border-style: solid;
 }
 
-.project-glyph.is-live .glyph-cloud-line {
-  animation: glyph-fade 3.4s ease-in-out infinite;
+.project-mark::before {
+  top: 3px;
+  left: 3px;
+  border-width: 1px 0 0 1px;
 }
 
-.project-glyph.is-live .glyph-wheel {
-  transform-origin: 24px 24px;
-  animation: glyph-spin 4s linear infinite;
+.project-mark::after {
+  right: 3px;
+  bottom: 3px;
+  border-width: 0 1px 1px 0;
 }
 
-.project-glyph.is-live .glyph-scan {
-  animation: glyph-scan 2.8s ease-in-out infinite;
+article:hover .project-mark,
+button:hover .project-mark {
+  border-color: hsl(36 36% 42%);
+  box-shadow:
+    inset 0 0 0 1px hsl(36 24% 24%),
+    inset 0 1px 0 hsl(38 48% 62% / 0.45);
 }
 
-.project-glyph.is-live .glyph-shackle {
-  transform-origin: 24px 22px;
-  animation: glyph-shackle 3.2s ease-in-out infinite;
+@media (min-width: 640px) {
+  .project-mark {
+    width: 72px;
+    height: 72px;
+  }
 }
 
-.project-glyph.is-live .glyph-pulse,
-.project-glyph.is-live .glyph-node {
-  animation: glyph-pulse 2.6s ease-in-out infinite;
+.project-glyph {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-.project-glyph.is-live .glyph-node-b { animation-delay: 0.35s; }
-.project-glyph.is-live .glyph-node-c { animation-delay: 0.7s; }
-.project-glyph.is-live .glyph-node-d { animation-delay: 1.05s; }
-
-.project-glyph.is-live .glyph-cursor {
-  animation: glyph-blink 1.2s steps(1) infinite;
+.project-glyph .layer-back {
+  transform: translate(var(--px, 0px), var(--py, 0px));
 }
 
-@keyframes glyph-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-1.4px); }
+.project-glyph .layer-mid {
+  transform: translate(calc(var(--px, 0px) * -0.4), calc(var(--py, 0px) * -0.35));
 }
 
-@keyframes glyph-fade {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
+.project-glyph .vignette-glow {
+  opacity: 0.9;
 }
 
-@keyframes glyph-spin {
+article:hover .project-glyph .layer-back,
+button:hover .project-glyph .layer-back {
+  transform: translate(calc(var(--px, 0px) * 1.7), calc(var(--py, 0px) * 1.5));
+}
+
+article:hover .project-glyph .layer-mid,
+button:hover .project-glyph .layer-mid {
+  transform: translate(calc(var(--px, 0px) * -0.8), calc(var(--py, 0px) * -0.7));
+}
+
+article:hover .project-glyph .vignette-glow,
+button:hover .project-glyph .vignette-glow {
+  opacity: 1;
+}
+
+.project-glyph .container-beam,
+.project-glyph .security-beam {
+  opacity: 0.85;
+}
+
+.project-glyph .container-lock,
+.project-glyph .k8s-deny,
+.project-glyph .cloud-cut,
+.project-glyph .net-drop,
+.project-glyph .lock-stop,
+.project-glyph .security-trace {
+  opacity: 0.95;
+}
+
+.project-glyph.is-live .container-beam,
+.project-glyph.is-live .security-beam {
+  animation: vignette-sweep var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .container-flag {
+  animation: vignette-flag var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .container-shackle {
+  transform-origin: 32px 28px;
+  animation: vignette-lock var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph .k8s-wheel,
+.project-glyph .container-shackle {
+  transform-box: view-box;
+}
+
+.project-glyph.is-live .k8s-wheel {
+  transform-origin: 32px 26px;
+  animation: vignette-turn calc(var(--loop, 4.4s) * 1.15) linear infinite;
+}
+
+.project-glyph.is-live .k8s-pod {
+  animation: vignette-pulse var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .k8s-pod-1 { animation-delay: calc(var(--phase, 0s) + 0.35s); }
+.project-glyph.is-live .k8s-pod-2 { animation-delay: calc(var(--phase, 0s) + 0.7s); }
+
+.project-glyph.is-live .k8s-deny {
+  animation: vignette-deny var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .cloud-path {
+  animation: vignette-path var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .cloud-cut {
+  animation: vignette-cut var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .cloud-node {
+  animation: vignette-pulse var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .net-packet {
+  animation: vignette-packet var(--loop, 4.4s) linear infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .net-packet-1 { animation-delay: calc(var(--phase, 0s) + 0.45s); }
+.project-glyph.is-live .net-packet-2 { animation-delay: calc(var(--phase, 0s) + 0.9s); }
+
+.project-glyph.is-live .net-packet.is-dropped {
+  animation-name: vignette-drop;
+}
+
+.project-glyph.is-live .net-drop {
+  animation: vignette-deny var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .agent-core {
+  animation: vignette-pulse var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .agent-call {
+  animation: vignette-bounce var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .agent-call-b {
+  animation-delay: calc(var(--phase, 0s) + 0.4s);
+}
+
+.project-glyph.is-live .agent-shield {
+  animation: vignette-flag var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .lock-request.from-left {
+  animation: vignette-egress-left var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .lock-request.from-right {
+  animation: vignette-egress-right var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .lock-stop,
+.project-glyph.is-live .lock-shackle {
+  animation: vignette-deny var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .security-scroll {
+  animation: vignette-scroll var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .security-finding {
+  animation: vignette-flag var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+.project-glyph.is-live .security-trace {
+  stroke-dasharray: 28;
+  animation: vignette-trace var(--loop, 4.4s) ease-in-out infinite;
+  animation-delay: var(--phase, 0s);
+}
+
+article:hover .project-glyph.is-live .container-beam,
+article:hover .project-glyph.is-live .security-beam,
+article:hover .project-glyph.is-live .container-flag,
+article:hover .project-glyph.is-live .container-shackle,
+article:hover .project-glyph.is-live .k8s-pod,
+article:hover .project-glyph.is-live .k8s-deny,
+article:hover .project-glyph.is-live .cloud-path,
+article:hover .project-glyph.is-live .cloud-cut,
+article:hover .project-glyph.is-live .cloud-node,
+article:hover .project-glyph.is-live .net-packet,
+article:hover .project-glyph.is-live .net-drop,
+article:hover .project-glyph.is-live .agent-core,
+article:hover .project-glyph.is-live .agent-call,
+article:hover .project-glyph.is-live .agent-shield,
+article:hover .project-glyph.is-live .lock-request,
+article:hover .project-glyph.is-live .lock-stop,
+article:hover .project-glyph.is-live .lock-shackle,
+article:hover .project-glyph.is-live .security-scroll,
+article:hover .project-glyph.is-live .security-finding,
+article:hover .project-glyph.is-live .security-trace,
+button:hover .project-glyph.is-live .container-beam,
+button:hover .project-glyph.is-live .security-beam,
+button:hover .project-glyph.is-live .agent-call,
+button:hover .project-glyph.is-live .agent-shield,
+button:hover .project-glyph.is-live .lock-request {
+  animation-duration: calc(var(--loop, 4.4s) * 0.78);
+}
+
+article:hover .project-glyph.is-live .k8s-wheel,
+button:hover .project-glyph.is-live .k8s-wheel {
+  animation-duration: calc(var(--loop, 4.4s) * 0.9);
+}
+
+@keyframes vignette-sweep {
+  0%, 100% { transform: translateY(-8px); opacity: 0.2; }
+  45% { transform: translateY(16px); opacity: 1; }
+  70% { transform: translateY(16px); opacity: 0.35; }
+}
+
+@keyframes vignette-flag {
+  0%, 42%, 100% { opacity: 0.55; }
+  58%, 78% { opacity: 1; }
+}
+
+@keyframes vignette-lock {
+  0%, 62%, 100% { transform: translateY(-1.6px); }
+  78%, 92% { transform: translateY(0); }
+}
+
+@keyframes vignette-turn {
   to { transform: rotate(360deg); }
 }
 
-@keyframes glyph-scan {
-  0%, 100% { transform: translateY(-5px); opacity: 0.25; }
-  50% { transform: translateY(6px); opacity: 1; }
-}
-
-@keyframes glyph-shackle {
-  0%, 35%, 100% { transform: translateY(0); }
-  55%, 75% { transform: translateY(-1.6px); }
-}
-
-@keyframes glyph-pulse {
+@keyframes vignette-pulse {
   0%, 100% { opacity: 0.45; }
   50% { opacity: 1; }
 }
 
-@keyframes glyph-blink {
-  0%, 45% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+@keyframes vignette-deny {
+  0%, 48%, 100% { opacity: 0.45; }
+  62%, 84% { opacity: 1; }
+}
+
+@keyframes vignette-path {
+  0%, 100% { opacity: 0.4; }
+  42% { opacity: 1; }
+  68% { opacity: 0.35; }
+}
+
+@keyframes vignette-cut {
+  0%, 58%, 100% { opacity: 0.35; }
+  72%, 90% { opacity: 1; }
+}
+
+@keyframes vignette-packet {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: 1; }
+  78% { transform: translateX(22px); opacity: 1; }
+  100% { transform: translateX(28px); opacity: 0; }
+}
+
+@keyframes vignette-drop {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: 1; }
+  62% { transform: translateX(16px); opacity: 1; }
+  78%, 100% { transform: translateX(18px); opacity: 0; }
+}
+
+@keyframes vignette-bounce {
+  0%, 100% { transform: translateX(0); opacity: 0.35; }
+  42% { transform: translateX(6px); opacity: 1; }
+  58% { transform: translateX(1px); opacity: 0.8; }
+}
+
+@keyframes vignette-egress-left {
+  0%, 100% { transform: translateX(0); opacity: 0.4; }
+  48% { transform: translateX(8px); opacity: 1; }
+  64%, 86% { transform: translateX(8px); opacity: 0.25; }
+}
+
+@keyframes vignette-egress-right {
+  0%, 100% { transform: translateX(0); opacity: 0.4; }
+  48% { transform: translateX(-8px); opacity: 1; }
+  64%, 86% { transform: translateX(-8px); opacity: 0.25; }
+}
+
+@keyframes vignette-scroll {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes vignette-trace {
+  0%, 40% { stroke-dashoffset: 28; opacity: 0.45; }
+  70%, 100% { stroke-dashoffset: 0; opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .project-glyph.is-live * {
     animation: none !important;
+  }
+  article:hover .project-glyph .layer-back,
+  article:hover .project-glyph .layer-mid,
+  button:hover .project-glyph .layer-back,
+  button:hover .project-glyph .layer-mid {
+    transform: none;
   }
   html {
     scroll-behavior: auto;
