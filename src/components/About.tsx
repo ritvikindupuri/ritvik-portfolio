@@ -1,6 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
-import { Brain, Cloud, Lock, Quote } from "lucide-react";
+import { Bot, Cloud, Lock, Quote } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export const About = () => {
@@ -8,7 +8,7 @@ export const About = () => {
   const aboutText =
     "I am a passionate cybersecurity student at Purdue University, dedicated to protecting digital assets and building secure systems. My journey in cybersecurity is driven by curiosity and a commitment to staying ahead of emerging threats.";
   const closingText =
-    "I'm constantly learning and applying my knowledge through hands-on projects, exploring everything from penetration testing to security automation. I'm particularly passionate about working in defense, where I can leverage my skills to protect critical infrastructure and contribute to national security. My goal is to make a meaningful impact in safeguarding our digital future.";
+    "I'm constantly learning and applying my knowledge through hands-on projects, from hardening containers and Kubernetes clusters to automating security workflows. My top focus is cloud security and container security, and I want to bring that work to a cybersecurity firm, protecting the cloud and container platforms that modern companies run on. My goal is to make a meaningful impact in safeguarding our digital future.";
   const interests = [
     {
       icon: "Cloud",
@@ -17,10 +17,10 @@ export const About = () => {
         "Securing cloud infrastructure, implementing IAM policies, and ensuring data protection across distributed systems.",
     },
     {
-      icon: "Brain",
-      title: "AI/ML in Security",
+      icon: "Bot",
+      title: "AI Agent Security",
       description:
-        "Leveraging machine learning for threat detection, anomaly detection, and predictive security analytics.",
+        "Putting AI agents to work in security workflows, from honeypots that catch hijacked agents to automated audits, and locking agents down with sandboxes, egress controls, and guardrails against prompt injection.",
     },
     {
       icon: "Lock",
@@ -137,7 +137,7 @@ export const About = () => {
               {interests.map((interest, index) => {
                 const iconMap: Record<string, any> = {
                   Cloud: Cloud,
-                  Brain: Brain,
+                  Bot: Bot,
                   Lock: Lock,
                 };
                 const Icon = iconMap[interest.icon];
