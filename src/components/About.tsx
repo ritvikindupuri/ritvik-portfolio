@@ -1,6 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
-import { Bot, Cloud, Lock, Quote } from "lucide-react";
+import { Bot, Box, Cloud, Quote } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export const About = () => {
@@ -23,10 +23,10 @@ export const About = () => {
         "Using AI agents in security workflows and securing agents with sandboxes, egress controls, and prompt injection guardrails.",
     },
     {
-      icon: "Lock",
-      title: "Security Engineering",
+      icon: "Box",
+      title: "Container Security",
       description:
-        "Building secure applications, conducting security assessments, and implementing defense-in-depth strategies.",
+        "Hardening container images, Kubernetes clusters, and runtimes with least privilege, supply chain checks, and admission controls.",
     },
   ];
 
@@ -138,7 +138,7 @@ export const About = () => {
                 const iconMap: Record<string, any> = {
                   Cloud: Cloud,
                   Bot: Bot,
-                  Lock: Lock,
+                  Box: Box,
                 };
                 const Icon = iconMap[interest.icon];
                 const gradients = [
