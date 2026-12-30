@@ -20,7 +20,7 @@ export const About = () => {
       icon: "Bot",
       title: "AI Agent Security",
       description:
-        "Putting AI agents to work in security workflows, from honeypots that catch hijacked agents to automated audits, and locking agents down with sandboxes, egress controls, and guardrails against prompt injection.",
+        "Using AI agents in security workflows and securing agents with sandboxes, egress controls, and prompt injection guardrails.",
     },
     {
       icon: "Lock",
