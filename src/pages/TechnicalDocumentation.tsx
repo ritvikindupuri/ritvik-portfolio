@@ -25,6 +25,7 @@ import "prismjs/components/prism-markdown";
 // Initialize mermaid with dark theme settings
 mermaid.initialize({
   startOnLoad: false,
+  securityLevel: 'strict',
   theme: 'dark',
   themeVariables: {
     primaryColor: '#22d3ee',

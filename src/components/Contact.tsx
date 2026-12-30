@@ -82,7 +82,7 @@ export const Contact = () => {
       setIsEmailDialogOpen(false);
     } catch (error) {
       if (error instanceof z.ZodError) {
-        toast.error(error.errors[0].message);
+        toast.error(error.issues[0]?.message || "Please check the form and try again.");
       } else {
         console.error('Error sending email:', error);
         toast.error("Failed to send message. Please email me directly at ritvik.indupuri@gmail.com");

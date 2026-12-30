@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { requireCronSecret } from "../_shared/auth.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -9,6 +10,9 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
+
+  const unauthorized = await requireCronSecret(req);
+  if (unauthorized) return unauthorized;
 
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -55,6 +59,15 @@ Deno.serve(async (req) => {
 
     if (attemptsError) {
       console.error('Error deleting old login attempts:', attemptsError);
+    }
+
+    const { error: rateLimitCleanupError } = await supabase
+      .from('edge_rate_limits')
+      .delete()
+      .lt('reset_at', now.toISOString());
+
+    if (rateLimitCleanupError) {
+      console.error('Error deleting expired edge rate limits:', rateLimitCleanupError);
     }
 
     // Delete old visitor activity older than 60 days

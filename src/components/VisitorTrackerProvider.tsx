@@ -246,16 +246,29 @@ export const VisitorTrackerProvider = ({ children }: VisitorTrackerProviderProps
     activitiesRef.current.push(activity);
     activityCountRef.current++;
 
-    // Log to database
-    supabase
-      .from('visitor_activity')
-      .insert({
-        session_id: sessionIdRef.current,
-        activity_type: type,
-        activity_data: data
+    // Log through a validated edge function. Fall back to the table insert
+    // only while the new function/migration rollout is incomplete.
+    supabase.functions
+      .invoke('log-visitor-activity', {
+        body: {
+          kind: 'activity',
+          session_id: sessionIdRef.current,
+          activity_type: type,
+          activity_data: data
+        }
       })
       .then(({ error }) => {
-        if (error) console.error('Error logging activity:', error);
+        if (!error) return;
+        supabase
+          .from('visitor_activity')
+          .insert({
+            session_id: sessionIdRef.current,
+            activity_type: type,
+            activity_data: data
+          })
+          .then(({ error: insertError }) => {
+            if (insertError) console.error('Error logging activity:', insertError);
+          });
       });
 
     // Send general alert after just 2 meaningful activities (more responsive)

@@ -8,6 +8,7 @@ import {
   logRateLimitEvent,
   RATE_LIMIT_CONFIGS 
 } from "../_shared/cors-rate-limit.ts";
+import { ALERT_WEBHOOK_URL, postAlertWebhook } from "../_shared/alert-webhook.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 
@@ -66,7 +67,7 @@ export const handler = async (req: Request): Promise<Response> => {
   try {
     // Check rate limit using shared utility
     const clientIP = getClientIP(req);
-    const rateLimit = checkRateLimit(clientIP, RATE_LIMIT_CONFIGS.contact);
+    const rateLimit = await checkRateLimit(clientIP, RATE_LIMIT_CONFIGS.contact);
     await logRateLimitEvent(clientIP, 'contact', rateLimit.allowed, rateLimit.remaining, req);
     
     if (!rateLimit.allowed) {
@@ -92,6 +93,20 @@ export const handler = async (req: Request): Promise<Response> => {
     }
 
     const { name, email, message } = requestData;
+
+    if (ALERT_WEBHOOK_URL) {
+      await postAlertWebhook("contact_form", {
+        name: name.trim(),
+        email: email.trim(),
+        message: message.trim(),
+        ip_address: clientIP,
+        subject: `New Contact Form Message from ${name.trim()}`,
+      });
+      return new Response(JSON.stringify({ success: true, delivery: "webhook" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json", "X-RateLimit-Remaining": rateLimit.remaining.toString(), ...corsHeaders },
+      });
+    }
 
     if (!RESEND_API_KEY) {
       throw new Error("RESEND_API_KEY is not configured");

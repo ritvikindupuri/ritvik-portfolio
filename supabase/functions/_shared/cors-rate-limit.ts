@@ -22,6 +22,43 @@ const ALLOWED_ORIGINS = [
   'http://localhost:3000',
 ];
 
+/**
+ * Extra allowed origins come from configuration, never from code:
+ *  - EXTRA_ALLOWED_ORIGINS edge secret (comma-separated), and/or
+ *  - public.app_settings row key='extra_allowed_origins' (service-role only, RLS without policies).
+ */
+async function loadExtraOrigins(): Promise<string[]> {
+  const split = (v: string | undefined | null) => (v || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const origins = split(Deno.env.get('EXTRA_ALLOWED_ORIGINS'));
+  try {
+    const url = Deno.env.get('SUPABASE_URL');
+    const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    if (url && key) {
+      const res = await fetch(`${url}/rest/v1/app_settings?key=eq.extra_allowed_origins&select=value`, {
+        headers: { apikey: key, Authorization: `Bearer ${key}` },
+        signal: AbortSignal.timeout(3000),
+      });
+      if (res.ok) {
+        const rows = await res.json();
+        origins.push(...split(rows?.[0]?.value));
+      }
+    }
+  } catch (_e) {
+    // Settings table unavailable: fall back to the static list only.
+  }
+  return origins;
+}
+
+const EXTRA_ALLOWED_ORIGINS: string[] = await loadExtraOrigins();
+
+function originMatches(origin: string): boolean {
+  return (
+    ALLOWED_ORIGINS.includes(origin) ||
+    EXTRA_ALLOWED_ORIGINS.includes(origin) ||
+    origin.endsWith('.ritvik-portfolio.pages.dev')
+  );
+}
+
 // Rate limit storage: Map<endpoint:ip, { count, resetTime }>
 const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
 
@@ -51,6 +88,8 @@ export const RATE_LIMIT_CONFIGS: Record<string, RateLimitConfig> = {
   'geolocate': { windowMs: 60000, maxRequests: 45, endpoint: 'geolocate' },     // 45/min (ip-api limit)
   'visitor-alert': { windowMs: 60000, maxRequests: 30, endpoint: 'visitor' },   // 30/min
   'embeddings': { windowMs: 60000, maxRequests: 50, endpoint: 'embeddings' },   // 50/min
+  'visitor-activity': { windowMs: 3600000, maxRequests: 120, endpoint: 'visitor-activity' }, // 120/hour
+  'recruiter-alert': { windowMs: 3600000, maxRequests: 10, endpoint: 'recruiter-alert' }, // 10/hour
 };
 
 /**
@@ -58,12 +97,7 @@ export const RATE_LIMIT_CONFIGS: Record<string, RateLimitConfig> = {
  */
 export function getCorsHeaders(requestOrigin: string | null): Record<string, string> {
   const origin =
-    requestOrigin &&
-    ALLOWED_ORIGINS.some(
-      (allowed) =>
-        requestOrigin === allowed ||
-        requestOrigin.endsWith('.ritvik-portfolio.pages.dev')
-    )
+    requestOrigin && originMatches(requestOrigin)
       ? requestOrigin
       : ALLOWED_ORIGINS[0];
 
@@ -86,11 +120,7 @@ export function getCorsHeaders(requestOrigin: string | null): Record<string, str
  */
 export function isOriginAllowed(origin: string | null): boolean {
   if (!origin) return false;
-  return ALLOWED_ORIGINS.some(
-    (allowed) =>
-      origin === allowed || 
-      origin.endsWith('.ritvik-portfolio.pages.dev')
-  );
+  return originMatches(origin);
 }
 
 /**
@@ -108,69 +138,156 @@ export function handleCorsPreFlight(req: Request): Response | null {
 }
 
 /**
- * Extract client IP address from request headers
- * Handles various proxy configurations (CloudFlare, nginx, etc.)
+ * Extract client IP address from request headers.
+ * Supabase Edge Functions run on Cloudflare, which sets cf-connecting-ip.
+ * Client-supplied x-forwarded-for is ignored because it is spoofable.
  */
 export function getClientIP(req: Request): string {
+  const cfConnectingIp = req.headers.get('cf-connecting-ip')?.trim();
+  if (cfConnectingIp) return cfConnectingIp;
+
+  const realIp = req.headers.get('x-real-ip')?.trim();
+  if (realIp) return realIp;
+
+  // Last hop is the address the platform observed, not the client-controlled first hop.
   const forwardedFor = req.headers.get('x-forwarded-for');
-  const realIp = req.headers.get('x-real-ip');
-  const cfConnectingIp = req.headers.get('cf-connecting-ip');
-  
-  // x-forwarded-for can contain multiple IPs, take the first (original client)
   if (forwardedFor) {
-    return forwardedFor.split(',')[0].trim();
+    const parts = forwardedFor.split(',').map((part) => part.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
   }
-  
-  return realIp || cfConnectingIp || 'unknown';
+
+  return 'unknown';
 }
 
-/**
- * Check rate limit for a given IP and endpoint
- * Returns whether the request is allowed and remaining requests
- */
-export function checkRateLimit(
-  ip: string, 
-  config: RateLimitConfig = RATE_LIMIT_CONFIGS.general
+function checkRateLimitMemory(
+  ip: string,
+  config: RateLimitConfig
 ): { allowed: boolean; remaining: number; resetIn: number } {
   const now = Date.now();
   const key = `${config.endpoint}:${ip}`;
-  
-  // Probabilistic cleanup (10% chance each call)
+
   if (Math.random() < 0.1) {
     cleanupExpiredEntries();
   }
-  
+
   const entry = rateLimitStore.get(key);
-  
-  // No entry or expired - create new
+
   if (!entry || now > entry.resetTime) {
-    rateLimitStore.set(key, { 
-      count: 1, 
-      resetTime: now + config.windowMs 
+    rateLimitStore.set(key, {
+      count: 1,
+      resetTime: now + config.windowMs
     });
-    return { 
-      allowed: true, 
+    return {
+      allowed: true,
       remaining: config.maxRequests - 1,
       resetIn: config.windowMs
     };
   }
-  
-  // Check if over limit
+
   if (entry.count >= config.maxRequests) {
-    return { 
-      allowed: false, 
+    return {
+      allowed: false,
       remaining: 0,
       resetIn: entry.resetTime - now
     };
   }
-  
-  // Increment and allow
+
   entry.count++;
-  return { 
-    allowed: true, 
+  return {
+    allowed: true,
     remaining: config.maxRequests - entry.count,
     resetIn: entry.resetTime - now
   };
+}
+
+/**
+ * Persistent, shared rate limit using Postgres. Falls back to in-memory
+ * counters only when the migration/RPC is not applied yet, so a function
+ * deploy before the migration does not take the chatbot offline.
+ */
+export async function checkRateLimit(
+  ip: string,
+  config: RateLimitConfig = RATE_LIMIT_CONFIGS.general
+): Promise<{ allowed: boolean; remaining: number; resetIn: number }> {
+  const supabaseUrl = Deno.env.get('SUPABASE_URL') || '';
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
+  const bucketKey = `${config.endpoint}:${ip || 'unknown'}`;
+
+  if (supabaseUrl && serviceKey) {
+    try {
+      const response = await fetch(`${supabaseUrl}/rest/v1/rpc/check_edge_rate_limit`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: serviceKey,
+          Authorization: `Bearer ${serviceKey}`,
+        },
+        body: JSON.stringify({
+          p_bucket_key: bucketKey,
+          p_window_ms: config.windowMs,
+          p_max_requests: config.maxRequests,
+        }),
+        signal: AbortSignal.timeout(4000),
+      });
+
+      if (response.ok) {
+        const rows = await response.json();
+        const row = Array.isArray(rows) ? rows[0] : rows;
+        if (row && typeof row.allowed === 'boolean') {
+          return {
+            allowed: row.allowed,
+            remaining: Number(row.remaining ?? 0),
+            resetIn: Number(row.reset_in_ms ?? config.windowMs),
+          };
+        }
+      } else {
+        console.warn('[RATE_LIMIT] Persistent limiter unavailable, using in-memory fallback:', response.status);
+      }
+    } catch (error) {
+      console.warn('[RATE_LIMIT] Persistent limiter error, using in-memory fallback:', error);
+    }
+  }
+
+  return checkRateLimitMemory(ip, config);
+}
+
+export async function consumeDailyAiQuota(): Promise<{ allowed: boolean; remaining: number; cap: number }> {
+  const cap = Number(Deno.env.get('AI_DAILY_REQUEST_CAP') || '400');
+  const supabaseUrl = Deno.env.get('SUPABASE_URL') || '';
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
+
+  if (!supabaseUrl || !serviceKey) {
+    return { allowed: true, remaining: cap, cap };
+  }
+
+  try {
+    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_ai_daily_quota`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: serviceKey,
+        Authorization: `Bearer ${serviceKey}`,
+      },
+      body: JSON.stringify({ p_cap: cap }),
+      signal: AbortSignal.timeout(4000),
+    });
+
+    if (!response.ok) {
+      console.warn('[AI_QUOTA] Daily quota RPC unavailable; allowing request until migration is applied');
+      return { allowed: true, remaining: cap, cap };
+    }
+
+    const rows = await response.json();
+    const row = Array.isArray(rows) ? rows[0] : rows;
+    return {
+      allowed: Boolean(row?.allowed),
+      remaining: Number(row?.remaining ?? 0),
+      cap,
+    };
+  } catch (error) {
+    console.warn('[AI_QUOTA] Daily quota check failed; allowing request until migration is applied', error);
+    return { allowed: true, remaining: cap, cap };
+  }
 }
 
 /**
@@ -325,14 +442,12 @@ async function trackViolationAndAlert(
     // Send alert via edge function
     try {
       const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "";
-      const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
-      
+      const { cronSecretHeaders } = await import("./auth.ts");
+      const secretHeaders = await cronSecretHeaders();
+
       await fetch(`${SUPABASE_URL}/functions/v1/send-rate-limit-alert`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-        },
+        headers: secretHeaders,
         body: JSON.stringify({
           ipAddress: ip,
           endpoint: endpoint,
