@@ -1,5 +1,6 @@
 import purdueLogo from "@/assets/purdue-logo.svg";
 import { DemoPlayerModal } from "@/components/DemoPlayerModal";
+import { ProjectMark } from "@/components/ProjectMark";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SiteIcon } from "@/components/SiteIcon";
 import { StaggerContainer, StaggerItem } from "@/components/SectionReveal";
@@ -8,7 +9,6 @@ import { useVisitorTracker } from "@/components/VisitorTrackerProvider";
 import { demoForGithub, ProjectDemo } from "@/data/projectDemos";
 import { docUrlForGithub } from "@/data/projectDocs";
 import { supabase } from "@/integrations/supabase/client";
-import { projectVisual } from "@/lib/projectVisual";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Bot, Cloud, Container, FileText, FolderKanban, Github, Network, Play, Shield } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -30,7 +30,6 @@ interface Project {
   skills: string[];
   github: string;
   description: string;
-  imageUrl?: string;
   display_order?: number;
 }
 
@@ -49,8 +48,6 @@ const SortableProject = ({ project, onProjectClick, onWatchDemo }: SortableProje
   const displayDescription = isExpanded ? project.description : project.description.slice(0, 180);
   const demo = demoForGithub(project.github);
   const docUrl = docUrlForGithub(project.github);
-  const visual = projectVisual(project.title, project.github, project.imageUrl);
-
   return (
     <motion.article
       whileHover={reduceMotion ? undefined : { y: -2 }}
@@ -58,19 +55,7 @@ const SortableProject = ({ project, onProjectClick, onWatchDemo }: SortableProje
       className="row-hover -mx-3 border-b border-border px-3 py-7 pb-10 last:border-b-0 sm:pb-7"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        {visual ? (
-          <div
-            className={`mt-1 flex h-[4.5rem] w-[7.25rem] shrink-0 items-center justify-center overflow-hidden border border-border bg-card ${
-              visual.kind === "logo" ? "p-2" : ""
-            }`}
-          >
-            <img
-              src={visual.src}
-              alt=""
-              className={visual.kind === "logo" ? "h-10 w-10 object-contain" : "h-full w-full object-cover"}
-            />
-          </div>
-        ) : null}
+        <ProjectMark title={project.title} />
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-4">
             <h3 className="font-serif text-2xl text-foreground">{project.title}</h3>
@@ -182,7 +167,6 @@ export const Projects = () => {
           skills: project.technologies || [],
           github: project.github_url || "",
           description: project.description,
-          imageUrl: project.image_url || "",
           display_order: project.display_order || 0,
         };
 
@@ -225,12 +209,12 @@ export const Projects = () => {
         <SectionHeading title="Projects" icon={FolderKanban} />
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-2 flex h-auto w-full flex-wrap justify-start gap-x-5 gap-y-2 rounded-none border-b border-border bg-transparent p-0">
+          <TabsList className="mb-2 flex h-auto w-full flex-wrap justify-start gap-x-4 gap-y-2 rounded-none border-b border-border bg-transparent p-0 md:flex-nowrap md:gap-x-3 md:overflow-x-auto lg:gap-x-4">
             {PROJECT_CATEGORIES.map((category) => (
               <TabsTrigger
                 key={category.id}
                 value={category.id}
-                className="inline-flex items-center gap-2 rounded-none border-b-2 border-transparent bg-transparent px-0 py-3 text-sm text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none data-[state=active]:[&_svg]:text-primary"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-none border-b-2 border-transparent bg-transparent px-0 py-3 text-[13px] text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none data-[state=active]:[&_svg]:text-primary md:gap-2 md:text-sm"
               >
                 <SiteIcon icon={category.icon} className="h-3.5 w-3.5" />
                 {category.label}

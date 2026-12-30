@@ -1,5 +1,3 @@
-import { demoForGithub } from "@/data/projectDemos";
-
 const LOGO_BY_KEYWORD: Array<[string, string]> = [
   ["cloudpilot", "/project-logos/cloudpilot.png"],
   ["strata", "/project-logos/strata.png"],
@@ -14,21 +12,22 @@ const LOGO_BY_KEYWORD: Array<[string, string]> = [
   ["traceveil", "/project-logos/traceveil.png"],
 ];
 
-export function projectVisual(title: string, github?: string | null, imageUrl?: string | null) {
-  if (imageUrl) {
-    return { src: imageUrl, kind: "image" as const };
-  }
+export function projectInitials(title: string) {
+  const words = title
+    .split(/[:\s/&-]+/)
+    .map((word) => word.replace(/[^A-Za-z0-9]/g, ""))
+    .filter(Boolean);
+  const first = words[0]?.[0] ?? "P";
+  const second = words[1]?.[0] ?? words[0]?.[1] ?? "";
+  return `${first}${second}`.toUpperCase();
+}
 
-  const demo = demoForGithub(github);
-  if (demo?.poster) {
-    return { src: demo.poster, kind: "poster" as const };
-  }
-
+export function projectVisual(title: string) {
   const lower = title.toLowerCase();
   const logo = LOGO_BY_KEYWORD.find(([keyword]) => lower.includes(keyword))?.[1];
   if (logo) {
     return { src: logo, kind: "logo" as const };
   }
 
-  return null;
+  return { kind: "mark" as const, initials: projectInitials(title) };
 }
