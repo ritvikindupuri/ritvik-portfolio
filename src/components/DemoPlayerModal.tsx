@@ -1,6 +1,5 @@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ProjectDemo, youtubeEmbedUrl } from "@/data/projectDemos";
-import { ExternalLink } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 interface DemoPlayerModalProps {
@@ -34,14 +33,12 @@ export const DemoPlayerModal = ({ open, title, demo, onOpenChange }: DemoPlayerM
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
-        className="w-[calc(100vw-1.25rem)] max-w-4xl gap-0 overflow-hidden border-primary/30 bg-card p-0 shadow-glow sm:rounded-2xl [&>button]:right-3 [&>button]:top-3 [&>button]:flex [&>button]:h-10 [&>button]:w-10 [&>button]:items-center [&>button]:justify-center [&>button]:rounded-lg [&>button]:bg-background/80 [&>button]:opacity-100 [&>button]:ring-offset-0"
+        className="w-[calc(100vw-1.25rem)] max-w-4xl gap-0 overflow-hidden border-border bg-card p-0 sm:rounded-md"
         onCloseAutoFocus={(event) => event.preventDefault()}
       >
-        <DialogHeader className="space-y-1 border-b border-primary/20 px-4 py-4 pr-12 text-left sm:px-6">
-          <DialogTitle className="text-lg font-bold text-foreground sm:text-xl">{title} demo</DialogTitle>
-          <DialogDescription className="text-sm text-muted-foreground">
-            Watch the {title} project demo.
-          </DialogDescription>
+        <DialogHeader className="space-y-1 border-b border-border px-4 py-4 pr-12 text-left sm:px-6">
+          <DialogTitle className="font-serif text-xl font-medium text-foreground">{title} demo</DialogTitle>
+          <DialogDescription className="text-sm text-muted-foreground">Watch the {title} project demo.</DialogDescription>
         </DialogHeader>
 
         <div className="relative aspect-video w-full bg-black">
@@ -61,13 +58,7 @@ export const DemoPlayerModal = ({ open, title, demo, onOpenChange }: DemoPlayerM
           )}
           {open && embedUrl && (
             <>
-              {demo?.poster && (
-                <img
-                  src={demo.poster}
-                  alt=""
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              )}
+              {demo?.poster && <img src={demo.poster} alt="" className="absolute inset-0 h-full w-full object-cover" />}
               <iframe
                 src={embedUrl}
                 title={`${title} demo video`}
@@ -80,15 +71,9 @@ export const DemoPlayerModal = ({ open, title, demo, onOpenChange }: DemoPlayerM
           )}
         </div>
         {open && demo?.youtubeUrl && (
-          <div className="border-t border-primary/20 px-4 py-3 sm:px-6">
-            <a
-              href={demo.youtubeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-accent transition-colors"
-            >
+          <div className="border-t border-border px-4 py-3 sm:px-6">
+            <a href={demo.youtubeUrl} target="_blank" rel="noopener noreferrer" className="text-link text-sm">
               Watch on YouTube
-              <ExternalLink className="h-4 w-4" />
             </a>
           </div>
         )}

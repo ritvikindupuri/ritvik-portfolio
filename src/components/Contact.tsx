@@ -1,62 +1,36 @@
-import { motion } from "framer-motion";
-import { useState } from "react";
-import { Mail, Github, Linkedin, Send } from "lucide-react";
+import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
-import { z } from "zod";
+import { Textarea } from "@/components/ui/textarea";
 import { useVisitorTracker } from "@/components/VisitorTrackerProvider";
+import { supabase } from "@/integrations/supabase/client";
+import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import { toast } from "sonner";
+import { z } from "zod";
 
 const contactFormSchema = z.object({
-  name: z.string()
-    .trim()
-    .min(1, "Name is required")
-    .max(100, "Name must be less than 100 characters"),
-  email: z.string()
-    .trim()
-    .email("Invalid email address")
-    .max(255, "Email must be less than 255 characters"),
-  message: z.string()
-    .trim()
-    .min(1, "Message is required")
-    .max(2000, "Message must be less than 2000 characters"),
+  name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
+  email: z.string().trim().email("Invalid email address").max(255, "Email must be less than 255 characters"),
+  message: z.string().trim().min(1, "Message is required").max(2000, "Message must be less than 2000 characters"),
 });
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export const Contact = () => {
   const [isEmailDialogOpen, setIsEmailDialogOpen] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSending, setIsSending] = useState(false);
   const { trackContactClick } = useVisitorTracker();
+  const reduceMotion = useReducedMotion();
 
   const contactInfo = [
+    { label: "Personal Email", value: "ritvik.indupuri@gmail.com", href: "mailto:ritvik.indupuri@gmail.com" },
+    { label: "University Email", value: "rindupur@purdue.edu", href: "mailto:rindupur@purdue.edu" },
+    { label: "GitHub", value: "github.com/ritvikindupuri", href: "https://github.com/ritvikindupuri" },
     {
-      icon: Mail,
-      label: "Personal Email",
-      value: "ritvik.indupuri@gmail.com",
-      href: "mailto:ritvik.indupuri@gmail.com",
-    },
-    {
-      icon: Mail,
-      label: "University Email",
-      value: "rindupur@purdue.edu",
-      href: "mailto:rindupur@purdue.edu",
-    },
-    {
-      icon: Github,
-      label: "GitHub",
-      value: "github.com/ritvikindupuri",
-      href: "https://github.com/ritvikindupuri",
-    },
-    {
-      icon: Linkedin,
       label: "LinkedIn",
       value: "linkedin.com/in/ritvik-indupuri",
       href: "https://www.linkedin.com/in/ritvik-indupuri-4b6037288/",
@@ -68,15 +42,11 @@ export const Contact = () => {
     setIsSending(true);
 
     try {
-      // Validate form data
       const validatedData = contactFormSchema.parse(formData);
-
-      const { error } = await supabase.functions.invoke('send-contact-email', {
+      const { error } = await supabase.functions.invoke("send-contact-email", {
         body: validatedData,
       });
-
       if (error) throw error;
-
       toast.success("Message sent successfully! I'll get back to you soon.");
       setFormData({ name: "", email: "", message: "" });
       setIsEmailDialogOpen(false);
@@ -84,7 +54,7 @@ export const Contact = () => {
       if (error instanceof z.ZodError) {
         toast.error(error.errors[0].message);
       } else {
-        console.error('Error sending email:', error);
+        console.error("Error sending email:", error);
         toast.error("Failed to send message. Please email me directly at ritvik.indupuri@gmail.com");
       }
     } finally {
@@ -93,177 +63,102 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 px-4 bg-gradient-to-b from-background to-card/30 relative overflow-hidden">
-      <div className="absolute inset-0 bg-grid-pattern opacity-5" />
-      
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="max-w-5xl mx-auto relative z-10"
-      >
-        <div className="text-center mb-16">
-          <motion.div
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 mb-6"
-          >
-            <Mail className="w-8 h-8 text-primary" />
-          </motion.div>
-          
-          <h2 className="text-5xl md:text-6xl font-bold mb-4 text-gradient-cyber">
-            Get In Touch
-          </h2>
-          
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Let's connect and discuss opportunities in cybersecurity, cloud computing, and AI development
-          </p>
-        </div>
+    <section id="contact" className="section-block">
+      <div className="site-shell">
+        <SectionHeading
+          title="Contact"
+          description="Open to cybersecurity internships in cloud security and container security."
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
-          {contactInfo.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <motion.a
-                key={item.label}
-                href={item.href}
-                target={item.label === "GitHub" || item.label === "LinkedIn" ? "_blank" : undefined}
-                rel={item.label === "GitHub" || item.label === "LinkedIn" ? "noopener noreferrer" : undefined}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                onClick={() => trackContactClick(item.label, item.value)}
-                className="group relative bg-card/50 backdrop-blur-sm border border-border rounded-xl p-6 hover:border-primary/50 hover:shadow-elegant transition-all duration-300"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors flex-shrink-0">
-                    <Icon className="w-6 h-6 text-primary" />
-                  </div>
-                  
-                  <div className="flex-1 min-w-0">
-                    <h3 className="text-sm font-semibold text-muted-foreground mb-1">
-                      {item.label}
-                    </h3>
-                    <p className="text-lg font-medium text-foreground group-hover:text-primary transition-colors break-words">
-                      {item.value}
-                    </p>
-                  </div>
-                </div>
-                
-                <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </motion.a>
-            );
-          })}
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-center"
-        >
-          <p className="text-muted-foreground mb-6">
-            Available for cybersecurity internships, cloud development roles, and AI/ML projects
-          </p>
-          
-          <div className="flex flex-wrap justify-center gap-4">
-            <Dialog open={isEmailDialogOpen} onOpenChange={(open) => {
-              setIsEmailDialogOpen(open);
-              if (open) trackContactClick('Email Form', 'send-email-dialog');
-            }}>
-              <DialogTrigger asChild>
-                <Button size="lg" className="gap-2">
-                  <Mail className="w-4 h-4" />
-                  Send Email
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="sm:max-w-md">
-                <DialogHeader>
-                  <DialogTitle>Send me a message</DialogTitle>
-                  <DialogDescription>
-                    Fill out the form below and I'll get back to you as soon as possible.
-                  </DialogDescription>
-                </DialogHeader>
-                <form onSubmit={handleSubmit} className="space-y-4 mt-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Name</Label>
-                    <Input
-                      id="name"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Your name"
-                      maxLength={100}
-                      required
-                    />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="your.email@example.com"
-                      maxLength={255}
-                      required
-                    />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <Label htmlFor="message">Message</Label>
-                    <Textarea
-                      id="message"
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Your message..."
-                      rows={5}
-                      maxLength={2000}
-                      required
-                    />
-                    <p className="text-xs text-muted-foreground text-right">
-                      {formData.message.length}/2000
-                    </p>
-                  </div>
-                  
-                  <Button type="submit" className="w-full" disabled={isSending}>
-                    {isSending ? (
-                      "Sending..."
-                    ) : (
-                      <>
-                        <Send className="w-4 h-4 mr-2" />
-                        Send Message
-                      </>
-                    )}
-                  </Button>
-                </form>
-              </DialogContent>
-            </Dialog>
-            
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="gap-2"
+        <div className="divide-y divide-border border-y border-border">
+          {contactInfo.map((item, index) => (
+            <motion.a
+              key={item.label}
+              href={item.href}
+              target={item.label === "GitHub" || item.label === "LinkedIn" ? "_blank" : undefined}
+              rel={item.label === "GitHub" || item.label === "LinkedIn" ? "noopener noreferrer" : undefined}
+              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : index * 0.04, ease }}
+              onClick={() => trackContactClick(item.label, item.value)}
+              className="flex flex-col gap-1 py-4 transition-colors hover:bg-accent/30 sm:flex-row sm:items-baseline sm:justify-between"
             >
-              <a 
-                href="https://www.linkedin.com/in/ritvik-indupuri-4b6037288/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                onClick={() => trackContactClick('LinkedIn Button', 'linkedin-connect')}
-              >
-                <Linkedin className="w-4 h-4" />
-                Connect on LinkedIn
-              </a>
-            </Button>
-          </div>
-        </motion.div>
-      </motion.div>
+              <span className="text-sm text-muted-foreground">{item.label}</span>
+              <span className="text-foreground">{item.value}</span>
+            </motion.a>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Dialog
+            open={isEmailDialogOpen}
+            onOpenChange={(open) => {
+              setIsEmailDialogOpen(open);
+              if (open) trackContactClick("Email Form", "send-email-dialog");
+            }}
+          >
+            <DialogTrigger asChild>
+              <Button>Send email</Button>
+            </DialogTrigger>
+            <DialogContent className="border-border bg-background sm:max-w-md">
+              <DialogHeader>
+                <DialogTitle className="font-serif text-2xl font-medium">Send a message</DialogTitle>
+                <DialogDescription>I will reply as soon as I can.</DialogDescription>
+              </DialogHeader>
+              <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="name">Name</Label>
+                  <Input
+                    id="name"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    maxLength={100}
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    maxLength={255}
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="message">Message</Label>
+                  <Textarea
+                    id="message"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    rows={5}
+                    maxLength={2000}
+                    required
+                  />
+                  <p className="text-right text-xs text-muted-foreground">{formData.message.length}/2000</p>
+                </div>
+                <Button type="submit" className="w-full" disabled={isSending}>
+                  {isSending ? "Sending..." : "Send message"}
+                </Button>
+              </form>
+            </DialogContent>
+          </Dialog>
+
+          <Button asChild variant="outline">
+            <a
+              href="https://www.linkedin.com/in/ritvik-indupuri-4b6037288/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackContactClick("LinkedIn Button", "linkedin-connect")}
+            >
+              LinkedIn
+            </a>
+          </Button>
+        </div>
+      </div>
     </section>
   );
 };

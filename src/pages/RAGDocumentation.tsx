@@ -8,7 +8,7 @@ const RAGDocumentation = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 border-b border-border bg-background">
         <div className="container flex h-16 items-center px-4">
           <Link to="/">
             <Button variant="ghost" size="sm" className="gap-2">
@@ -17,7 +17,7 @@ const RAGDocumentation = () => {
             </Button>
           </Link>
           <div className="ml-auto flex items-center gap-2">
-            <Badge variant="outline" className="border-primary/50 text-primary">
+            <Badge variant="outline" className="border-border text-muted-foreground">
               Technical Documentation
             </Badge>
           </div>
@@ -26,16 +26,11 @@ const RAGDocumentation = () => {
 
       <main className="container max-w-5xl px-4 py-12">
         {/* Title Section */}
-        <div className="mb-12 text-center">
-          <div className="mb-4 flex justify-center">
-            <div className="rounded-full bg-primary/10 p-4">
-              <Brain className="h-12 w-12 text-primary" />
-            </div>
-          </div>
-          <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
+        <div className="mb-12">
+          <h1 className="mb-4 font-serif text-4xl font-medium tracking-tight md:text-5xl">
             Semantic RAG Architecture
           </h1>
-          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+          <p className="max-w-2xl text-lg text-muted-foreground">
             A deep dive into the Retrieval-Augmented Generation system powering the portfolio chatbot
           </p>
         </div>
@@ -74,7 +69,7 @@ const RAGDocumentation = () => {
               <div className="flex min-w-[800px] items-center justify-between gap-4">
                 {/* User Query */}
                 <div className="flex flex-col items-center gap-2">
-                  <div className="rounded-lg bg-primary/20 p-3">
+                  <div className="border border-border bg-card p-3">
                     <MessageSquare className="h-8 w-8 text-primary" />
                   </div>
                   <span className="text-sm font-medium">User Query</span>
@@ -84,8 +79,8 @@ const RAGDocumentation = () => {
                 
                 {/* Embedding */}
                 <div className="flex flex-col items-center gap-2">
-                  <div className="rounded-lg bg-amber-500/20 p-3">
-                    <Code className="h-8 w-8 text-amber-500" />
+                  <div className="border border-border bg-card p-3">
+                    <Code className="h-8 w-8 text-primary" />
                   </div>
                   <span className="text-sm font-medium">OpenAI Embedding</span>
                   <span className="text-xs text-muted-foreground">text-embedding-3-small</span>
@@ -95,8 +90,8 @@ const RAGDocumentation = () => {
                 
                 {/* Vector Search */}
                 <div className="flex flex-col items-center gap-2">
-                  <div className="rounded-lg bg-cyan-500/20 p-3">
-                    <Search className="h-8 w-8 text-cyan-500" />
+                  <div className="border border-border bg-card p-3">
+                    <Search className="h-8 w-8 text-primary" />
                   </div>
                   <span className="text-sm font-medium">Vector Search</span>
                   <span className="text-xs text-muted-foreground">pgvector cosine</span>
@@ -106,8 +101,8 @@ const RAGDocumentation = () => {
                 
                 {/* Database */}
                 <div className="flex flex-col items-center gap-2">
-                  <div className="rounded-lg bg-green-500/20 p-3">
-                    <Database className="h-8 w-8 text-green-500" />
+                  <div className="border border-border bg-card p-3">
+                    <Database className="h-8 w-8 text-primary" />
                   </div>
                   <span className="text-sm font-medium">Supabase</span>
                   <span className="text-xs text-muted-foreground">7 tables indexed</span>
@@ -117,8 +112,8 @@ const RAGDocumentation = () => {
                 
                 {/* LLM */}
                 <div className="flex flex-col items-center gap-2">
-                  <div className="rounded-lg bg-purple-500/20 p-3">
-                    <Brain className="h-8 w-8 text-purple-500" />
+                  <div className="border border-border bg-card p-3">
+                    <Brain className="h-8 w-8 text-primary" />
                   </div>
                   <span className="text-sm font-medium">Gemini 2.5 Pro</span>
                   <span className="text-xs text-muted-foreground">via Lovable AI</span>
@@ -136,7 +131,7 @@ const RAGDocumentation = () => {
             <Card className="border-border/50 bg-card/50">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <Zap className="h-5 w-5 text-amber-500" />
+                  <Zap className="h-5 w-5 text-primary" />
                   Embedding Generation
                 </CardTitle>
               </CardHeader>
@@ -160,7 +155,7 @@ const RAGDocumentation = () => {
             <Card className="border-border/50 bg-card/50">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <Database className="h-5 w-5 text-green-500" />
+                  <Database className="h-5 w-5 text-primary" />
                   Vector Database
                 </CardTitle>
               </CardHeader>
@@ -186,7 +181,7 @@ const RAGDocumentation = () => {
             <Card className="border-border/50 bg-card/50">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <Search className="h-5 w-5 text-cyan-500" />
+                  <Search className="h-5 w-5 text-primary" />
                   Semantic Search
                 </CardTitle>
               </CardHeader>
@@ -210,7 +205,7 @@ const RAGDocumentation = () => {
             <Card className="border-border/50 bg-card/50">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <MessageSquare className="h-5 w-5 text-purple-500" />
+                  <MessageSquare className="h-5 w-5 text-primary" />
                   Chat Orchestrator
                 </CardTitle>
               </CardHeader>
@@ -297,16 +292,16 @@ const RAGDocumentation = () => {
           <h2 className="mb-6 text-2xl font-bold">Technology Stack</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { name: "OpenAI Embeddings", desc: "text-embedding-3-small (768d)", color: "bg-amber-500/20 text-amber-500" },
-              { name: "Supabase pgvector", desc: "Vector storage & similarity search", color: "bg-green-500/20 text-green-500" },
-              { name: "Gemini 2.5 Pro", desc: "Response generation LLM", color: "bg-purple-500/20 text-purple-500" },
-              { name: "Lovable AI Gateway", desc: "LLM API routing", color: "bg-primary/20 text-primary" },
-              { name: "Deno Edge Functions", desc: "Serverless compute layer", color: "bg-cyan-500/20 text-cyan-500" },
-              { name: "PostgreSQL", desc: "RPC functions for search", color: "bg-blue-500/20 text-blue-500" },
+              { name: "OpenAI Embeddings", desc: "text-embedding-3-small (768d)" },
+              { name: "Supabase pgvector", desc: "Vector storage & similarity search" },
+              { name: "Gemini 2.5 Pro", desc: "Response generation LLM" },
+              { name: "Lovable AI Gateway", desc: "LLM API routing" },
+              { name: "Deno Edge Functions", desc: "Serverless compute layer" },
+              { name: "PostgreSQL", desc: "RPC functions for search" },
             ].map((tech) => (
-              <Card key={tech.name} className="border-border/50 bg-card/50">
+              <Card key={tech.name} className="border-border bg-card">
                 <CardContent className="flex items-center gap-3 pt-6">
-                  <div className={`rounded-lg p-2 ${tech.color}`}>
+                  <div className="border border-border p-2 text-primary">
                     <Server className="h-5 w-5" />
                   </div>
                   <div>
@@ -429,7 +424,7 @@ const response = await fetch(
 
         {/* Footer */}
         <footer className="border-t border-border/40 pt-8 text-center text-sm text-muted-foreground">
-          <p>Built by Ritvik Indupuri • Part of the AI Engineering Portfolio</p>
+          <p>Built by Ritvik Indupuri</p>
           <div className="mt-4">
             <Link to="/">
               <Button variant="outline" size="sm">

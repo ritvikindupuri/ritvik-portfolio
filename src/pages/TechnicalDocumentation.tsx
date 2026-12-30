@@ -22,41 +22,41 @@ import "prismjs/components/prism-python";
 import "prismjs/components/prism-css";
 import "prismjs/components/prism-markdown";
 
-// Initialize mermaid with dark theme settings
+// Initialize mermaid with the warm charcoal portfolio palette
 mermaid.initialize({
   startOnLoad: false,
   theme: 'dark',
   themeVariables: {
-    primaryColor: '#22d3ee',
-    primaryTextColor: '#f8fafc',
-    primaryBorderColor: '#22d3ee',
-    lineColor: '#64748b',
-    secondaryColor: '#1e293b',
-    tertiaryColor: '#0f172a',
-    background: '#0f172a',
-    mainBkg: '#1e293b',
-    secondBkg: '#0f172a',
-    nodeBorder: '#22d3ee',
-    clusterBkg: '#1e293b',
-    clusterBorder: '#334155',
-    defaultLinkColor: '#64748b',
-    titleColor: '#f8fafc',
-    edgeLabelBackground: '#1e293b',
-    nodeTextColor: '#f8fafc',
-    actorTextColor: '#f8fafc',
-    actorLineColor: '#64748b',
-    signalColor: '#22d3ee',
-    signalTextColor: '#f8fafc',
-    labelBoxBkgColor: '#1e293b',
-    labelBoxBorderColor: '#334155',
-    labelTextColor: '#f8fafc',
-    loopTextColor: '#f8fafc',
-    noteBorderColor: '#22d3ee',
-    noteBkgColor: '#1e293b',
-    noteTextColor: '#f8fafc',
-    activationBorderColor: '#22d3ee',
-    activationBkgColor: '#1e293b',
-    sequenceNumberColor: '#f8fafc',
+    primaryColor: '#c1a067',
+    primaryTextColor: '#f1eee9',
+    primaryBorderColor: '#c1a067',
+    lineColor: '#b4aea7',
+    secondaryColor: '#2a2622',
+    tertiaryColor: '#171512',
+    background: '#171512',
+    mainBkg: '#2a2622',
+    secondBkg: '#171512',
+    nodeBorder: '#c1a067',
+    clusterBkg: '#2a2622',
+    clusterBorder: '#3d3832',
+    defaultLinkColor: '#b4aea7',
+    titleColor: '#f1eee9',
+    edgeLabelBackground: '#2a2622',
+    nodeTextColor: '#f1eee9',
+    actorTextColor: '#f1eee9',
+    actorLineColor: '#b4aea7',
+    signalColor: '#c1a067',
+    signalTextColor: '#f1eee9',
+    labelBoxBkgColor: '#2a2622',
+    labelBoxBorderColor: '#3d3832',
+    labelTextColor: '#f1eee9',
+    loopTextColor: '#f1eee9',
+    noteBorderColor: '#c1a067',
+    noteBkgColor: '#2a2622',
+    noteTextColor: '#f1eee9',
+    activationBorderColor: '#c1a067',
+    activationBkgColor: '#2a2622',
+    sequenceNumberColor: '#f1eee9',
   },
   flowchart: {
     htmlLabels: true,
@@ -367,7 +367,7 @@ const TechnicalDocumentation = () => {
         diagramIcon = "📋";
       }
 
-      return `<div class="my-8 rounded-lg border border-border bg-gradient-to-br from-muted/30 to-muted/10 overflow-hidden">
+      return `<div class="my-8 overflow-hidden rounded-md border border-border bg-card">
         <div class="px-4 py-3 bg-muted/50 border-b border-border flex items-center gap-2">
           <span class="text-lg">${diagramIcon}</span>
           <span class="font-semibold text-sm">${diagramType}</span>
@@ -412,7 +412,7 @@ const TechnicalDocumentation = () => {
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
       
-      return `<pre class="my-6 p-4 bg-[#1d1f21] rounded-lg overflow-x-auto border border-border"><code class="language-${language} text-sm font-mono">${escapedCode}</code></pre>`;
+      return `<pre class="my-6 overflow-x-auto rounded-md border border-border bg-muted p-4"><code class="language-${language} text-sm font-mono">${escapedCode}</code></pre>`;
     });
 
     // Convert tables
@@ -509,9 +509,9 @@ const TechnicalDocumentation = () => {
 
       {/* Search Overlay */}
       {isSearchOpen && (
-        <div className="no-print fixed inset-0 z-[60] bg-background/80 backdrop-blur-sm" onClick={() => setIsSearchOpen(false)}>
+        <div className="no-print fixed inset-0 z-[60] bg-background/90" onClick={() => setIsSearchOpen(false)}>
           <div className="container max-w-2xl px-4 pt-20" onClick={e => e.stopPropagation()}>
-            <Card className="shadow-2xl border-primary/20">
+            <Card className="border-border bg-card">
               <CardContent className="p-4">
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -575,7 +575,7 @@ const TechnicalDocumentation = () => {
       )}
 
       {/* Header - Hidden in print */}
-      <header className="no-print sticky top-0 z-50 border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="no-print sticky top-0 z-50 border-b border-border bg-background">
         <div className="container flex h-16 items-center px-4">
           <Link to="/">
             <Button variant="ghost" size="sm" className="gap-2">
@@ -611,7 +611,7 @@ const TechnicalDocumentation = () => {
               <Download className="h-4 w-4" />
               <span className="hidden sm:inline">Save as PDF</span>
             </Button>
-            <Badge variant="outline" className="border-primary/50 text-primary hidden md:inline-flex">
+            <Badge variant="outline" className="hidden border-border text-muted-foreground md:inline-flex">
               Technical Documentation
             </Badge>
           </div>
@@ -627,13 +627,8 @@ const TechnicalDocumentation = () => {
         ) : markdown ? (
           <>
             {/* Document Header */}
-            <div className="mb-8 text-center no-print">
-              <div className="mb-4 flex justify-center">
-                <div className="rounded-full bg-primary/10 p-4">
-                  <FileText className="h-12 w-12 text-primary" />
-                </div>
-              </div>
-              <h1 className="mb-2 text-3xl font-bold tracking-tight md:text-4xl">
+            <div className="mb-8 no-print">
+              <h1 className="mb-2 font-serif text-3xl font-medium tracking-tight md:text-4xl">
                 Technical Documentation
               </h1>
               <p className="text-muted-foreground">
@@ -689,7 +684,7 @@ const TechnicalDocumentation = () => {
       {showScrollTop && (
         <button
           onClick={scrollToTop}
-          className="no-print fixed bottom-6 right-6 p-3 rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 transition-all duration-300 z-50"
+          className="no-print fixed bottom-6 right-6 z-50 rounded-md border border-border bg-card p-3 text-foreground hover:bg-accent"
           aria-label="Scroll to top"
         >
           <ChevronUp className="h-5 w-5" />

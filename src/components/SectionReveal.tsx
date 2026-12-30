@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 interface SectionRevealProps {
   children: ReactNode;
@@ -8,54 +8,38 @@ interface SectionRevealProps {
   direction?: "up" | "down" | "left" | "right" | "none";
 }
 
-export const SectionReveal = ({ 
-  children, 
+const ease = [0.22, 1, 0.36, 1] as const;
+
+export const SectionReveal = ({
+  children,
   className = "",
   delay = 0,
-  direction = "up"
+  direction = "up",
 }: SectionRevealProps) => {
-  const getInitialPosition = () => {
-    switch (direction) {
-      case "up":
-        return { opacity: 0, y: 60 };
-      case "down":
-        return { opacity: 0, y: -60 };
-      case "left":
-        return { opacity: 0, x: 60 };
-      case "right":
-        return { opacity: 0, x: -60 };
-      case "none":
-        return { opacity: 0, scale: 0.95 };
-      default:
-        return { opacity: 0, y: 60 };
-    }
-  };
+  const reduceMotion = useReducedMotion();
 
-  const getFinalPosition = () => {
-    switch (direction) {
-      case "up":
-      case "down":
-        return { opacity: 1, y: 0 };
-      case "left":
-      case "right":
-        return { opacity: 1, x: 0 };
-      case "none":
-        return { opacity: 1, scale: 1 };
-      default:
-        return { opacity: 1, y: 0 };
-    }
-  };
+  const offset = reduceMotion
+    ? { opacity: 1, x: 0, y: 0 }
+    : direction === "left"
+      ? { opacity: 0, x: 16 }
+      : direction === "right"
+        ? { opacity: 0, x: -16 }
+        : direction === "down"
+          ? { opacity: 0, y: -12 }
+          : direction === "none"
+            ? { opacity: 0 }
+            : { opacity: 0, y: 16 };
 
   return (
     <motion.div
       className={className}
-      initial={getInitialPosition()}
-      whileInView={getFinalPosition()}
-      viewport={{ once: true, margin: "-100px" }}
+      initial={offset}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
       transition={{
-        duration: 0.7,
-        delay,
-        ease: [0.25, 0.4, 0.25, 1]
+        duration: reduceMotion ? 0 : 0.45,
+        delay: reduceMotion ? 0 : delay,
+        ease,
       }}
     >
       {children}
@@ -63,33 +47,34 @@ export const SectionReveal = ({
   );
 };
 
-// Staggered children animation wrapper
 interface StaggerContainerProps {
   children: ReactNode;
   className?: string;
   staggerDelay?: number;
 }
 
-export const StaggerContainer = ({ 
-  children, 
+export const StaggerContainer = ({
+  children,
   className = "",
-  staggerDelay = 0.1
+  staggerDelay = 0.06,
 }: StaggerContainerProps) => {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }}
+      viewport={{ once: true, margin: "-40px" }}
       variants={{
-        hidden: { opacity: 0 },
+        hidden: { opacity: reduceMotion ? 1 : 0 },
         visible: {
           opacity: 1,
           transition: {
-            staggerChildren: staggerDelay,
-            delayChildren: 0.1
-          }
-        }
+            staggerChildren: reduceMotion ? 0 : staggerDelay,
+            delayChildren: reduceMotion ? 0 : 0.04,
+          },
+        },
       }}
     >
       {children}
@@ -97,27 +82,27 @@ export const StaggerContainer = ({
   );
 };
 
-// Individual stagger item
 interface StaggerItemProps {
   children: ReactNode;
   className?: string;
 }
 
 export const StaggerItem = ({ children, className = "" }: StaggerItemProps) => {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 30, scale: 0.95 },
-        visible: { 
-          opacity: 1, 
-          y: 0, 
-          scale: 1,
+        hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 12 },
+        visible: {
+          opacity: 1,
+          y: 0,
           transition: {
-            duration: 0.5,
-            ease: [0.25, 0.4, 0.25, 1]
-          }
-        }
+            duration: reduceMotion ? 0 : 0.4,
+            ease,
+          },
+        },
       }}
     >
       {children}

@@ -2,90 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Cyber-ML Hybrid Design System
-   Blends cybersecurity aesthetics with machine learning/AI neural network visuals
+/* Warm charcoal portfolio system.
+   Deep ink background, warm off-white type, one brass accent.
    All colors MUST be HSL.
 */
 
 @layer base {
   :root {
-    /* Core Colors - Deep Neural Network Dark */
-    --background: 230 25% 4%;
-    --foreground: 210 40% 96%;
+    --background: 28 11% 8%;
+    --foreground: 40 20% 93%;
 
-    --card: 230 25% 7%;
-    --card-foreground: 210 40% 96%;
+    --card: 28 9% 11%;
+    --card-foreground: 40 20% 93%;
 
-    --popover: 230 25% 9%;
-    --popover-foreground: 210 40% 96%;
+    --popover: 28 9% 12%;
+    --popover-foreground: 40 20% 93%;
 
-    /* Primary - Neural Cyan */
-    --primary: 185 100% 50%;
-    --primary-foreground: 230 25% 4%;
+    /* Brass, used sparingly for links, active tabs, and key actions */
+    --primary: 36 42% 58%;
+    --primary-foreground: 28 16% 10%;
 
-    /* Secondary - Deep Slate */
-    --secondary: 230 20% 14%;
-    --secondary-foreground: 210 40% 96%;
+    --secondary: 28 8% 15%;
+    --secondary-foreground: 40 16% 90%;
 
-    --muted: 230 20% 14%;
-    --muted-foreground: 220 15% 55%;
+    --muted: 28 8% 14%;
+    --muted-foreground: 32 8% 68%;
 
-    /* Accent - ML Magenta/Purple */
-    --accent: 280 85% 60%;
-    --accent-foreground: 210 40% 96%;
+    /* Surface hover, not a second brand color */
+    --accent: 28 8% 16%;
+    --accent-foreground: 40 20% 93%;
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 210 40% 96%;
+    --destructive: 8 52% 46%;
+    --destructive-foreground: 40 20% 96%;
 
-    /* Borders & Inputs */
-    --border: 230 20% 18%;
-    --input: 230 20% 14%;
-    --ring: 185 100% 50%;
+    --border: 30 8% 22%;
+    --input: 28 8% 16%;
+    --ring: 36 42% 58%;
 
-    --radius: 0.5rem;
+    --radius: 0.375rem;
 
-    /* Cyber-ML Theme Colors */
-    --cyber-glow: 185 100% 50%;
-    --cyber-purple: 280 85% 60%;
-    --cyber-matrix: 160 100% 45%;
-    --neural-pink: 330 85% 60%;
-    --data-blue: 210 100% 60%;
-    
-    /* Gradients */
-    --gradient-cyber: linear-gradient(135deg, hsl(185 100% 50%) 0%, hsl(280 85% 60%) 100%);
-    --gradient-neural: linear-gradient(135deg, hsl(280 85% 60%) 0%, hsl(330 85% 60%) 100%);
-    --gradient-hero: radial-gradient(ellipse at 50% 0%, hsl(230 25% 12%) 0%, hsl(230 25% 4%) 70%);
-    --gradient-card: linear-gradient(145deg, hsl(230 25% 9%) 0%, hsl(230 25% 6%) 100%);
-    --gradient-glow: radial-gradient(circle, hsl(185 100% 50% / 0.15) 0%, transparent 70%);
-    
-    /* Shadows */
-    --shadow-glow: 0 0 40px hsl(185 100% 50% / 0.3);
-    --shadow-purple: 0 0 40px hsl(280 85% 60% / 0.3);
-    --shadow-card: 0 8px 32px hsl(230 25% 2% / 0.6);
-    --shadow-elegant: 0 20px 60px -10px hsl(185 100% 50% / 0.15);
-    
-    /* Spacing */
-    --spacing-section: 8rem;
-    --spacing-component: 3rem;
-    
-    /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    --transition-glow: all 0.5s ease;
-
-    --sidebar-background: 230 25% 7%;
-    --sidebar-foreground: 210 40% 96%;
-    --sidebar-primary: 185 100% 50%;
-    --sidebar-primary-foreground: 230 25% 4%;
-    --sidebar-accent: 230 20% 14%;
-    --sidebar-accent-foreground: 210 40% 96%;
-    --sidebar-border: 230 20% 18%;
-    --sidebar-ring: 185 100% 50%;
+    --sidebar-background: 28 9% 11%;
+    --sidebar-foreground: 40 20% 93%;
+    --sidebar-primary: 36 42% 58%;
+    --sidebar-primary-foreground: 28 16% 10%;
+    --sidebar-accent: 28 8% 16%;
+    --sidebar-accent-foreground: 40 20% 93%;
+    --sidebar-border: 30 8% 22%;
+    --sidebar-ring: 36 42% 58%;
   }
 
   .dark {
-    --background: 230 25% 4%;
-    --foreground: 210 40% 96%;
+    --background: 28 11% 8%;
+    --foreground: 40 20% 93%;
   }
 }
 
@@ -94,19 +62,40 @@
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
-
-  /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
   }
 
-  /* Custom scrollbar */
+  [id$="-section"],
+  section[id] {
+    scroll-margin-top: 4.75rem;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-family: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.28);
+    color: hsl(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 10px;
+    height: 10px;
   }
 
   ::-webkit-scrollbar-track {
@@ -115,331 +104,56 @@
 
   ::-webkit-scrollbar-thumb {
     background: hsl(var(--border));
-    border-radius: 4px;
+    border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary) / 0.5);
+    background: hsl(var(--muted-foreground) / 0.55);
   }
 }
 
-@layer utilities {
-  /* Cyber-ML Glow Effects */
-  .glow-cyan {
-    box-shadow: 0 0 20px hsl(185 100% 50% / 0.4), 0 0 40px hsl(185 100% 50% / 0.2);
+@layer components {
+  .site-shell {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
   }
 
-  .glow-purple {
-    box-shadow: 0 0 20px hsl(280 85% 60% / 0.4), 0 0 40px hsl(280 85% 60% / 0.2);
+  .section-block {
+    @apply border-t border-border py-16 sm:py-20;
   }
 
-  .glow-text-cyan {
-    text-shadow: 0 0 20px hsl(185 100% 50% / 0.6), 0 0 40px hsl(185 100% 50% / 0.3);
+  .hairline {
+    @apply border-border;
   }
 
-  .glow-text-purple {
-    text-shadow: 0 0 20px hsl(280 85% 60% / 0.6), 0 0 40px hsl(280 85% 60% / 0.3);
-  }
-
-  /* Neural network grid pattern */
-  .neural-grid {
-    background-image: 
-      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-
-  /* Gradient text */
-  .text-gradient-cyber {
-    background: var(--gradient-cyber);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .text-gradient-neural {
-    background: var(--gradient-neural);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    padding-bottom: 0.1em;
-    display: inline-block;
-  }
-
-  /* Animated border gradient */
-  .border-gradient {
-    position: relative;
-  }
-
-  .border-gradient::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--gradient-cyber);
-    -webkit-mask: 
-      linear-gradient(#fff 0 0) content-box, 
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0.5;
-    transition: opacity 0.3s ease;
-  }
-
-  .border-gradient:hover::before {
-    opacity: 1;
-  }
-
-  /* Data flow animation */
-  .data-flow {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      hsl(185 100% 50% / 0.1),
-      hsl(280 85% 60% / 0.1),
-      transparent
-    );
-    background-size: 200% 100%;
-    animation: dataFlow 3s ease-in-out infinite;
-  }
-
-  /* Scan line effect */
-  .scan-lines::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      hsl(var(--background) / 0.03) 2px,
-      hsl(var(--background) / 0.03) 4px
-    );
-    pointer-events: none;
-  }
-}
-
-/* Keyframe Animations */
-@keyframes dataFlow {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes neural-pulse {
-  0%, 100% {
-    box-shadow: 0 0 5px hsl(185 100% 50% / 0.3);
-  }
-  50% {
-    box-shadow: 0 0 20px hsl(185 100% 50% / 0.6), 0 0 40px hsl(280 85% 60% / 0.3);
-  }
-}
-
-@keyframes gridMove {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(40px);
-  }
-}
-
-@keyframes typewriter {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes blink {
-  50% {
-    border-color: transparent;
+  .text-link {
+    @apply text-primary underline-offset-4 transition-colors hover:text-primary/85 hover:underline;
   }
 }
 
 /* Mapbox Same IP Popup Styling */
 .same-ip-popup .mapboxgl-popup-content {
-  background: hsl(230 25% 9%);
-  border: 1px solid hsl(280 85% 60% / 0.5);
-  border-radius: 8px;
-  box-shadow: 0 0 20px hsl(280 85% 60% / 0.3);
+  background: hsl(28 9% 12%);
+  border: 1px solid hsl(30 8% 22%);
+  border-radius: 6px;
+  box-shadow: none;
   padding: 0;
 }
 
 .same-ip-popup .mapboxgl-popup-tip {
-  border-top-color: hsl(230 25% 9%);
-}
-/* ---------- Agentic Security Systems: per-logo effects (ProjectLogo.tsx) ---------- */
-.logo-fx { --fx: 1; overflow: visible; }
-.group:hover .logo-fx, .group:focus-visible .logo-fx { --fx: 1.7; }
-
-/* Glow lives on a ::before layer so filter: drop-shadow never rasterizes (and softens) the logo itself. */
-@keyframes logo-fx-glow {
-  0%, 100% { opacity: calc(0.45 * var(--fx)); transform: translate(-50%, -50%) scale(0.9); }
-  50% { opacity: calc(0.95 * var(--fx)); transform: translate(-50%, -50%) scale(1.15); }
-}
-.logo-fx-cloudpilot { --fx-glow: rgba(255, 153, 0, 0.6); }
-.logo-fx-spectra { --fx-glow: rgba(196, 70, 237, 0.65); }
-.logo-fx-traceveil { --fx-glow: rgba(20, 220, 195, 0.55); }
-.logo-fx-aether { --fx-glow: rgba(255, 45, 45, 0.5); }
-.logo-fx-karma { --fx-glow: rgba(50, 108, 229, 0.45); }
-.logo-fx-containment { --fx-glow: rgba(251, 191, 36, 0.45); }
-.logo-fx-threatlens { --fx-glow: rgba(56, 189, 248, 0.5); }
-.logo-fx-cloudpilot::before,
-.logo-fx-spectra::before,
-.logo-fx-traceveil::before,
-.logo-fx-aether::before,
-.logo-fx-karma::before,
-.logo-fx-containment::before,
-.logo-fx-threatlens::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 85%;
-  height: 85%;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--fx-glow) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-  animation: logo-fx-glow 3.2s ease-in-out infinite;
-}
-.logo-fx-spectra::before { animation-duration: 3.8s; }
-.logo-fx-traceveil::before { animation-duration: 4.2s; }
-.logo-fx-aether::before { animation-duration: 2s; }
-.logo-fx-karma::before { animation-duration: 4s; }
-.logo-fx-containment::before { animation-duration: 3s; }
-.logo-fx-threatlens::before { animation-duration: 5s; }
-.logo-fx-img,
-.logo-fx svg,
-.logo-fx-karma-mark {
-  position: relative;
-  z-index: 1;
-}
-
-/* STRATA: inner core glow pulse */
-.logo-fx-strata-core {
-  position: absolute; left: 50%; top: 50%; width: 30%; height: 30%; z-index: 2;
-  transform: translate(-50%, -50%);
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(255, 224, 150, 0.95) 0%, rgba(255, 210, 130, 0.35) 45%, rgba(255, 210, 130, 0) 70%);
-  mix-blend-mode: screen;
-  animation: logo-fx-core 2.8s ease-in-out infinite;
-}
-@keyframes logo-fx-core {
-  0%, 100% { opacity: calc(0.2 * var(--fx)); transform: translate(-50%, -50%) scale(0.8); }
-  50% { opacity: calc(0.55 * var(--fx)); transform: translate(-50%, -50%) scale(1.1); }
-}
-
-/* Cirrus: radar ping from the crosshair center */
-.logo-fx-cirrus-ping {
-  position: absolute; left: 50%; top: 53.66%; width: 12%; height: 12%; z-index: 2;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(96, 165, 250, 0.9);
-  transform: translate(-50%, -50%) scale(0.3);
-  opacity: 0;
-  animation: logo-fx-ping 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
-}
-@keyframes logo-fx-ping {
-  0% { transform: translate(-50%, -50%) scale(0.3); opacity: calc(0.55 * var(--fx)); }
-  70%, 100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
-}
-
-/* Containment: gentle bob */
-.logo-fx-containment .logo-fx-img { animation: logo-fx-bob 3s ease-in-out infinite; }
-@keyframes logo-fx-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(calc(-1.5px * var(--fx))); }
-}
-
-/* AEGIS: sheen sweep masked to the shield */
-.logo-fx-aegis-sheen {
-  position: absolute; inset: 0; z-index: 2;
-  -webkit-mask-image: var(--logo-mask); mask-image: var(--logo-mask);
-  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
-  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%);
-  background-size: 260% 100%;
-  background-repeat: no-repeat;
-  opacity: calc(0.75 * var(--fx));
-  animation: logo-fx-sheen 4.5s ease-in-out infinite;
-}
-@keyframes logo-fx-sheen {
-  0% { background-position: 130% 0; }
-  45%, 100% { background-position: -30% 0; }
-}
-
-/* AEGIS: soft amber pulse ring around the exploited-CVE alert badge */
-.logo-fx-aegis-badge {
-  position: absolute; left: 74.9%; top: 21.1%; width: 27%; height: 27%; z-index: 2;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(245, 158, 11, 0.85);
-  transform: translate(-50%, -50%) scale(0.9);
-  opacity: 0;
-  animation: logo-fx-badge 2.4s ease-out infinite;
-}
-@keyframes logo-fx-badge {
-  0% { transform: translate(-50%, -50%) scale(0.9); opacity: calc(0.5 * var(--fx)); }
-  60%, 100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
-}
-
-/* ThreatLens: slow lens tilt with a soft shimmer */
-.logo-fx-threatlens .logo-fx-img { animation: logo-fx-tilt 5s ease-in-out infinite; }
-@keyframes logo-fx-tilt {
-  0%, 100% { transform: rotate(calc(-3deg * var(--fx))); }
-  50% { transform: rotate(calc(3deg * var(--fx))); }
-}
-
-/* AETHER: the app's own 2s core pulse, plus a faint hex glow */
-.logo-fx-aether-dot { animation: logo-fx-aether-pulse 2s ease-in-out infinite; }
-@keyframes logo-fx-aether-pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
-
-/* KARMA: the two helm segments rotate slowly around the static core, with a soft blue glow */
-.logo-fx-karma-ring { transform-box: view-box; transform-origin: 50px 50px; animation: logo-fx-spin 18s linear infinite; }
-@keyframes logo-fx-spin { to { transform: rotate(360deg); } }
-
-/* Chaff: grains drift */
-.logo-fx-chaff-dot { transform-box: fill-box; transform-origin: center; animation: logo-fx-drift 2.7s ease-in-out infinite; }
-@keyframes logo-fx-drift {
-  0%, 100% { transform: translate(0, 0); }
-  33% { transform: translate(calc(0.35px * var(--fx)), calc(-0.5px * var(--fx))); }
-  66% { transform: translate(calc(-0.3px * var(--fx)), calc(0.3px * var(--fx))); }
+  border-top-color: hsl(28 9% 12%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo-fx, .logo-fx *, .logo-fx-img, .logo-fx-karma-ring, .logo-fx::before { animation: none !important; }
-  .logo-fx-cirrus-ping, .logo-fx-aegis-sheen, .logo-fx-aegis-badge { display: none; }
-  .logo-fx-cloudpilot::before,
-  .logo-fx-spectra::before,
-  .logo-fx-traceveil::before,
-  .logo-fx-aether::before,
-  .logo-fx-karma::before,
-  .logo-fx-containment::before,
-  .logo-fx-threatlens::before { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
-  .logo-fx-strata-core { opacity: 0.3; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
