@@ -17,6 +17,18 @@ interface Certification {
   description?: string;
 }
 
+const BADGE_BY_NAME: Array<[RegExp, string]> = [
+  [/secai/i, "/certifications/comptia-secai.png"],
+  [/solutions architect/i, "/certifications/aws-saa.png"],
+  [/cloud practitioner/i, "/certifications/aws-ccp.png"],
+  [/az-900|azure fundamentals/i, "/certifications/az-900.png"],
+  [/isc2|certified in cybersecurity/i, "/certifications/isc2-cc.png"],
+];
+
+const badgeForCert = (name: string, fallback: string) => {
+  return BADGE_BY_NAME.find(([pattern]) => pattern.test(name))?.[1] || fallback;
+};
+
 const generateCertDescription = (name: string): string => {
   const nameLower = name.toLowerCase();
 
@@ -82,7 +94,7 @@ export const Certifications = () => {
       const certs = data.map((cert) => ({
         id: cert.id,
         name: cert.name,
-        logo: cert.image_url || "",
+        logo: badgeForCert(cert.name, cert.image_url || ""),
         credentialId: cert.credential_url?.startsWith("http") ? "" : cert.credential_url || "",
         credentialUrl: cert.credential_url?.startsWith("http") ? cert.credential_url : "",
         issueDate: cert.date
@@ -111,19 +123,19 @@ export const Certifications = () => {
               whileHover={reduceMotion ? undefined : { y: -2 }}
               viewport={{ once: true }}
               transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : Math.min(index * 0.04, 0.16), ease }}
-              className="row-hover -mx-3 grid gap-3 px-3 py-5 sm:grid-cols-[1fr_auto] sm:items-start"
+              className="row-hover -mx-3 grid gap-5 px-3 py-6 sm:grid-cols-[148px_1fr_auto] sm:items-center"
             >
-              <div className="flex items-start gap-3">
-                {cert.logo.startsWith("data:") ? (
-                  <img src={cert.logo} alt="" className="mt-0.5 h-8 w-8 object-contain" />
+              <div className="flex h-28 w-28 items-center justify-center sm:h-[148px] sm:w-[148px]">
+                {cert.logo ? (
+                  <img src={cert.logo} alt="" className="max-h-full max-w-full object-contain" />
                 ) : null}
-                <div>
-                  <h3 className="font-medium text-foreground">{cert.name}</h3>
-                  {cert.description ? <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{cert.description}</p> : null}
-                  {cert.credentialId ? (
-                    <p className="mt-2 font-mono text-xs text-muted-foreground">{cert.credentialId}</p>
-                  ) : null}
-                </div>
+              </div>
+              <div>
+                <h3 className="font-medium text-foreground">{cert.name}</h3>
+                {cert.description ? <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{cert.description}</p> : null}
+                {cert.credentialId ? (
+                  <p className="mt-2 font-mono text-xs text-muted-foreground">{cert.credentialId}</p>
+                ) : null}
               </div>
               <div className="text-sm text-muted-foreground sm:text-right">
                 {cert.issueDate ? <p>Issued {cert.issueDate}</p> : null}

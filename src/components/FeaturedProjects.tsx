@@ -16,6 +16,8 @@ interface FeaturedProject {
   technologies: string[];
   start_date?: string;
   end_date?: string;
+  category?: string;
+  icon?: string;
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -51,6 +53,8 @@ export const FeaturedProjects = () => {
         technologies: project.technologies || [],
         start_date: project.start_date || "",
         end_date: project.end_date || "",
+        category: project.category || "",
+        icon: (project as { icon?: string | null }).icon || undefined,
       }));
       setProjects(featuredProjects);
     }
@@ -83,7 +87,14 @@ export const FeaturedProjects = () => {
                 className="row-hover -mx-3 py-7 px-3"
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                  <ProjectMark title={project.title} />
+                  <ProjectMark
+                    title={project.title}
+                    description={project.description}
+                    category={project.category}
+                    skills={project.technologies}
+                    github={project.github_url}
+                    icon={project.icon}
+                  />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
                       <h3 className="font-serif text-2xl text-foreground">{project.title}</h3>

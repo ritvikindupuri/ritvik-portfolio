@@ -112,8 +112,9 @@ const Experience = () => {
                 {exp.description && exp.description.length > 0 ? (
                   <ul className="mt-4 space-y-2">
                     {exp.description.map((item, idx) => (
-                      <li key={idx} className="text-sm leading-relaxed text-muted-foreground">
-                        {item}
+                      <li key={idx} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                        <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rotate-45 border border-primary" aria-hidden />
+                        <span>{item}</span>
                       </li>
                     ))}
                   </ul>

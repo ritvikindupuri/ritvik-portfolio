@@ -64,8 +64,8 @@ export const Hero = () => {
             transition={{ duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : 0.16, ease }}
             className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
           >
-            I work on cloud security and container security, and I also build controls for AI agents. I am looking for
-            security internships at a cybersecurity firm.
+            I focus on cloud and container security, and I build security controls for AI agents. I'm looking for a
+            security internship at a cybersecurity firm for summer 2027.
           </motion.p>
 
           <motion.div
