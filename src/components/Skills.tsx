@@ -1,9 +1,9 @@
-import { CountUp } from "@/components/CountUp";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SiteIcon } from "@/components/SiteIcon";
 import { StaggerContainer, StaggerItem } from "@/components/SectionReveal";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
+import { skillLogoClass, skillLogoIsImage, skillLogoSrc } from "@/lib/skillLogo";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Bot, Cloud, Code, Cpu, ExternalLink, Globe, Monitor, Server, Shield, Workflow } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -65,6 +65,8 @@ function getSecurityFilterChips(skills: Skill[]) {
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const SkillRow = ({ skill }: { skill: Skill }) => {
+  const logo = skillLogoSrc(skill.name, skill.logo || "");
+
   return (
     <div
       data-skill-id={skill.id}
@@ -72,10 +74,10 @@ const SkillRow = ({ skill }: { skill: Skill }) => {
     >
       <div className="flex items-start gap-3">
         <div className="flex h-8 w-8 shrink-0 items-center justify-center">
-          {skill.logo && typeof skill.logo === "string" && skill.logo.startsWith("data:") ? (
-            <img src={skill.logo} alt="" className="h-7 w-7 object-contain" />
-          ) : skill.logo ? (
-            <span className="text-lg leading-none">{skill.logo}</span>
+          {logo && skillLogoIsImage(logo) ? (
+            <img src={logo} alt="" className={skillLogoClass(skill.name, "h-7 w-7 object-contain")} />
+          ) : logo ? (
+            <span className="text-lg leading-none">{logo}</span>
           ) : null}
         </div>
         <div>
@@ -168,21 +170,13 @@ export const Skills = () => {
     }
   };
 
-  const totalSkills = skillCategories.reduce((acc, cat) => acc + cat.skills.length, 0);
-
   return (
     <section className="section-block">
       <div className="site-shell">
         <SectionHeading
           title="Skills"
           icon={Cpu}
-          description={
-            totalSkills > 0 ? (
-              <>
-                <CountUp value={totalSkills} /> tools and technologies.
-              </>
-            ) : undefined
-          }
+          description="The languages, platforms, and security tools I've used in my projects and work."
         />
 
         <Tabs

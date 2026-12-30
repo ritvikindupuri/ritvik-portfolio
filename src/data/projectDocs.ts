@@ -45,3 +45,11 @@ export function docUrlForGithub(url?: string | null): string | undefined {
   if (!url) return undefined;
   return docsByGithub[url.replace(/\/$/, "")];
 }
+
+export function githubUrlsForDoc(docUrl?: string | null): string[] {
+  if (!docUrl) return [];
+  const path = docUrl.replace(/^https?:\/\/[^/]+/, "");
+  return Object.entries(docsByGithub)
+    .filter(([, url]) => url === docUrl || url === path)
+    .map(([github]) => github);
+}

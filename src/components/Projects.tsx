@@ -10,16 +10,9 @@ import { demoForGithub, ProjectDemo } from "@/data/projectDemos";
 import { docUrlForGithub } from "@/data/projectDocs";
 import { supabase } from "@/integrations/supabase/client";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Bot, Cloud, Container, FileText, FolderKanban, Github, Network, Play, Shield } from "lucide-react";
+import { PROJECT_CATEGORIES, normalizeProjectCategory } from "@/lib/projectCategories";
+import { FileText, FolderKanban, Github, Play } from "lucide-react";
 import { useEffect, useState } from "react";
-
-export const PROJECT_CATEGORIES = [
-  { id: "security", label: "Security Engineering", icon: Shield },
-  { id: "network", label: "Network Security", icon: Network },
-  { id: "cloud", label: "Cloud Security & Reliability", icon: Cloud },
-  { id: "devsecops", label: "Container & Kubernetes Security", icon: Container },
-  { id: "ai", label: "Agentic Cybersecurity", icon: Bot },
-];
 
 interface Project {
   id?: string;
@@ -31,6 +24,8 @@ interface Project {
   github: string;
   description: string;
   display_order?: number;
+  category?: string;
+  icon?: string;
 }
 
 interface SortableProjectProps {
@@ -55,7 +50,14 @@ const SortableProject = ({ project, onProjectClick, onWatchDemo }: SortableProje
       className="row-hover -mx-3 border-b border-border px-3 py-7 pb-10 last:border-b-0 sm:pb-7"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <ProjectMark title={project.title} />
+        <ProjectMark
+          title={project.title}
+          description={project.description}
+          category={project.category}
+          skills={project.skills}
+          github={project.github}
+          icon={project.icon}
+        />
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-4">
             <h3 className="font-serif text-2xl text-foreground">{project.title}</h3>
@@ -168,35 +170,16 @@ export const Projects = () => {
           github: project.github_url || "",
           description: project.description,
           display_order: project.display_order || 0,
+          category: project.category || "security",
+          icon: (project as { icon?: string | null }).icon || undefined,
         };
 
         const rawCategory = (project.category || "security").toLowerCase().trim();
-        if (rawCategory === "security") {
-          categorizedProjects.security.push(proj);
-        } else if (
-          rawCategory === "network" ||
-          rawCategory === "network-security" ||
-          rawCategory === "network security"
-        ) {
-          categorizedProjects.network.push(proj);
-        } else if (rawCategory === "cloud") {
-          categorizedProjects.cloud.push(proj);
-        } else if (
-          rawCategory === "devsecops" ||
-          rawCategory === "devops" ||
-          rawCategory === "cloud-infra" ||
-          rawCategory === "infrastructure" ||
-          rawCategory === "cloud infrastructure & devsecops" ||
-          rawCategory === "container & kubernetes security"
-        ) {
-          categorizedProjects.devsecops.push(proj);
-        } else if (rawCategory === "ai") {
-          categorizedProjects.ai.push(proj);
-        } else if (rawCategory === "open_source" || rawCategory === "open-source") {
+        if (rawCategory === "open_source" || rawCategory === "open-source") {
           return;
-        } else {
-          categorizedProjects.security.push(proj);
         }
+        const category = normalizeProjectCategory(project.category) ?? "security";
+        categorizedProjects[category].push(proj);
       });
 
       setProjects(categorizedProjects);

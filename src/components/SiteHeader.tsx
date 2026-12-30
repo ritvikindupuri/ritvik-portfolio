@@ -4,9 +4,9 @@ import { Award, Briefcase, Cpu, FileText, FolderKanban, Mail, User } from "lucid
 import { useEffect, useState } from "react";
 
 const links = [
+  { id: "about-section", label: "About", icon: User },
   { id: "experience-section", label: "Experience", icon: Briefcase },
   { id: "projects-section", label: "Projects", icon: FolderKanban },
-  { id: "about-section", label: "About", icon: User },
   { id: "skills-section", label: "Skills", icon: Cpu },
   { id: "certs-section", label: "Certifications", icon: Award },
   { id: "docs-section", label: "Docs", icon: FileText },
@@ -14,11 +14,11 @@ const links = [
 ];
 
 const spySections: Array<{ id: string; navId: string | null }> = [
+  { id: "about-section", navId: "about-section" },
   { id: "experience-section", navId: "experience-section" },
   { id: "featured-projects-section", navId: "projects-section" },
   { id: "projects-section", navId: "projects-section" },
   { id: "security-tools-section", navId: "projects-section" },
-  { id: "about-section", navId: "about-section" },
   { id: "skills-section", navId: "skills-section" },
   { id: "certs-section", navId: "certs-section" },
   { id: "docs-section", navId: "docs-section" },

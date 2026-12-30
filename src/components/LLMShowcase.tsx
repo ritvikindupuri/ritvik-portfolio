@@ -1,5 +1,5 @@
 import ArchitectureFlow from "@/components/ArchitectureFlow";
-import ProjectLogo from "@/components/ProjectLogo";
+import { ProjectMark } from "@/components/ProjectMark";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SiteIcon } from "@/components/SiteIcon";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -23,25 +23,6 @@ interface LLMProject {
   documentation_url: string | null;
   display_order: number;
 }
-
-const LOGO_BY_KEYWORD: Array<[string, string]> = [
-  ["cloudpilot", "/project-logos/cloudpilot.png"],
-  ["strata", "/project-logos/strata.png"],
-  ["cirrus", "/project-logos/cirrus.png"],
-  ["aegis", "/project-logos/aegis.png?v=3"],
-  ["threatlens", "/project-logos/threatlens.png"],
-  ["aether", "/project-logos/aether.png"],
-  ["spectra", "/project-logos/spectra.png"],
-  ["containment", "/project-logos/containment.png"],
-  ["karma", "/project-logos/karma.png"],
-  ["chaff", "/project-logos/chaff.png"],
-  ["traceveil", "/project-logos/traceveil.png"],
-];
-
-const logoForTitle = (title: string) => {
-  const lower = title.toLowerCase();
-  return LOGO_BY_KEYWORD.find(([keyword]) => lower.includes(keyword))?.[1];
-};
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -112,7 +93,6 @@ export const LLMShowcase = () => {
 
       <div className="divide-y divide-border border-b border-border">
         {filteredProjects.map((project, index) => {
-          const logo = logoForTitle(project.title);
           return (
             <motion.button
               key={project.id}
@@ -128,11 +108,13 @@ export const LLMShowcase = () => {
               }}
               className="flex w-full items-start gap-4 py-5 text-left transition-colors hover:bg-accent/40"
             >
-              {logo ? (
-                <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center border border-border bg-card p-1">
-                  <ProjectLogo src={logo} className="h-8 w-8" />
-                </span>
-              ) : null}
+              <ProjectMark
+                title={project.title}
+                description={project.description}
+                category="ai"
+                skills={project.technologies}
+                github={project.github_url}
+              />
               <span className="min-w-0">
                 <span className="block font-serif text-xl text-foreground">{project.title}</span>
                 <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{project.description}</span>

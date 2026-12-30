@@ -15,9 +15,7 @@ import { ResumeSection } from "@/components/ResumeSection";
 import { SectionReveal } from "@/components/SectionReveal";
 import { SectionViewTracker } from "@/components/SectionViewTracker";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SiteIcon } from "@/components/SiteIcon";
 import { ChatbotProvider } from "@/contexts/ChatbotContext";
-import { FileText } from "lucide-react";
 
 const Index = () => {
   return (
@@ -26,6 +24,12 @@ const Index = () => {
         <div className="min-h-screen bg-background pb-28">
           <SiteHeader />
           <Hero />
+
+          <SectionReveal>
+            <SectionViewTracker name="About" id="about-section">
+              <About />
+            </SectionViewTracker>
+          </SectionReveal>
 
           <SectionReveal>
             <SectionViewTracker name="Experience" id="experience-section">
@@ -53,12 +57,6 @@ const Index = () => {
                   <LLMShowcase />
                 </div>
               </section>
-            </SectionViewTracker>
-          </SectionReveal>
-
-          <SectionReveal>
-            <SectionViewTracker name="About" id="about-section">
-              <About />
             </SectionViewTracker>
           </SectionReveal>
 
@@ -94,19 +92,7 @@ const Index = () => {
 
           <footer className="border-t border-border py-8">
             <div className="site-shell">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-muted-foreground">Ritvik Indupuri, Purdue University, Cybersecurity 2028</p>
-                <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                  <a href="/technical-documentation" className="text-link">
-                    <SiteIcon icon={FileText} brass />
-                    Technical documentation
-                  </a>
-                  <a href="/rag-documentation" className="text-link">
-                    <SiteIcon icon={FileText} brass />
-                    RAG architecture
-                  </a>
-                </div>
-              </div>
+              <p className="text-sm text-muted-foreground">Ritvik Indupuri, Purdue University, Cybersecurity 2028</p>
               <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
                 This site collects IP addresses and visitor activity for security monitoring purposes. No personal data
                 is shared with third parties except for IP geolocation services.

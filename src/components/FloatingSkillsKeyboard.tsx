@@ -1,5 +1,6 @@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { supabase } from "@/integrations/supabase/client";
+import { skillLogoClass, skillLogoSrc } from "@/lib/skillLogo";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -74,6 +75,7 @@ interface KeycapProps {
 
 const Keycap = ({ skill, index, onClick, reduceMotion }: KeycapProps) => {
   const hasPlayedHoverSound = useRef(false);
+  const logo = skillLogoSrc(skill.name, skill.icon || "");
 
   const handleMouseEnter = useCallback(() => {
     if (!hasPlayedHoverSound.current) {
@@ -180,11 +182,14 @@ const Keycap = ({ skill, index, onClick, reduceMotion }: KeycapProps) => {
               />
 
               <div className="relative flex h-9 w-9 items-center justify-center rounded-[5px] border border-border bg-card transition-colors duration-150 group-hover:border-primary/70 group-focus-visible:border-primary sm:h-11 sm:w-11">
-                {skill.icon ? (
+                {logo ? (
                   <img
-                    src={skill.icon}
+                    src={logo}
                     alt=""
-                    className="relative z-10 h-5 w-5 object-contain opacity-90 transition-opacity group-hover:opacity-100 sm:h-7 sm:w-7"
+                    className={skillLogoClass(
+                      skill.name,
+                      "relative z-10 h-5 w-5 object-contain opacity-90 transition-opacity group-hover:opacity-100 sm:h-7 sm:w-7",
+                    )}
                     draggable={false}
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
@@ -193,7 +198,7 @@ const Keycap = ({ skill, index, onClick, reduceMotion }: KeycapProps) => {
                     }}
                   />
                 ) : null}
-                <span className={`relative z-10 text-[10px] font-medium text-primary sm:text-xs ${skill.icon ? "hidden" : ""}`}>
+                <span className={`relative z-10 text-[10px] font-medium text-primary sm:text-xs ${logo ? "hidden" : ""}`}>
                   {skill.name.slice(0, 2).toUpperCase()}
                 </span>
               </div>
