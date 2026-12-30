@@ -367,7 +367,7 @@ export const Projects = () => {
                   className="flex items-center gap-3 data-[state=active]:bg-primary/20 data-[state=active]:text-primary data-[state=active]:shadow-lg transition-all py-3 md:py-4 px-5 md:px-6 rounded-xl hover:bg-primary/10 border border-transparent data-[state=active]:border-primary/40"
                 >
                   <Brain className="w-5 h-5 flex-shrink-0" />
-                  <span className="text-sm font-semibold">AI Security</span>
+                  <span className="text-sm font-semibold">AI &amp; Cybersecurity</span>
                 </TabsTrigger>
               </TabsList>
             </div>
