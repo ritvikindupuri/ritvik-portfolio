@@ -1,7 +1,9 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { SiteIcon } from "@/components/SiteIcon";
 import { supabase } from "@/integrations/supabase/client";
 import { differenceInMonths, format, parseISO } from "date-fns";
 import { motion, useReducedMotion } from "framer-motion";
+import { Briefcase, MapPin } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 interface ExperienceEntry {
@@ -82,21 +84,27 @@ const Experience = () => {
   return (
     <section className="section-block">
       <div className="site-shell">
-        <SectionHeading title="Experience" />
+        <SectionHeading title="Experience" icon={Briefcase} />
 
         <div className="divide-y divide-border border-y border-border">
           {experiences.map((exp, index) => (
             <motion.article
               key={exp.id}
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={reduceMotion ? false : { opacity: 0, x: -18 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              whileHover={reduceMotion ? undefined : { y: -2 }}
               viewport={{ once: true }}
-              transition={{ duration: reduceMotion ? 0 : 0.4, delay: reduceMotion ? 0 : Math.min(index * 0.05, 0.2), ease }}
-              className="grid gap-4 py-8 lg:grid-cols-[200px_1fr] lg:gap-10"
+              transition={{ duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : Math.min(index * 0.05, 0.2), ease }}
+              className="row-hover -mx-3 grid gap-4 px-3 py-8 lg:grid-cols-[200px_1fr] lg:gap-10"
             >
               <div className="text-sm text-muted-foreground">
                 <p>{formatDateRange(exp.start_date, exp.end_date || null, exp.is_current)}</p>
-                {exp.location ? <p className="mt-1">{exp.location}</p> : null}
+                {exp.location ? (
+                  <p className="mt-1 inline-flex items-center gap-1.5">
+                    <SiteIcon icon={MapPin} className="h-3.5 w-3.5" />
+                    {exp.location}
+                  </p>
+                ) : null}
               </div>
               <div>
                 <h3 className="font-serif text-2xl text-foreground">{exp.title}</h3>

@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { SiteIcon } from "@/components/SiteIcon";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -7,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useVisitorTracker } from "@/components/VisitorTrackerProvider";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, useReducedMotion } from "framer-motion";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -27,13 +29,14 @@ export const Contact = () => {
   const reduceMotion = useReducedMotion();
 
   const contactInfo = [
-    { label: "Personal Email", value: "ritvik.indupuri@gmail.com", href: "mailto:ritvik.indupuri@gmail.com" },
-    { label: "University Email", value: "rindupur@purdue.edu", href: "mailto:rindupur@purdue.edu" },
-    { label: "GitHub", value: "github.com/ritvikindupuri", href: "https://github.com/ritvikindupuri" },
+    { label: "Personal Email", value: "ritvik.indupuri@gmail.com", href: "mailto:ritvik.indupuri@gmail.com", icon: Mail },
+    { label: "University Email", value: "rindupur@purdue.edu", href: "mailto:rindupur@purdue.edu", icon: Mail },
+    { label: "GitHub", value: "github.com/ritvikindupuri", href: "https://github.com/ritvikindupuri", icon: Github },
     {
       label: "LinkedIn",
       value: "linkedin.com/in/ritvik-indupuri",
       href: "https://www.linkedin.com/in/ritvik-indupuri-4b6037288/",
+      icon: Linkedin,
     },
   ];
 
@@ -67,6 +70,7 @@ export const Contact = () => {
       <div className="site-shell">
         <SectionHeading
           title="Contact"
+          icon={Mail}
           description="Open to cybersecurity internships in cloud security and container security."
         />
 
@@ -82,9 +86,13 @@ export const Contact = () => {
               viewport={{ once: true }}
               transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : index * 0.04, ease }}
               onClick={() => trackContactClick(item.label, item.value)}
-              className="flex flex-col gap-1 py-4 transition-colors hover:bg-accent/30 sm:flex-row sm:items-baseline sm:justify-between"
+              whileHover={reduceMotion ? undefined : { y: -1 }}
+              className="row-hover -mx-3 flex flex-col gap-1 px-3 py-4 sm:flex-row sm:items-center sm:justify-between"
             >
-              <span className="text-sm text-muted-foreground">{item.label}</span>
+              <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+                <SiteIcon icon={item.icon} brass />
+                {item.label}
+              </span>
               <span className="text-foreground">{item.value}</span>
             </motion.a>
           ))}
@@ -99,7 +107,10 @@ export const Contact = () => {
             }}
           >
             <DialogTrigger asChild>
-              <Button>Send email</Button>
+              <Button className="gap-2">
+                <SiteIcon icon={Mail} className="text-primary-foreground" />
+                Send email
+              </Button>
             </DialogTrigger>
             <DialogContent className="border-border bg-background sm:max-w-md">
               <DialogHeader>
@@ -153,7 +164,9 @@ export const Contact = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackContactClick("LinkedIn Button", "linkedin-connect")}
+              className="inline-flex items-center gap-2"
             >
+              <SiteIcon icon={Linkedin} />
               LinkedIn
             </a>
           </Button>

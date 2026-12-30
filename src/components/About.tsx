@@ -1,6 +1,8 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { SiteIcon } from "@/components/SiteIcon";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, useReducedMotion } from "framer-motion";
+import { Bot, Box, Cloud, User } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -14,16 +16,19 @@ export const About = () => {
     "I learn by building: hardening containers and Kubernetes clusters, writing IAM and admission controls, and automating security workflows. My first focus is cloud security and container security. I want to do that work at a cybersecurity firm, on the cloud and container platforms companies run in production.";
   const interests = [
     {
+      icon: Cloud,
       title: "Cloud Security",
       description:
         "Securing cloud infrastructure, implementing IAM policies, and ensuring data protection across distributed systems.",
     },
     {
+      icon: Bot,
       title: "AI Agent Security",
       description:
         "Using AI agents in security workflows and securing agents with sandboxes, egress controls, and prompt injection guardrails.",
     },
     {
+      icon: Box,
       title: "Container Security",
       description:
         "Hardening container images, Kubernetes clusters, and runtimes with least privilege, supply chain checks, and admission controls.",
@@ -50,14 +55,14 @@ export const About = () => {
   return (
     <section className="section-block">
       <div className="site-shell">
-        <SectionHeading title="About" />
+        <SectionHeading title="About" icon={User} />
 
         <div className="grid gap-10 lg:grid-cols-[200px_1fr] lg:gap-14">
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={reduceMotion ? false : { opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: reduceMotion ? 0 : 0.45, ease }}
+            transition={{ duration: reduceMotion ? 0 : 0.5, ease }}
           >
             <div className="overflow-hidden border border-border bg-card">
               {profileImage ? (
@@ -72,10 +77,10 @@ export const About = () => {
           </motion.div>
 
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={reduceMotion ? false : { opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : 0.06, ease }}
+            transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : 0.06, ease }}
             className="space-y-5"
           >
             <p className="text-lg leading-relaxed text-foreground">{aboutText}</p>
@@ -89,13 +94,17 @@ export const About = () => {
             {interests.map((interest, index) => (
               <motion.div
                 key={interest.title}
-                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={reduceMotion ? undefined : { y: -2 }}
                 viewport={{ once: true }}
                 transition={{ duration: reduceMotion ? 0 : 0.4, delay: reduceMotion ? 0 : index * 0.05, ease }}
-                className="grid gap-2 py-5 sm:grid-cols-[180px_1fr] sm:gap-8"
+                className="row-hover -mx-3 grid gap-2 px-3 py-5 sm:grid-cols-[200px_1fr] sm:gap-8"
               >
-                <h4 className="font-medium text-foreground">{interest.title}</h4>
+                <h4 className="flex items-center gap-2 font-medium text-foreground">
+                  <SiteIcon icon={interest.icon} brass />
+                  {interest.title}
+                </h4>
                 <p className="text-sm leading-relaxed text-muted-foreground">{interest.description}</p>
               </motion.div>
             ))}

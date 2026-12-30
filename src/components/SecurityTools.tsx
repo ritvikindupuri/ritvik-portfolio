@@ -1,5 +1,7 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { SiteIcon } from "@/components/SiteIcon";
 import { motion, useReducedMotion } from "framer-motion";
+import { ExternalLink, Github, Wrench } from "lucide-react";
 
 interface SecurityTool {
   name: string;
@@ -61,6 +63,7 @@ export const SecurityTools = () => {
     <div>
       <SectionHeading
         title="Security tools"
+        icon={Wrench}
         description="Open-source tools for AI agents and cloud infrastructure."
       />
       <div className="divide-y divide-border border-y border-border">
@@ -69,9 +72,10 @@ export const SecurityTools = () => {
             key={tool.name}
             initial={reduceMotion ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
+            whileHover={reduceMotion ? undefined : { y: -2 }}
             viewport={{ once: true }}
             transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : index * 0.04, ease }}
-            className="py-6"
+            className="row-hover -mx-3 px-3 py-6"
           >
             <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
               <h3 className="font-serif text-2xl text-foreground">{tool.name}</h3>
@@ -83,11 +87,13 @@ export const SecurityTools = () => {
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {tool.tryUrl ? (
                 <a href={tool.tryUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+                  <SiteIcon icon={ExternalLink} brass />
                   {tool.name === "AgentPot" || tool.name === "Lume Skill Detection" ? "Try it" : "Get skill"}
                 </a>
               ) : null}
               {tool.sourceUrl ? (
                 <a href={tool.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+                  <SiteIcon icon={Github} brass />
                   Source
                 </a>
               ) : null}

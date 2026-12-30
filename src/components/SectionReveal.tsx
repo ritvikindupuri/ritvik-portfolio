@@ -19,25 +19,25 @@ export const SectionReveal = ({
   const reduceMotion = useReducedMotion();
 
   const offset = reduceMotion
-    ? { opacity: 1, x: 0, y: 0 }
+    ? { opacity: 1, x: 0, y: 0, scale: 1 }
     : direction === "left"
-      ? { opacity: 0, x: 16 }
+      ? { opacity: 0, x: 40 }
       : direction === "right"
-        ? { opacity: 0, x: -16 }
+        ? { opacity: 0, x: -40 }
         : direction === "down"
-          ? { opacity: 0, y: -12 }
+          ? { opacity: 0, y: -36 }
           : direction === "none"
-            ? { opacity: 0 }
-            : { opacity: 0, y: 16 };
+            ? { opacity: 0, scale: 0.97 }
+            : { opacity: 0, y: 44 };
 
   return (
     <motion.div
       className={className}
       initial={offset}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{
-        duration: reduceMotion ? 0 : 0.45,
+        duration: reduceMotion ? 0 : 0.68,
         delay: reduceMotion ? 0 : delay,
         ease,
       }}
@@ -56,7 +56,7 @@ interface StaggerContainerProps {
 export const StaggerContainer = ({
   children,
   className = "",
-  staggerDelay = 0.06,
+  staggerDelay = 0.07,
 }: StaggerContainerProps) => {
   const reduceMotion = useReducedMotion();
 
@@ -72,7 +72,7 @@ export const StaggerContainer = ({
           opacity: 1,
           transition: {
             staggerChildren: reduceMotion ? 0 : staggerDelay,
-            delayChildren: reduceMotion ? 0 : 0.04,
+            delayChildren: reduceMotion ? 0 : 0.06,
           },
         },
       }}
@@ -94,12 +94,12 @@ export const StaggerItem = ({ children, className = "" }: StaggerItemProps) => {
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 12 },
+        hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 16 },
         visible: {
           opacity: 1,
           y: 0,
           transition: {
-            duration: reduceMotion ? 0 : 0.4,
+            duration: reduceMotion ? 0 : 0.45,
             ease,
           },
         },

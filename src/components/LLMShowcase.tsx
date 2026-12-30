@@ -1,11 +1,13 @@
 import ArchitectureFlow from "@/components/ArchitectureFlow";
 import ProjectLogo from "@/components/ProjectLogo";
 import { SectionHeading } from "@/components/SectionHeading";
+import { SiteIcon } from "@/components/SiteIcon";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { getArchitectureFlow } from "@/data/agenticArchitectureFlows";
 import { agenticProjectDetails } from "@/data/agenticProjectDetails";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, useReducedMotion } from "framer-motion";
+import { Bot, FileText, Github, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface LLMProject {
@@ -84,6 +86,7 @@ export const LLMShowcase = () => {
     <div>
       <SectionHeading
         title="Agentic security systems"
+        icon={Bot}
         description="Agents for cloud security, detection, and red teaming. Open a project for architecture and write-up details."
       />
 
@@ -116,6 +119,7 @@ export const LLMShowcase = () => {
               type="button"
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={reduceMotion ? undefined : { y: -2 }}
               viewport={{ once: true }}
               transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : Math.min(index * 0.03, 0.18), ease }}
               onClick={() => {
@@ -201,16 +205,19 @@ export const LLMShowcase = () => {
                 <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-5 text-sm">
                   {selectedProject.github_url ? (
                     <a href={selectedProject.github_url} target="_blank" rel="noopener noreferrer" className="text-link">
+                      <SiteIcon icon={Github} brass />
                       Source
                     </a>
                   ) : null}
                   {selectedProject.demo_url ? (
                     <a href={selectedProject.demo_url} target="_blank" rel="noopener noreferrer" className="text-link">
+                      <SiteIcon icon={Play} brass />
                       Live demo
                     </a>
                   ) : null}
                   {selectedProject.documentation_url ? (
                     <a href={selectedProject.documentation_url} target="_blank" rel="noopener noreferrer" className="text-link">
+                      <SiteIcon icon={FileText} brass />
                       Documentation
                     </a>
                   ) : null}

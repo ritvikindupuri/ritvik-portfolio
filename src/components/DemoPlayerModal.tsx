@@ -1,5 +1,7 @@
+import { SiteIcon } from "@/components/SiteIcon";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ProjectDemo, youtubeEmbedUrl } from "@/data/projectDemos";
+import { Youtube } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 interface DemoPlayerModalProps {
@@ -73,6 +75,7 @@ export const DemoPlayerModal = ({ open, title, demo, onOpenChange }: DemoPlayerM
         {open && demo?.youtubeUrl && (
           <div className="border-t border-border px-4 py-3 sm:px-6">
             <a href={demo.youtubeUrl} target="_blank" rel="noopener noreferrer" className="text-link text-sm">
+              <SiteIcon icon={Youtube} brass />
               Watch on YouTube
             </a>
           </div>

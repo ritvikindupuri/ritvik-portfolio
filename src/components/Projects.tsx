@@ -1,20 +1,24 @@
 import purdueLogo from "@/assets/purdue-logo.svg";
 import { DemoPlayerModal } from "@/components/DemoPlayerModal";
 import { SectionHeading } from "@/components/SectionHeading";
+import { SiteIcon } from "@/components/SiteIcon";
+import { StaggerContainer, StaggerItem } from "@/components/SectionReveal";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useVisitorTracker } from "@/components/VisitorTrackerProvider";
 import { demoForGithub, ProjectDemo } from "@/data/projectDemos";
 import { docUrlForGithub } from "@/data/projectDocs";
 import { supabase } from "@/integrations/supabase/client";
+import { projectVisual } from "@/lib/projectVisual";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Bot, Cloud, Container, FileText, FolderKanban, Github, Network, Play, Shield } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export const PROJECT_CATEGORIES = [
-  { id: "security", label: "Security Engineering" },
-  { id: "network", label: "Network Security" },
-  { id: "cloud", label: "Cloud Security & Reliability" },
-  { id: "devsecops", label: "Container & Kubernetes Security" },
-  { id: "ai", label: "Agentic Cybersecurity" },
+  { id: "security", label: "Security Engineering", icon: Shield },
+  { id: "network", label: "Network Security", icon: Network },
+  { id: "cloud", label: "Cloud Security & Reliability", icon: Cloud },
+  { id: "devsecops", label: "Container & Kubernetes Security", icon: Container },
+  { id: "ai", label: "Agentic Cybersecurity", icon: Bot },
 ];
 
 interface Project {
@@ -26,6 +30,7 @@ interface Project {
   skills: string[];
   github: string;
   description: string;
+  imageUrl?: string;
   display_order?: number;
 }
 
@@ -39,63 +44,89 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 const SortableProject = ({ project, onProjectClick, onWatchDemo }: SortableProjectProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const reduceMotion = useReducedMotion();
   const shouldShowMore = project.description.length > 180;
   const displayDescription = isExpanded ? project.description : project.description.slice(0, 180);
   const demo = demoForGithub(project.github);
   const docUrl = docUrlForGithub(project.github);
+  const visual = projectVisual(project.title, project.github, project.imageUrl);
 
   return (
-    <article className="border-b border-border py-7 last:border-b-0">
-      <div className="flex items-start justify-between gap-4">
-        <h3 className="font-serif text-2xl text-foreground">{project.title}</h3>
-        {project.type === "Purdue" ? <img src={purdueLogo} alt="Purdue University" className="h-7 w-7" /> : null}
-      </div>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {project.startMonth}
-        {project.endMonth ? ` to ${project.endMonth}` : ""}
-      </p>
-      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-        {displayDescription}
-        {shouldShowMore && !isExpanded ? "..." : ""}
-      </p>
-      {shouldShowMore ? (
-        <button
-          type="button"
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="mt-2 text-sm text-primary hover:underline"
-        >
-          {isExpanded ? "Show less" : "Read more"}
-        </button>
-      ) : null}
-      {project.skills.length > 0 ? (
-        <p className="mt-3 text-sm text-muted-foreground">{project.skills.join(" · ")}</p>
-      ) : null}
-      {(demo || project.github || docUrl) && (
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {demo ? (
-            <button type="button" onClick={() => onWatchDemo(project, demo)} className="text-link">
-              Watch demo
+    <motion.article
+      whileHover={reduceMotion ? undefined : { y: -2 }}
+      transition={{ duration: 0.2, ease }}
+      className="row-hover -mx-3 border-b border-border px-3 py-7 pb-10 last:border-b-0 sm:pb-7"
+    >
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+        {visual ? (
+          <div
+            className={`mt-1 flex h-[4.5rem] w-[7.25rem] shrink-0 items-center justify-center overflow-hidden border border-border bg-card ${
+              visual.kind === "logo" ? "p-2" : ""
+            }`}
+          >
+            <img
+              src={visual.src}
+              alt=""
+              className={visual.kind === "logo" ? "h-10 w-10 object-contain" : "h-full w-full object-cover"}
+            />
+          </div>
+        ) : null}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-4">
+            <h3 className="font-serif text-2xl text-foreground">{project.title}</h3>
+            {project.type === "Purdue" ? <img src={purdueLogo} alt="Purdue University" className="h-7 w-7" /> : null}
+          </div>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {project.startMonth}
+            {project.endMonth ? ` to ${project.endMonth}` : ""}
+          </p>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            {displayDescription}
+            {shouldShowMore && !isExpanded ? "..." : ""}
+          </p>
+          {shouldShowMore ? (
+            <button
+              type="button"
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="mt-2 text-sm text-primary hover:underline"
+            >
+              {isExpanded ? "Show less" : "Read more"}
             </button>
           ) : null}
-          {project.github ? (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => onProjectClick(project.title, project.github)}
-              className="text-link"
-            >
-              Source
-            </a>
+          {project.skills.length > 0 ? (
+            <p className="mt-3 text-sm text-muted-foreground">{project.skills.join(" · ")}</p>
           ) : null}
-          {docUrl ? (
-            <a href={docUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-              Documentation
-            </a>
-          ) : null}
+          {(demo || project.github || docUrl) && (
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {demo ? (
+                <button type="button" onClick={() => onWatchDemo(project, demo)} className="text-link">
+                  <SiteIcon icon={Play} brass />
+                  Watch demo
+                </button>
+              ) : null}
+              {project.github ? (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => onProjectClick(project.title, project.github)}
+                  className="text-link"
+                >
+                  <SiteIcon icon={Github} brass />
+                  Source
+                </a>
+              ) : null}
+              {docUrl ? (
+                <a href={docUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+                  <SiteIcon icon={FileText} brass />
+                  Documentation
+                </a>
+              ) : null}
+            </div>
+          )}
         </div>
-      )}
-    </article>
+      </div>
+    </motion.article>
   );
 };
 
@@ -151,6 +182,7 @@ export const Projects = () => {
           skills: project.technologies || [],
           github: project.github_url || "",
           description: project.description,
+          imageUrl: project.image_url || "",
           display_order: project.display_order || 0,
         };
 
@@ -190,7 +222,7 @@ export const Projects = () => {
   return (
     <section id="projects" className="section-block">
       <div className="site-shell">
-        <SectionHeading title="Projects" />
+        <SectionHeading title="Projects" icon={FolderKanban} />
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="mb-2 flex h-auto w-full flex-wrap justify-start gap-x-5 gap-y-2 rounded-none border-b border-border bg-transparent p-0">
@@ -198,8 +230,9 @@ export const Projects = () => {
               <TabsTrigger
                 key={category.id}
                 value={category.id}
-                className="rounded-none border-b-2 border-transparent bg-transparent px-0 py-3 text-sm text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
+                className="inline-flex items-center gap-2 rounded-none border-b-2 border-transparent bg-transparent px-0 py-3 text-sm text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none data-[state=active]:[&_svg]:text-primary"
               >
+                <SiteIcon icon={category.icon} className="h-3.5 w-3.5" />
                 {category.label}
               </TabsTrigger>
             ))}
@@ -210,27 +243,30 @@ export const Projects = () => {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={category.id}
-                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.28, ease }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.32, ease }}
                 >
                   {projects[category.id].filter((project) => project.id).length === 0 ? (
                     <p className="py-8 text-sm text-muted-foreground">No projects in this category yet.</p>
                   ) : (
-                    projects[category.id]
-                      .filter((project) => project.id)
-                      .map((project) => (
-                        <SortableProject
-                          key={project.id}
-                          project={project}
-                          onProjectClick={trackProjectClick}
-                          onWatchDemo={(selected, demo) => {
-                            setActiveDemo({ title: selected.title, demo });
-                            setDemoOpen(true);
-                          }}
-                        />
-                      ))
+                    <StaggerContainer>
+                      {projects[category.id]
+                        .filter((project) => project.id)
+                        .map((project) => (
+                          <StaggerItem key={project.id}>
+                            <SortableProject
+                              project={project}
+                              onProjectClick={trackProjectClick}
+                              onWatchDemo={(selected, demo) => {
+                                setActiveDemo({ title: selected.title, demo });
+                                setDemoOpen(true);
+                              }}
+                            />
+                          </StaggerItem>
+                        ))}
+                    </StaggerContainer>
                   )}
                 </motion.div>
               </AnimatePresence>

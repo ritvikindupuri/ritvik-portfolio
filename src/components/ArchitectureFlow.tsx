@@ -22,7 +22,7 @@ const ArchitectureFlow = ({ nodes, color }: ArchitectureFlowProps) => (
             style={node.kind === "gate" ? { borderStyle: "dashed" } : undefined}
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-border">
-              <Icon className="h-[18px] w-[18px]" style={{ color: accent }} strokeWidth={1.75} />
+              <Icon className="h-[18px] w-[18px]" style={{ color: accent }} strokeWidth={1.5} />
             </span>
             <span className="flex min-w-0 flex-col">
               <span className="text-[13px] font-medium leading-tight text-foreground xl:text-[11.5px]">{node.label}</span>

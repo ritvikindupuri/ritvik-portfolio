@@ -60,7 +60,7 @@ export default {
       },
       fontFamily: {
         serif: ["Newsreader", "Iowan Old Style", "Palatino Linotype", "Palatino", "serif"],
-        sans: ["Source Sans 3", "Source Sans Pro", "Segoe UI", "sans-serif"],
+        sans: ["IBM Plex Sans", "Segoe UI", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
         mono: ["IBM Plex Mono", "ui-monospace", "monospace"],
       },
       borderRadius: {

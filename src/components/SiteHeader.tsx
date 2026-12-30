@@ -1,14 +1,16 @@
+import { SiteIcon } from "@/components/SiteIcon";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Award, Briefcase, Cpu, FileText, FolderKanban, Mail, User } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 
 const links = [
-  { id: "experience-section", label: "Experience" },
-  { id: "projects-section", label: "Projects" },
-  { id: "about-section", label: "About" },
-  { id: "skills-section", label: "Skills" },
-  { id: "certs-section", label: "Certifications" },
-  { id: "docs-section", label: "Docs" },
-  { id: "contact-section", label: "Contact" },
+  { id: "experience-section", label: "Experience", icon: Briefcase },
+  { id: "projects-section", label: "Projects", icon: FolderKanban },
+  { id: "about-section", label: "About", icon: User },
+  { id: "skills-section", label: "Skills", icon: Cpu },
+  { id: "certs-section", label: "Certifications", icon: Award },
+  { id: "docs-section", label: "Docs", icon: FileText },
+  { id: "contact-section", label: "Contact", icon: Mail },
 ];
 
 const spySections: Array<{ id: string; navId: string | null }> = [
@@ -76,7 +78,7 @@ export const SiteHeader = () => {
   const linkClass = (id: string, mobile = false) => {
     const active = activeId === id;
     return [
-      mobile ? "py-2 text-left text-sm" : "text-sm",
+      mobile ? "inline-flex items-center gap-2 py-2 text-left text-sm" : "inline-flex items-center gap-1.5 text-sm",
       "transition-colors",
       active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
       active ? "underline decoration-primary decoration-1 underline-offset-8" : "",
@@ -93,7 +95,7 @@ export const SiteHeader = () => {
         >
           Ritvik Indupuri
         </button>
-        <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-4 lg:flex" aria-label="Primary">
           {links.map((link) => (
             <button
               key={link.id}
@@ -102,6 +104,7 @@ export const SiteHeader = () => {
               className={linkClass(link.id)}
               aria-current={activeId === link.id ? "true" : undefined}
             >
+              <SiteIcon icon={link.icon} brass={activeId === link.id} className="h-3.5 w-3.5" />
               {link.label}
             </button>
           ))}
@@ -116,23 +119,34 @@ export const SiteHeader = () => {
           {open ? "Close" : "Menu"}
         </button>
       </div>
-      {open ? (
-        <nav id="mobile-nav" className="border-t border-border lg:hidden" aria-label="Mobile">
-          <div className="site-shell flex flex-col py-3">
-            {links.map((link) => (
-              <button
-                key={link.id}
-                type="button"
-                onClick={() => goTo(link.id)}
-                className={linkClass(link.id, true)}
-                aria-current={activeId === link.id ? "true" : undefined}
-              >
-                {link.label}
-              </button>
-            ))}
-          </div>
-        </nav>
-      ) : null}
+      <AnimatePresence>
+        {open ? (
+          <motion.nav
+            id="mobile-nav"
+            className="border-t border-border lg:hidden"
+            aria-label="Mobile"
+            initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.22 }}
+          >
+            <div className="site-shell flex flex-col py-3">
+              {links.map((link) => (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => goTo(link.id)}
+                  className={linkClass(link.id, true)}
+                  aria-current={activeId === link.id ? "true" : undefined}
+                >
+                  <SiteIcon icon={link.icon} brass={activeId === link.id} />
+                  {link.label}
+                </button>
+              ))}
+            </div>
+          </motion.nav>
+        ) : null}
+      </AnimatePresence>
       <div
         className="relative h-0.5 w-full bg-border"
         role="progressbar"

@@ -1,18 +1,22 @@
+import { CountUp } from "@/components/CountUp";
 import { SectionHeading } from "@/components/SectionHeading";
+import { SiteIcon } from "@/components/SiteIcon";
+import { StaggerContainer, StaggerItem } from "@/components/SectionReveal";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Bot, Cloud, Code, Cpu, ExternalLink, Globe, Monitor, Server, Shield, Workflow } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const initialSkillCategories = [
-  { id: "programming", label: "Programming Languages", skills: [] as Skill[] },
-  { id: "os", label: "Operating Systems", skills: [] as Skill[] },
-  { id: "web", label: "Web Development", skills: [] as Skill[] },
-  { id: "cloud", label: "Cloud & Development", skills: [] as Skill[] },
-  { id: "devops", label: "DevOps & Infrastructure", skills: [] as Skill[] },
-  { id: "security", label: "Cybersecurity Tools", skills: [] as Skill[] },
-  { id: "ai", label: "AI Systems", skills: [] as Skill[] },
-  { id: "automation", label: "Automation & Orchestration", skills: [] as Skill[] },
+  { id: "programming", label: "Programming Languages", icon: Code, skills: [] as Skill[] },
+  { id: "os", label: "Operating Systems", icon: Monitor, skills: [] as Skill[] },
+  { id: "web", label: "Web Development", icon: Globe, skills: [] as Skill[] },
+  { id: "cloud", label: "Cloud & Development", icon: Cloud, skills: [] as Skill[] },
+  { id: "devops", label: "DevOps & Infrastructure", icon: Server, skills: [] as Skill[] },
+  { id: "security", label: "Cybersecurity Tools", icon: Shield, skills: [] as Skill[] },
+  { id: "ai", label: "AI Systems", icon: Bot, skills: [] as Skill[] },
+  { id: "automation", label: "Automation & Orchestration", icon: Workflow, skills: [] as Skill[] },
 ];
 
 interface ProjectLink {
@@ -62,7 +66,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 const SkillRow = ({ skill }: { skill: Skill }) => {
   return (
-    <div className="grid gap-3 border-b border-border py-4 last:border-b-0 sm:grid-cols-[1fr_auto] sm:items-start">
+    <div
+      data-skill-id={skill.id}
+      className="row-hover -mx-3 grid gap-3 border-b border-border px-3 py-4 last:border-b-0 sm:grid-cols-[1fr_auto] sm:items-start"
+    >
       <div className="flex items-start gap-3">
         <div className="flex h-8 w-8 shrink-0 items-center justify-center">
           {skill.logo && typeof skill.logo === "string" && skill.logo.startsWith("data:") ? (
@@ -78,6 +85,7 @@ const SkillRow = ({ skill }: { skill: Skill }) => {
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
               {skill.projectLinks.map((link, index) => (
                 <a key={index} href={link.url} target="_blank" rel="noopener noreferrer" className="text-link">
+                  <SiteIcon icon={ExternalLink} brass className="h-3.5 w-3.5" />
                   {link.name || "Project"}
                 </a>
               ))}
@@ -99,6 +107,27 @@ export const Skills = () => {
   useEffect(() => {
     fetchSkills();
   }, []);
+
+  useEffect(() => {
+    const onFocusSkill = (event: Event) => {
+      const skillId = (event as CustomEvent<{ skillId?: string }>).detail?.skillId;
+      if (!skillId) return;
+      setActiveTab("security");
+      setSelectedSubcategory("all");
+      window.setTimeout(() => {
+        const skillElement = document.querySelector(`[data-skill-id="${skillId}"]`) as HTMLElement | null;
+        if (!skillElement) return;
+        skillElement.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        skillElement.classList.add("ring-1", "ring-primary");
+        window.setTimeout(() => {
+          skillElement.classList.remove("ring-1", "ring-primary");
+        }, 3000);
+      }, reduceMotion ? 0 : 280);
+    };
+
+    window.addEventListener("portfolio:focus-skill", onFocusSkill);
+    return () => window.removeEventListener("portfolio:focus-skill", onFocusSkill);
+  }, [reduceMotion]);
 
   const fetchSkills = async () => {
     const { data, error } = await supabase.from("skills").select("*").order("display_order", { ascending: true });
@@ -144,7 +173,17 @@ export const Skills = () => {
   return (
     <section className="section-block">
       <div className="site-shell">
-        <SectionHeading title="Skills" description={totalSkills > 0 ? `${totalSkills} tools and technologies.` : undefined} />
+        <SectionHeading
+          title="Skills"
+          icon={Cpu}
+          description={
+            totalSkills > 0 ? (
+              <>
+                <CountUp value={totalSkills} /> tools and technologies.
+              </>
+            ) : undefined
+          }
+        />
 
         <Tabs
           value={activeTab}
@@ -158,8 +197,10 @@ export const Skills = () => {
               <TabsTrigger
                 key={category.id}
                 value={category.id}
-                className="rounded-none border-b-2 border-transparent bg-transparent px-0 py-3 text-sm text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
+                data-value={category.id}
+                className="inline-flex items-center gap-2 rounded-none border-b-2 border-transparent bg-transparent px-0 py-3 text-sm text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none data-[state=active]:[&_svg]:text-primary"
               >
+                <SiteIcon icon={category.icon} className="h-3.5 w-3.5" />
                 {category.label}
               </TabsTrigger>
             ))}
@@ -201,9 +242,13 @@ export const Skills = () => {
                     exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
                     transition={{ duration: reduceMotion ? 0 : 0.28, ease }}
                   >
-                    {visibleSkills.map((skill) => (
-                      <SkillRow key={skill.id} skill={skill} />
-                    ))}
+                    <StaggerContainer>
+                      {visibleSkills.map((skill) => (
+                        <StaggerItem key={skill.id}>
+                          <SkillRow skill={skill} />
+                        </StaggerItem>
+                      ))}
+                    </StaggerContainer>
                   </motion.div>
                 </AnimatePresence>
               </TabsContent>

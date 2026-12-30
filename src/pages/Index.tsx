@@ -15,13 +15,15 @@ import { ResumeSection } from "@/components/ResumeSection";
 import { SectionReveal } from "@/components/SectionReveal";
 import { SectionViewTracker } from "@/components/SectionViewTracker";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteIcon } from "@/components/SiteIcon";
 import { ChatbotProvider } from "@/contexts/ChatbotContext";
+import { FileText } from "lucide-react";
 
 const Index = () => {
   return (
     <ChatbotProvider>
       <VisitorTrackerProvider>
-        <div className="min-h-screen bg-background pb-20">
+        <div className="min-h-screen bg-background pb-28">
           <SiteHeader />
           <Hero />
 
@@ -96,9 +98,11 @@ const Index = () => {
                 <p className="text-sm text-muted-foreground">Ritvik Indupuri, Purdue University, Cybersecurity 2028</p>
                 <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
                   <a href="/technical-documentation" className="text-link">
+                    <SiteIcon icon={FileText} brass />
                     Technical documentation
                   </a>
                   <a href="/rag-documentation" className="text-link">
+                    <SiteIcon icon={FileText} brass />
                     RAG architecture
                   </a>
                 </div>

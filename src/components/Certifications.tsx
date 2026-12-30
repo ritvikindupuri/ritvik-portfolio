@@ -1,6 +1,8 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { SiteIcon } from "@/components/SiteIcon";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, useReducedMotion } from "framer-motion";
+import { Award, ExternalLink } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface Certification {
@@ -99,16 +101,17 @@ export const Certifications = () => {
   return (
     <section className="section-block">
       <div className="site-shell">
-        <SectionHeading title="Certifications" />
+        <SectionHeading title="Certifications" icon={Award} />
         <div className="divide-y divide-border border-y border-border">
           {certifications.map((cert, index) => (
             <motion.article
               key={cert.id}
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={reduceMotion ? undefined : { y: -2 }}
               viewport={{ once: true }}
               transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : Math.min(index * 0.04, 0.16), ease }}
-              className="grid gap-3 py-5 sm:grid-cols-[1fr_auto] sm:items-start"
+              className="row-hover -mx-3 grid gap-3 px-3 py-5 sm:grid-cols-[1fr_auto] sm:items-start"
             >
               <div className="flex items-start gap-3">
                 {cert.logo.startsWith("data:") ? (
@@ -127,6 +130,7 @@ export const Certifications = () => {
                 {cert.expirationDate ? <p>Expires {cert.expirationDate}</p> : null}
                 {cert.credentialUrl ? (
                   <a href={cert.credentialUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+                    <SiteIcon icon={ExternalLink} brass />
                     Verify
                   </a>
                 ) : null}

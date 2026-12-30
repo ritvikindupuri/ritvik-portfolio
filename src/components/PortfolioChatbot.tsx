@@ -6,7 +6,7 @@ import { useChatbot } from "@/contexts/ChatbotContext";
 import { supabase } from "@/integrations/supabase/client";
 import DOMPurify from "dompurify";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Send, Trash2, X } from "lucide-react";
+import { MessageCircle, Send, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -103,9 +103,9 @@ export const PortfolioChatbot = () => {
   const panelMotion = reduceMotion
     ? { initial: false, animate: { opacity: 1 }, exit: { opacity: 1 } }
     : {
-        initial: { opacity: 0, y: 12 },
-        animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, y: 12 },
+        initial: { opacity: 0, y: 16, scale: 0.97 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        exit: { opacity: 0, y: 12, scale: 0.98 },
       };
 
   return (
@@ -113,16 +113,18 @@ export const PortfolioChatbot = () => {
       <AnimatePresence>
         {!isChatOpen && (
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? undefined : { opacity: 0, y: 8 }}
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.86, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, scale: 0.9, y: 8 }}
+            transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-3 z-50 sm:bottom-5 sm:right-5"
           >
             <Button
               onClick={() => setIsChatOpen(true)}
-              className="h-10 rounded-md border border-border bg-card px-3 text-sm text-foreground shadow-none hover:bg-accent sm:h-11 sm:px-4"
+              className="h-9 rounded-md border border-border bg-card px-3 text-sm text-foreground shadow-none hover:bg-accent sm:h-11 sm:px-4"
               aria-label="Open portfolio assistant"
             >
+              <MessageCircle className="h-4 w-4 text-primary" strokeWidth={1.5} />
               Ask
             </Button>
           </motion.div>
@@ -151,7 +153,7 @@ export const PortfolioChatbot = () => {
                   className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
                   title="Clear chat history"
                 >
-                  <Trash2 className="h-4 w-4" />
+                  <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                 </Button>
                 <Button
                   onClick={() => setIsChatOpen(false)}
@@ -160,7 +162,7 @@ export const PortfolioChatbot = () => {
                   className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
                   aria-label="Close portfolio assistant"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" strokeWidth={1.5} />
                 </Button>
               </div>
             </div>
@@ -221,9 +223,20 @@ export const PortfolioChatbot = () => {
                   </motion.div>
                 ))}
                 {isLoading && (
-                  <div className="border border-border bg-secondary px-3 py-2 text-sm text-muted-foreground">
-                    Thinking...
-                  </div>
+                  <motion.div
+                    initial={reduceMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="inline-flex items-center gap-1.5 border border-border bg-secondary px-3 py-2"
+                    aria-label="Thinking"
+                  >
+                    {[0, 1, 2].map((dot) => (
+                      <span
+                        key={dot}
+                        className={`h-1.5 w-1.5 rounded-full bg-primary ${reduceMotion ? "" : "animate-bounce"}`}
+                        style={reduceMotion ? undefined : { animationDelay: `${dot * 120}ms` }}
+                      />
+                    ))}
+                  </motion.div>
                 )}
               </div>
             </ScrollArea>
@@ -240,7 +253,7 @@ export const PortfolioChatbot = () => {
                   className="flex-1 border-border bg-background"
                 />
                 <Button onClick={handleSend} disabled={!input.trim() || isLoading} size="sm" className="px-3">
-                  <Send className="h-4 w-4" />
+                  <Send className="h-4 w-4" strokeWidth={1.5} />
                   <span className="sr-only">Send</span>
                 </Button>
               </div>

@@ -1,6 +1,8 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { SiteIcon } from "@/components/SiteIcon";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, useReducedMotion } from "framer-motion";
+import { FileText } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface Document {
@@ -61,7 +63,7 @@ export const Documentation = () => {
   return (
     <section className="section-block">
       <div className="site-shell">
-        <SectionHeading title="Technical documentation" description="Write-ups for selected projects." />
+        <SectionHeading title="Technical documentation" icon={FileText} description="Write-ups for selected projects." />
         <div className="divide-y divide-border border-y border-border">
           {documents.map((doc, index) => {
             const expanded = expandedDocs.has(doc.id);
@@ -73,7 +75,8 @@ export const Documentation = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : Math.min(index * 0.03, 0.15), ease }}
-                className="py-5"
+                whileHover={reduceMotion ? undefined : { y: -1 }}
+                className="row-hover -mx-3 px-3 py-5"
               >
                 <h3 className="font-medium text-foreground">{doc.title}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{doc.projectName}</p>
@@ -85,6 +88,7 @@ export const Documentation = () => {
                 ) : null}
                 <div className="mt-3">
                   <a href={doc.fileUrl} target="_blank" rel="noopener noreferrer" className="text-link text-sm">
+                    <SiteIcon icon={FileText} brass />
                     View documentation
                   </a>
                 </div>

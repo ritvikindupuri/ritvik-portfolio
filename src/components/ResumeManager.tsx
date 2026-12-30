@@ -1,7 +1,9 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useVisitorTracker } from "@/components/VisitorTrackerProvider";
 import { supabase } from "@/integrations/supabase/client";
+import { SiteIcon } from "@/components/SiteIcon";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Download, Eye } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -96,7 +98,8 @@ export const ResumeManager = () => {
               key={resume.id}
               initial={reduceMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between"
+              whileHover={reduceMotion ? undefined : { y: -1 }}
+              className="row-hover -mx-3 flex flex-col gap-3 px-3 py-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div>
                 <p className="font-medium text-foreground">{resume.name}</p>
@@ -104,9 +107,11 @@ export const ResumeManager = () => {
               </div>
               <div className="flex gap-4 text-sm">
                 <button type="button" onClick={() => handleView(resume)} className="text-link">
+                  <SiteIcon icon={Eye} brass />
                   View
                 </button>
                 <button type="button" onClick={() => handleDownload(resume)} className="text-link">
+                  <SiteIcon icon={Download} brass />
                   Download
                 </button>
               </div>
