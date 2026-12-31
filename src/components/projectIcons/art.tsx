@@ -8,6 +8,32 @@ function Frame({ children }: { children: ReactNode }) {
   return <IconSvg>{children}</IconSvg>;
 }
 
+function AgentBot({
+  x,
+  y,
+  w,
+  h,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}) {
+  const cx = x + w / 2;
+  const eyeY = y + h * 0.52;
+  const eyeSpread = w * 0.2;
+  const antenna = Math.max(3.2, h * 0.38);
+  return (
+    <g>
+      <path d={`M${cx} ${y}v-${antenna}`} {...ink} />
+      <path d={`M${cx - w * 0.18} ${y - antenna}h${w * 0.36}`} {...ink} />
+      <rect x={x} y={y} width={w} height={h} rx={Math.min(2.4, w * 0.22)} {...ink} />
+      <circle cx={cx - eyeSpread} cy={eyeY} r={Math.max(0.85, w * 0.07)} fill="currentColor" />
+      <circle cx={cx + eyeSpread} cy={eyeY} r={Math.max(0.85, w * 0.07)} fill="currentColor" />
+    </g>
+  );
+}
+
 export function FalcoTriageIcon(props: IconProps) {
   return (
     <Frame>
@@ -51,18 +77,16 @@ export function ContainmentIcon(props: IconProps) {
   return (
     <Frame>
       <DrawPath play={props.play} d="M13 8h14a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H13a7 7 0 0 1-7-7V15a7 7 0 0 1 7-7Z" />
-      <circle cx="16" cy="24" r="4.8" {...ink} />
-      <circle cx="14.4" cy="23.2" r="0.85" fill="currentColor" />
-      <circle cx="17.6" cy="23.2" r="0.85" fill="currentColor" />
+      <AgentBot x={9.4} y={19.2} w={10.2} h={9.2} />
       <DrawPath play={props.play} delay={0.08} d="M30.5 19h5v10h-5" />
       <Loop
         {...props}
         times={[0, 0.24, 0.4, 0.48, 1]}
-        animate={{ x: [0, 4.5, 4.5, 0, 0], opacity: [0, 1, 1, 0, 0] }}
-        rest={{ x: 4.5, opacity: 1 }}
+        animate={{ x: [0, 4.2, 4.2, 0, 0], opacity: [0, 1, 1, 0, 0] }}
+        rest={{ x: 4.2, opacity: 1 }}
       >
-        <path d="M22 24h5.5" {...ink} />
-        <path d="M25.2 21.8 27.6 24l-2.4 2.2" {...ink} />
+        <path d="M21.4 24h4.6" {...ink} />
+        <path d="M23.8 21.8 26.2 24l-2.4 2.2" {...ink} />
       </Loop>
       <Loop
         {...props}
@@ -78,8 +102,8 @@ export function ContainmentIcon(props: IconProps) {
         animate={{ x: [0, 3.2, 3.2, 3.2, 0], opacity: [0, 0, 1, 1, 0] }}
         rest={{ x: 3.2, opacity: 0 }}
       >
-        <path d="M22 24h4.2" {...ink} />
-        <path d="M24.2 21.8 26.2 24l-2 2.2" {...ink} />
+        <path d="M21.4 24h3.8" {...ink} />
+        <path d="M23.2 21.8 25.2 24l-2 2.2" {...ink} />
       </Loop>
       <Loop
         {...props}
@@ -239,12 +263,9 @@ export function WiresharkMcpIcon(props: IconProps) {
 export function AgentStrikeIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M24 14v-4" />
-      <circle cx="22" cy="24" r="9" {...ink} />
+      <AgentBot x={12} y={16} w={18} h={16} />
       <Beat {...props} hoverMotion={{ rotate: [0, -12, 0] }} idleMotion={{ x: [0, 1.5, 0] }}>
-        <circle cx="19" cy="23" r="1.2" fill="currentColor" />
-        <circle cx="25" cy="23" r="1.2" fill="currentColor" />
-        <path d="M31 16 38 30" {...ink} />
+        <path d="M32 14 39 30" {...ink} />
       </Beat>
     </Frame>
   );
@@ -707,11 +728,8 @@ export function ToolFallbackIcon(props: IconProps) {
 export function AgentFallbackIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M24 16v-4M18 34h12" />
-      <circle cx="24" cy="24" r="8" {...ink} />
-      <Beat {...props} hoverMotion={{ scale: [1, 1.1, 1] }} idleMotion={{ y: [0, -1.5, 0] }}>
-        <circle cx="21" cy="23" r="1.2" fill="currentColor" />
-        <circle cx="27" cy="23" r="1.2" fill="currentColor" />
+      <Beat {...props} hoverMotion={{ scale: [1, 1.08, 1] }} idleMotion={{ y: [0, -1.5, 0] }}>
+        <AgentBot x={13} y={16} w={22} h={18} />
       </Beat>
     </Frame>
   );
