@@ -1,5 +1,5 @@
 import type { ProjectIconId } from "@/lib/projectIcon";
-import { Beat, DrawPath, IconSvg, Loop, ink, type IconMotion } from "@/components/projectIcons/motion";
+import { Beat, DrawPath, IconSvg, Loop, Trace, ink, type IconMotion } from "@/components/projectIcons/motion";
 import type { ReactNode } from "react";
 
 type IconProps = IconMotion;
@@ -40,39 +40,42 @@ function AgentBot({
 export function FalcoTriageIcon(props: IconProps) {
   return (
     <Frame>
-      <path d="M4 16 9.2 13.4 14.4 16v8.2L9.2 26.8 4 24.2Z" {...wash} />
-      <DrawPath play={props.play} d="M4 16 9.2 13.4 14.4 16v8.2L9.2 26.8 4 24.2Z" />
-      <DrawPath play={props.play} delay={0.06} d="M4 16 9.2 18.6 14.4 16M9.2 18.6v8.2" />
-      <DrawPath play={props.play} delay={0.1} d="M22.5 8.5h18.5l-5.8 10.2v6.6h-7v-6.6Z" />
+      <path d="M17.6 8.6 24 5.4 30.4 8.6v6.6L24 18.4 17.6 15.2Z" {...wash} />
+      <DrawPath play={props.play} d="M17.6 8.6 24 5.4 30.4 8.6v6.6L24 18.4 17.6 15.2Z" />
+      <DrawPath play={props.play} delay={0.05} d="M17.6 8.6 24 11.8 30.4 8.6M24 11.8v6.6" />
+      <DrawPath play={props.play} delay={0.08} d="M24 18.4v1.4" />
+      <path d="M13.4 19.8h21.2L28.4 29.2v3.4h-8.8v-3.4Z" {...wash} />
+      <DrawPath play={props.play} delay={0.1} d="M13.4 19.8h21.2L28.4 29.2v3.4h-8.8v-3.4Z" />
+      <DrawPath play={props.play} delay={0.12} d="M24 19.8v12.8" />
+      <path d="M16.2 32.6h15.6v10.2H16.2Z" {...wash} />
+      <DrawPath play={props.play} delay={0.14} d="M19.8 32.6h8.8M16.2 32.6h15.6v10.2H16.2Z" />
+      <circle cx="20.4" cy="37.7" r="2.15" {...ink} />
+      <path d="M20.4 35.2v0.9M20.4 39.3v0.9M17.9 37.7h0.9M22 37.7h0.9" {...ink} />
       <Loop
         {...props}
-        times={[0, 0.22, 0.44, 0.7, 1]}
-        animate={{ x: [0, 3.2, 6.4, 6.4, 0], opacity: [1, 1, 0.12, 0.12, 1] }}
-        rest={{ x: 0, opacity: 1 }}
+        times={[0, 0.18, 0.4, 0.58, 0.78, 1]}
+        animate={{ y: [0, 2.6, 7.4, 9.2, 9.2, 0], opacity: [1, 1, 1, 0.08, 0.08, 1] }}
+        rest={{ y: 0, opacity: 1 }}
       >
-        <circle cx="17.6" cy="14.6" r="1.85" fill="currentColor" />
-        <circle cx="17.6" cy="25.4" r="1.85" fill="currentColor" />
+        <circle cx="21.4" cy="18.8" r="1.45" fill="currentColor" />
+        <circle cx="26.6" cy="18.8" r="1.45" fill="currentColor" />
       </Loop>
       <Loop
         {...props}
-        times={[0, 0.22, 0.44, 0.62, 1]}
-        animate={{ x: [0, 3.2, 6.8, 6.8, 0], opacity: [1, 1, 1, 0.15, 1] }}
-        rest={{ x: 0, opacity: 1 }}
+        times={[0, 0.72, 0.86, 1]}
+        animate={{ opacity: [0.18, 0.18, 1, 0.18] }}
+        rest={{ opacity: 1 }}
       >
-        <circle cx="17.6" cy="20" r="1.95" fill="currentColor" />
+        <path d="M16.2 32.6h15.6v10.2H16.2Z" fill="currentColor" fillOpacity="0.42" stroke="none" />
+        <path d="M16.2 32.6h15.6v10.2H16.2Z" {...ink} />
       </Loop>
       <Loop
         {...props}
-        times={[0, 0.42, 0.56, 0.82, 1]}
-        animate={{ opacity: [0.2, 0.2, 1, 1, 0.2], scale: [0.86, 0.86, 1.08, 1, 0.86] }}
-        rest={{ opacity: 1, scale: 1 }}
+        times={[0, 0.16, 0.38, 0.56, 0.74, 0.9, 1]}
+        animate={{ y: [0, 2.6, 7.8, 11.6, 15.4, 19, 0] }}
+        rest={{ y: 19 }}
       >
-        <circle cx="27.4" cy="35.4" r="3.5" {...ink} />
-        <circle cx="27.4" cy="35.4" r="1.7" fill="currentColor" />
-        <path d="M33.2 31.6h7.4l2.5 3.8-2.5 3.8h-7.4Z" {...ink} />
-        <circle cx="35.6" cy="35.4" r="0.7" fill="currentColor" />
-        <circle cx="39.2" cy="35.4" r="1.55" {...ink} />
-        <path d="M39.2 33.2v0.8M39.2 36.8v0.8M37.4 35.4h0.8M40.2 35.4h0.8" {...ink} />
+        <circle cx="27.4" cy="18.8" r="1.65" fill="currentColor" />
       </Loop>
     </Frame>
   );
@@ -1195,45 +1198,72 @@ export function CirrusIcon(props: IconProps) {
 export function KarmaIcon(props: IconProps) {
   return (
     <Frame>
-      <circle cx="15" cy="24" r="10.2" {...wash} />
-      <DrawPath play={props.play} d="M15 13.8a10.2 10.2 0 1 1 0 20.4 10.2 10.2 0 0 1 0-20.4Z" />
-      <circle cx="15" cy="24" r="3.1" {...ink} />
-      <path d="M15 13.8v4.2M15 30v4.2M4.8 24h4.2M21 24h4.2M8.2 17.2l3 3M18.8 27.8l3 3M8.2 30.8l3-3M18.8 20.2l3-3" {...ink} />
+      <rect x="4.8" y="5.6" width="38.4" height="36.8" rx="5.4" {...wash} />
+      <DrawPath play={props.play} d="M10.2 5.6h27.6a5.4 5.4 0 0 1 5.4 5.4v25.6a5.4 5.4 0 0 1-5.4 5.4H10.2a5.4 5.4 0 0 1-5.4-5.4V11a5.4 5.4 0 0 1 5.4-5.4Z" />
+      <path d="M24 14.4v4.6M16.2 22.6h3.6M28.2 22.6h3.6M24 26.2v4.4M12.4 26.2 19.6 31.2M35.6 26.2 28.4 31.2" {...ink} />
+      <rect x="18.8" y="8.4" width="10.4" height="6" rx="1.2" {...washStrong} />
+      <DrawPath play={props.play} delay={0.05} d="M18.8 8.4h10.4v6H18.8Z" />
+      <circle cx="24" cy="11.4" r="1.15" fill="currentColor" />
+      <rect x="7.4" y="19" width="8.8" height="7.2" rx="1.2" {...wash} />
+      <rect x="19.6" y="19" width="8.8" height="7.2" rx="1.2" {...wash} />
+      <rect x="31.8" y="19" width="8.8" height="7.2" rx="1.2" {...wash} />
+      <DrawPath play={props.play} delay={0.08} d="M7.4 19h8.8v7.2H7.4ZM19.6 19h8.8v7.2h-8.8ZM31.8 19h8.8v7.2h-8.8Z" />
       <Loop
         {...props}
-        times={[0, 0.34, 0.5, 0.78, 1]}
-        animate={{ opacity: [1, 1, 0, 0, 1] }}
+        times={[0, 0.28, 0.42, 0.72, 0.86, 1]}
+        animate={{ opacity: [0.16, 0.16, 0.5, 0.5, 0.16, 0.16] }}
+        rest={{ opacity: 0.16 }}
+      >
+        <rect x="19.6" y="30.6" width="8.8" height="7.2" rx="1.2" fill="currentColor" />
+      </Loop>
+      <rect x="19.6" y="30.6" width="8.8" height="7.2" rx="1.2" {...ink} />
+      <Loop
+        {...props}
+        times={[0, 0.3, 0.42, 0.7, 0.8, 1]}
+        animate={{ opacity: [0, 0, 1, 1, 0, 0] }}
         rest={{ opacity: 0 }}
       >
-        <rect x="29" y="16" width="13" height="16" rx="2" {...ink} />
-        <path d="M32.5 24h6" {...ink} />
+        <path d="M21.2 32.2 23.6 34.1 21.6 35.5 26.4 36.9" {...ink} />
       </Loop>
       <Loop
         {...props}
-        times={[0, 0.34, 0.5, 0.78, 1]}
-        animate={{ opacity: [0, 0, 1, 1, 0] }}
-        rest={{ opacity: 1 }}
+        times={[0, 0.12, 0.28, 0.42, 1]}
+        animate={{ x: [0, -5.2, -10.2, -10.2, 0], y: [0, -1.6, -3.1, -3.1, 0], opacity: [0, 1, 1, 0, 0] }}
+        rest={{ x: 0, y: 0, opacity: 0 }}
       >
-        <rect x="29" y="16" width="13" height="16" rx="2" {...washStrong} />
-        <path d="M29 16h13v16H29Z" {...ink} />
-        <path d="M33.2 20.5 36 24.2 34.2 27.6 37.6 31.2" {...ink} />
+        <path d="M42.4 39.6h-7.2" {...ink} />
+        <path d="M38.2 36.8 35.2 39.6l3 2.8" {...ink} />
       </Loop>
       <Loop
         {...props}
-        times={[0, 0.22, 0.4, 0.62, 1]}
-        animate={{ x: [0, 5, 5, 0, 0], opacity: [0, 1, 1, 0, 0] }}
-        rest={{ x: 5, opacity: 1 }}
+        times={[0, 0.4, 0.5, 0.62, 1]}
+        animate={{ y: [0, -4.4, -8.8, -8.8, 0], opacity: [0, 1, 1, 0, 0] }}
+        rest={{ y: 0, opacity: 0 }}
       >
-        <path d="M24.5 12.5h6.5" {...ink} />
-        <path d="M28.4 10.2 31.4 12.5 28.4 14.8" {...ink} />
+        <circle cx="24" cy="28.4" r="1.7" fill="currentColor" />
       </Loop>
       <Loop
         {...props}
-        times={[0, 0.58, 0.72, 0.9, 1]}
-        animate={{ opacity: [0, 0, 1, 1, 0] }}
-        rest={{ opacity: 1 }}
+        times={[0, 0.48, 0.58, 0.7, 1]}
+        animate={{ y: [0, -3.8, -7.6, -7.6, 0], opacity: [0, 1, 1, 0, 0] }}
+        rest={{ y: 0, opacity: 0 }}
       >
-        <path d="M29.4 36.4 33.2 40 42 30.6" {...ink} />
+        <circle cx="24" cy="17.2" r="1.7" fill="currentColor" />
+      </Loop>
+      <Trace
+        {...props}
+        d="M24 14.4V30.6"
+        times={[0, 0.56, 0.76, 0.9, 1]}
+        pathLength={[0, 0, 1, 1, 0]}
+        rest={0}
+      />
+      <Loop
+        {...props}
+        times={[0, 0.8, 0.92, 1]}
+        animate={{ opacity: [0, 0, 1, 0], scale: [0.7, 0.7, 1.08, 0.7] }}
+        rest={{ opacity: 1, scale: 1 }}
+      >
+        <path d="M21.2 34.1 23.3 36.3 27.1 31.8" {...ink} />
       </Loop>
     </Frame>
   );

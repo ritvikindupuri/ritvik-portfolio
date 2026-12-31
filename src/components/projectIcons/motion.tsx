@@ -109,6 +109,42 @@ export function Loop({
   );
 }
 
+export function Trace({
+  play,
+  hover,
+  d,
+  times,
+  pathLength,
+  rest = 1,
+}: IconMotion & {
+  d: string;
+  times: number[];
+  pathLength: number[];
+  rest?: number;
+}) {
+  const reduce = useIconReduce();
+  const looping = play && !reduce;
+  return (
+    <motion.path
+      d={d}
+      {...ink}
+      initial={false}
+      animate={looping ? { pathLength } : { pathLength: rest }}
+      transition={
+        looping
+          ? {
+              duration: hover ? 2.45 : 3.35,
+              times,
+              repeat: Infinity,
+              repeatDelay: hover ? 0.4 : 0.55,
+              ease: "easeInOut",
+            }
+          : { duration: 0 }
+      }
+    />
+  );
+}
+
 export function IconSvg({ children }: { children: ReactNode }) {
   return (
     <svg viewBox="0 0 48 48" className="project-glyph" aria-hidden>
