@@ -22,10 +22,12 @@ export function DrawPath({
   d,
   play,
   delay = 0,
+  strokeWidth = ink.strokeWidth,
 }: {
   d: string;
   play: boolean;
   delay?: number;
+  strokeWidth?: number;
 }) {
   const reduce = useIconReduce();
   const drawn = reduce || !play;
@@ -33,6 +35,7 @@ export function DrawPath({
     <motion.path
       d={d}
       {...ink}
+      strokeWidth={strokeWidth}
       initial={drawn ? false : { pathLength: 0, opacity: 0.15 }}
       animate={{ pathLength: 1, opacity: 1 }}
       transition={reduce ? { duration: 0 } : { duration: 0.5, delay, ease: "easeOut" }}
