@@ -55,12 +55,13 @@ export const About = () => {
       <div className="site-shell">
         <SectionHeading title="About" icon={User} />
 
-        <div className="grid gap-10 lg:grid-cols-[200px_1fr] lg:gap-14">
+        <div className="grid gap-8 lg:grid-cols-[200px_minmax(0,1fr)] lg:items-center lg:gap-11">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, x: -18 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: reduceMotion ? 0 : 0.5, ease }}
+            className="mx-auto w-full max-w-[200px] lg:mx-0"
           >
             <div className="overflow-hidden border border-border bg-card">
               {profileImage ? (
@@ -80,7 +81,7 @@ export const About = () => {
             viewport={{ once: true }}
             transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : 0.06, ease }}
           >
-            <p className="leading-relaxed text-muted-foreground">{aboutText}</p>
+            <p className="max-w-[62ch] text-[17.5px] leading-[1.7] text-muted-foreground">{aboutText}</p>
           </motion.div>
         </div>
 

@@ -1,5 +1,5 @@
 import type { ProjectIconId } from "@/lib/projectIcon";
-import { Beat, DrawPath, IconSvg, ink, type IconMotion } from "@/components/projectIcons/motion";
+import { Beat, DrawPath, IconSvg, Loop, ink, type IconMotion } from "@/components/projectIcons/motion";
 import type { ReactNode } from "react";
 
 type IconProps = IconMotion;
@@ -50,11 +50,45 @@ export function ContainerLabIcon(props: IconProps) {
 export function ContainmentIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M10 15 20 24 10 33" />
-      <DrawPath play={props.play} delay={0.08} d="M34 12v24" />
-      <Beat {...props} hoverMotion={{ x: [0, 3, 0] }} idleMotion={{ x: [0, 2, 0] }}>
-        <path d="M22 24h8" {...ink} />
-      </Beat>
+      <DrawPath play={props.play} d="M13 8h14a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H13a7 7 0 0 1-7-7V15a7 7 0 0 1 7-7Z" />
+      <circle cx="16" cy="24" r="4.8" {...ink} />
+      <circle cx="14.4" cy="23.2" r="0.85" fill="currentColor" />
+      <circle cx="17.6" cy="23.2" r="0.85" fill="currentColor" />
+      <DrawPath play={props.play} delay={0.08} d="M30.5 19h5v10h-5" />
+      <Loop
+        {...props}
+        times={[0, 0.24, 0.4, 0.48, 1]}
+        animate={{ x: [0, 4.5, 4.5, 0, 0], opacity: [0, 1, 1, 0, 0] }}
+        rest={{ x: 4.5, opacity: 1 }}
+      >
+        <path d="M22 24h5.5" {...ink} />
+        <path d="M25.2 21.8 27.6 24l-2.4 2.2" {...ink} />
+      </Loop>
+      <Loop
+        {...props}
+        times={[0, 0.28, 0.36, 0.46, 1]}
+        animate={{ opacity: [0, 0, 1, 0, 0] }}
+        rest={{ opacity: 1 }}
+      >
+        <path d="M39.2 21.6 42.4 26.4M42.4 21.6 39.2 26.4" {...ink} />
+      </Loop>
+      <Loop
+        {...props}
+        times={[0, 0.54, 0.7, 0.88, 1]}
+        animate={{ x: [0, 3.2, 3.2, 3.2, 0], opacity: [0, 0, 1, 1, 0] }}
+        rest={{ x: 3.2, opacity: 0 }}
+      >
+        <path d="M22 24h4.2" {...ink} />
+        <path d="M24.2 21.8 26.2 24l-2 2.2" {...ink} />
+      </Loop>
+      <Loop
+        {...props}
+        times={[0, 0.72, 0.8, 0.92, 1]}
+        animate={{ opacity: [0, 0, 1, 1, 0] }}
+        rest={{ opacity: 0 }}
+      >
+        <path d="M24.2 17.6 25.8 19.2 29.0 15.4" {...ink} />
+      </Loop>
     </Frame>
   );
 }

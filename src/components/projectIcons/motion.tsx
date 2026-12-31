@@ -73,6 +73,42 @@ export function Beat({
   );
 }
 
+export function Loop({
+  play,
+  hover,
+  animate,
+  rest,
+  times,
+  children,
+}: IconMotion & {
+  animate: Record<string, number[]>;
+  rest: Record<string, number>;
+  times: number[];
+  children: ReactNode;
+}) {
+  const reduce = useIconReduce();
+  const looping = play && !reduce;
+  return (
+    <motion.g
+      initial={false}
+      animate={looping ? animate : rest}
+      transition={
+        looping
+          ? {
+              duration: hover ? 2.2 : 3.1,
+              times,
+              repeat: Infinity,
+              repeatDelay: hover ? 0.45 : 0.75,
+              ease: "easeInOut",
+            }
+          : { duration: 0 }
+      }
+    >
+      {children}
+    </motion.g>
+  );
+}
+
 export function IconSvg({ children }: { children: ReactNode }) {
   return (
     <svg viewBox="0 0 48 48" className="project-glyph" aria-hidden>

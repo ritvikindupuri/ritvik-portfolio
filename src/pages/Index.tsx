@@ -50,13 +50,8 @@ const Index = () => {
           </SectionReveal>
 
           <SectionReveal>
-            <SectionViewTracker name="Security Tools" id="security-tools-section">
-              <section className="section-block">
-                <div className="site-shell space-y-16">
-                  <SecurityTools />
-                  <LLMShowcase />
-                </div>
-              </section>
+            <SectionViewTracker name="Certifications" id="certs-section">
+              <Certifications />
             </SectionViewTracker>
           </SectionReveal>
 
@@ -67,8 +62,13 @@ const Index = () => {
           </SectionReveal>
 
           <SectionReveal>
-            <SectionViewTracker name="Certifications" id="certs-section">
-              <Certifications />
+            <SectionViewTracker name="Security Tools" id="security-tools-section">
+              <section className="section-block">
+                <div className="site-shell space-y-16">
+                  <SecurityTools />
+                  <LLMShowcase />
+                </div>
+              </section>
             </SectionViewTracker>
           </SectionReveal>
 
