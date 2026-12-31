@@ -11,7 +11,7 @@ export const About = () => {
   const [profileImage, setProfileImage] = useState<string>("");
   const reduceMotion = useReducedMotion();
   const aboutText =
-    "I'm a cybersecurity student at Purdue University, and I learn by building: hardening containers and Kubernetes clusters, writing IAM and admission controls, building and evaluating controls for AI agents, and automating security workflows. My first focus is cloud security and container security, and I want to do that work at a cybersecurity firm, on the cloud and container platforms companies run in production.";
+    "I'm Ritvik Indupuri, a cybersecurity student at Purdue University, and I learn by building: hardening containers and Kubernetes clusters, writing IAM and admission controls, building and evaluating controls for AI agents, and automating security workflows. My first focus is cloud security and container security, and I want to do that work at a cybersecurity firm, on the cloud and container platforms companies run in production.";
   const interests = [
     {
       icon: Cloud,
@@ -55,12 +55,13 @@ export const About = () => {
       <div className="site-shell">
         <SectionHeading title="About" icon={User} />
 
-        <div className="grid gap-10 lg:grid-cols-[200px_1fr] lg:gap-14">
+        <div className="grid gap-8 lg:grid-cols-[200px_minmax(0,1fr)] lg:items-center lg:gap-11">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, x: -18 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: reduceMotion ? 0 : 0.5, ease }}
+            className="mx-auto w-full max-w-[200px] lg:mx-0"
           >
             <div className="overflow-hidden border border-border bg-card">
               {profileImage ? (
@@ -71,7 +72,7 @@ export const About = () => {
                 </div>
               )}
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">Cybersecurity, Purdue University, 2028</p>
+            <p className="mt-3 text-sm text-muted-foreground">B.S. in Cybersecurity · Purdue University · May 2028</p>
           </motion.div>
 
           <motion.div
@@ -80,7 +81,7 @@ export const About = () => {
             viewport={{ once: true }}
             transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : 0.06, ease }}
           >
-            <p className="leading-relaxed text-muted-foreground">{aboutText}</p>
+            <p className="max-w-[62ch] text-[17.5px] leading-[1.7] text-muted-foreground">{aboutText}</p>
           </motion.div>
         </div>
 

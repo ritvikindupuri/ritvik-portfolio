@@ -1,3 +1,4 @@
+import { ProjectMark } from "@/components/ProjectMark";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SiteIcon } from "@/components/SiteIcon";
 import { motion, useReducedMotion } from "framer-motion";
@@ -77,26 +78,36 @@ export const SecurityTools = () => {
             transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : index * 0.04, ease }}
             className="row-hover -mx-3 px-3 py-6"
           >
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-              <h3 className="font-serif text-2xl text-foreground">{tool.name}</h3>
-              <p className="text-sm text-muted-foreground">{tool.platform}</p>
-            </div>
-            <p className="mt-2 text-sm text-foreground">{tool.tagline}</p>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{tool.description}</p>
-            <p className="mt-3 text-sm text-muted-foreground">{tool.skills.join(" · ")}</p>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {tool.tryUrl ? (
-                <a href={tool.tryUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-                  <SiteIcon icon={ExternalLink} brass />
-                  {tool.name === "AgentPot" || tool.name === "Lume Skill Detection" ? "Try it" : "Get skill"}
-                </a>
-              ) : null}
-              {tool.sourceUrl ? (
-                <a href={tool.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-                  <SiteIcon icon={Github} brass />
-                  Source
-                </a>
-              ) : null}
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+              <ProjectMark
+                title={tool.name}
+                description={tool.description}
+                category={tool.platform}
+                github={tool.sourceUrl}
+              />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h3 className="font-serif text-2xl text-foreground">{tool.name}</h3>
+                  <p className="text-sm text-muted-foreground">{tool.platform}</p>
+                </div>
+                <p className="mt-2 text-sm text-foreground">{tool.tagline}</p>
+                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{tool.description}</p>
+                <p className="mt-3 text-sm text-muted-foreground">{tool.skills.join(" · ")}</p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                  {tool.tryUrl ? (
+                    <a href={tool.tryUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+                      <SiteIcon icon={ExternalLink} brass />
+                      {tool.name === "AgentPot" || tool.name === "Lume Skill Detection" ? "Try it" : "Get skill"}
+                    </a>
+                  ) : null}
+                  {tool.sourceUrl ? (
+                    <a href={tool.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+                      <SiteIcon icon={Github} brass />
+                      Source
+                    </a>
+                  ) : null}
+                </div>
+              </div>
             </div>
           </motion.article>
         ))}

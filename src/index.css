@@ -215,83 +215,77 @@
   border-top-color: hsl(28 9% 12%);
 }
 
-.project-glyph .glyph-cloud {
-  transform-origin: 24px 24px;
+.project-mark {
+  position: relative;
+  display: flex;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.25rem;
+  color: hsl(36 46% 64%);
+  background:
+    linear-gradient(180deg, hsl(28 10% 12%), hsl(28 11% 8%));
+  border: 1px solid hsl(36 22% 28%);
+  box-shadow:
+    inset 0 0 0 1px hsl(28 12% 16%),
+    inset 0 1px 0 hsl(36 30% 32% / 0.35);
 }
 
-.project-glyph.is-live .glyph-cloud {
-  animation: glyph-float 3.4s ease-in-out infinite;
+.project-mark::before,
+.project-mark::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  border-color: hsl(36 42% 58% / 0.7);
+  border-style: solid;
 }
 
-.project-glyph.is-live .glyph-cloud-line {
-  animation: glyph-fade 3.4s ease-in-out infinite;
+.project-mark::before {
+  top: 3px;
+  left: 3px;
+  border-width: 1px 0 0 1px;
 }
 
-.project-glyph.is-live .glyph-wheel {
-  transform-origin: 24px 24px;
-  animation: glyph-spin 4s linear infinite;
+.project-mark::after {
+  right: 3px;
+  bottom: 3px;
+  border-width: 0 1px 1px 0;
 }
 
-.project-glyph.is-live .glyph-scan {
-  animation: glyph-scan 2.8s ease-in-out infinite;
+article:hover .project-mark,
+button:hover .project-mark {
+  border-color: hsl(36 36% 42%);
+  box-shadow:
+    inset 0 0 0 1px hsl(36 24% 24%),
+    inset 0 1px 0 hsl(38 48% 62% / 0.45);
 }
 
-.project-glyph.is-live .glyph-shackle {
-  transform-origin: 24px 22px;
-  animation: glyph-shackle 3.2s ease-in-out infinite;
+@media (min-width: 640px) {
+  .project-mark {
+    width: 72px;
+    height: 72px;
+  }
 }
 
-.project-glyph.is-live .glyph-pulse,
-.project-glyph.is-live .glyph-node {
-  animation: glyph-pulse 2.6s ease-in-out infinite;
+.project-glyph {
+  width: 48px;
+  height: 48px;
+  overflow: visible;
+  color: hsl(36 48% 66%);
 }
 
-.project-glyph.is-live .glyph-node-b { animation-delay: 0.35s; }
-.project-glyph.is-live .glyph-node-c { animation-delay: 0.7s; }
-.project-glyph.is-live .glyph-node-d { animation-delay: 1.05s; }
-
-.project-glyph.is-live .glyph-cursor {
-  animation: glyph-blink 1.2s steps(1) infinite;
-}
-
-@keyframes glyph-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-1.4px); }
-}
-
-@keyframes glyph-fade {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
-}
-
-@keyframes glyph-spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes glyph-scan {
-  0%, 100% { transform: translateY(-5px); opacity: 0.25; }
-  50% { transform: translateY(6px); opacity: 1; }
-}
-
-@keyframes glyph-shackle {
-  0%, 35%, 100% { transform: translateY(0); }
-  55%, 75% { transform: translateY(-1.6px); }
-}
-
-@keyframes glyph-pulse {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 1; }
-}
-
-@keyframes glyph-blink {
-  0%, 45% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+@media (min-width: 640px) {
+  .project-glyph {
+    width: 52px;
+    height: 52px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-glyph.is-live * {
-    animation: none !important;
-  }
   html {
     scroll-behavior: auto;
   }

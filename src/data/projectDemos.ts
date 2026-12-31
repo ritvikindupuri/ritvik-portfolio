@@ -218,11 +218,29 @@ export function demoForGithub(url?: string | null): ProjectDemo | undefined {
   return demosByGithub.get(key);
 }
 
-export function youtubeEmbedUrl(url: string): string | undefined {
-  const videoId = url.match(
-    /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^&\n?#]+)/,
+export function youtubeVideoId(url: string): string | undefined {
+  return url.match(
+    /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=)|youtube-nocookie\.com\/embed\/)([^&\n?#]+)/,
   )?.[1];
+}
+
+export function youtubeEmbedUrl(url: string): string | undefined {
+  const videoId = youtubeVideoId(url);
   if (!videoId) return undefined;
   const origin = typeof window !== "undefined" ? `&origin=${encodeURIComponent(window.location.origin)}` : "";
   return `https://www.youtube.com/embed/${videoId}?rel=0${origin}`;
+}
+
+export function youtubeNocookieEmbedUrl(url: string, autoplay = false): string | undefined {
+  const videoId = youtubeVideoId(url);
+  if (!videoId) return undefined;
+  const params = new URLSearchParams({ rel: "0" });
+  if (autoplay) params.set("autoplay", "1");
+  return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
+}
+
+export function youtubeThumbnailUrl(url: string): string | undefined {
+  const videoId = youtubeVideoId(url);
+  if (!videoId) return undefined;
+  return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 }

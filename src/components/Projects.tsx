@@ -1,6 +1,5 @@
 import purdueLogo from "@/assets/purdue-logo.svg";
 import { DemoPlayerModal } from "@/components/DemoPlayerModal";
-import { ProjectMark } from "@/components/ProjectMark";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SiteIcon } from "@/components/SiteIcon";
 import { StaggerContainer, StaggerItem } from "@/components/SectionReveal";
@@ -25,7 +24,6 @@ interface Project {
   description: string;
   display_order?: number;
   category?: string;
-  icon?: string;
 }
 
 interface SortableProjectProps {
@@ -47,72 +45,60 @@ const SortableProject = ({ project, onProjectClick, onWatchDemo }: SortableProje
     <motion.article
       whileHover={reduceMotion ? undefined : { y: -2 }}
       transition={{ duration: 0.2, ease }}
-      className="row-hover -mx-3 border-b border-border px-3 py-7 pb-10 last:border-b-0 sm:pb-7"
+      className="flex h-full flex-col border border-border bg-card/30 p-5 transition-colors duration-200 hover:border-primary/40 sm:p-6"
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <ProjectMark
-          title={project.title}
-          description={project.description}
-          category={project.category}
-          skills={project.skills}
-          github={project.github}
-          icon={project.icon}
-        />
-        <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-4">
-            <h3 className="font-serif text-2xl text-foreground">{project.title}</h3>
-            {project.type === "Purdue" ? <img src={purdueLogo} alt="Purdue University" className="h-7 w-7" /> : null}
-          </div>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {project.startMonth}
-            {project.endMonth ? ` to ${project.endMonth}` : ""}
-          </p>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            {displayDescription}
-            {shouldShowMore && !isExpanded ? "..." : ""}
-          </p>
-          {shouldShowMore ? (
-            <button
-              type="button"
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="mt-2 text-sm text-primary hover:underline"
-            >
-              {isExpanded ? "Show less" : "Read more"}
+      <div className="flex items-start justify-between gap-4">
+        <h3 className="font-serif text-2xl text-foreground">{project.title}</h3>
+        {project.type === "Purdue" ? <img src={purdueLogo} alt="Purdue University" className="h-7 w-7" /> : null}
+      </div>
+      <p className="mt-2 text-sm text-muted-foreground">
+        {project.startMonth}
+        {project.endMonth ? ` to ${project.endMonth}` : ""}
+      </p>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        {displayDescription}
+        {shouldShowMore && !isExpanded ? "..." : ""}
+      </p>
+      {shouldShowMore ? (
+        <button
+          type="button"
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="mt-2 self-start text-sm text-primary hover:underline"
+        >
+          {isExpanded ? "Show less" : "Read more"}
+        </button>
+      ) : null}
+      {project.skills.length > 0 ? (
+        <p className="mt-3 text-sm text-muted-foreground">{project.skills.join(" · ")}</p>
+      ) : null}
+      {(demo || project.github || docUrl) && (
+        <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-4 text-sm">
+          {demo ? (
+            <button type="button" onClick={() => onWatchDemo(project, demo)} className="text-link">
+              <SiteIcon icon={Play} brass />
+              Watch demo
             </button>
           ) : null}
-          {project.skills.length > 0 ? (
-            <p className="mt-3 text-sm text-muted-foreground">{project.skills.join(" · ")}</p>
+          {project.github ? (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => onProjectClick(project.title, project.github)}
+              className="text-link"
+            >
+              <SiteIcon icon={Github} brass />
+              Source
+            </a>
           ) : null}
-          {(demo || project.github || docUrl) && (
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {demo ? (
-                <button type="button" onClick={() => onWatchDemo(project, demo)} className="text-link">
-                  <SiteIcon icon={Play} brass />
-                  Watch demo
-                </button>
-              ) : null}
-              {project.github ? (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => onProjectClick(project.title, project.github)}
-                  className="text-link"
-                >
-                  <SiteIcon icon={Github} brass />
-                  Source
-                </a>
-              ) : null}
-              {docUrl ? (
-                <a href={docUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-                  <SiteIcon icon={FileText} brass />
-                  Documentation
-                </a>
-              ) : null}
-            </div>
-          )}
+          {docUrl ? (
+            <a href={docUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+              <SiteIcon icon={FileText} brass />
+              Documentation
+            </a>
+          ) : null}
         </div>
-      </div>
+      )}
     </motion.article>
   );
 };
@@ -171,7 +157,6 @@ export const Projects = () => {
           description: project.description,
           display_order: project.display_order || 0,
           category: project.category || "security",
-          icon: (project as { icon?: string | null }).icon || undefined,
         };
 
         const rawCategory = (project.category || "security").toLowerCase().trim();
@@ -218,11 +203,11 @@ export const Projects = () => {
                   {projects[category.id].filter((project) => project.id).length === 0 ? (
                     <p className="py-8 text-sm text-muted-foreground">No projects in this category yet.</p>
                   ) : (
-                    <StaggerContainer>
+                    <StaggerContainer className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
                       {projects[category.id]
                         .filter((project) => project.id)
                         .map((project) => (
-                          <StaggerItem key={project.id}>
+                          <StaggerItem key={project.id} className="h-full">
                             <SortableProject
                               project={project}
                               onProjectClick={trackProjectClick}

@@ -1,33 +1,12 @@
-import purdueLogo from "@/assets/purdue-logo.svg";
 import { FloatingSkillsKeyboard } from "@/components/FloatingSkillsKeyboard";
 import { SiteIcon } from "@/components/SiteIcon";
-import { supabase } from "@/integrations/supabase/client";
 import { motion, useReducedMotion } from "framer-motion";
 import { FileDown, FolderKanban, Github, Linkedin } from "lucide-react";
-import { useEffect, useState } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export const Hero = () => {
   const reduceMotion = useReducedMotion();
-  const [profileImage, setProfileImage] = useState("");
-
-  useEffect(() => {
-    const fetchProfileImage = async () => {
-      const { data } = await supabase
-        .from("profiles")
-        .select("profile_image_url")
-        .not("profile_image_url", "is", null)
-        .limit(1)
-        .maybeSingle();
-
-      if (data?.profile_image_url) {
-        setProfileImage(data.profile_image_url);
-      }
-    };
-
-    fetchProfileImage();
-  }, []);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
@@ -72,24 +51,6 @@ export const Hero = () => {
             initial={reduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.42, delay: reduceMotion ? 0 : 0.22, ease }}
-            className="mt-7 flex items-center gap-3"
-          >
-            {profileImage ? (
-              <img
-                src={profileImage}
-                alt="Ritvik Indupuri"
-                className="h-12 w-12 rounded-full border border-border object-cover"
-              />
-            ) : null}
-            <p className="text-sm leading-relaxed text-foreground">
-              Currently Intelligence Intern at <span className="text-primary">CrowdStrike</span>
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.42, delay: reduceMotion ? 0 : 0.28, ease }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
             <button
@@ -114,12 +75,8 @@ export const Hero = () => {
             initial={reduceMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.4, delay: reduceMotion ? 0 : 0.34, ease }}
-            className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground"
+            className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground"
           >
-            <span className="inline-flex items-center gap-2">
-              <img src={purdueLogo} alt="" className="h-6 w-6" />
-              Purdue University, 2024 to 2028
-            </span>
             <a href="https://github.com/ritvikindupuri" target="_blank" rel="noopener noreferrer" className="text-link">
               <SiteIcon icon={Github} brass />
               GitHub
