@@ -1,9 +1,12 @@
-project_id = "nvgfgoykyeouwrksszpb"
+project_id = "zipnokgishmmbuazegye"
 
 [functions.send-contact-email]
 verify_jwt = false
 
 [functions.portfolio-chatbot]
+verify_jwt = false
+
+[functions.log-visitor-activity]
 verify_jwt = false
 
 [functions.generate-embeddings]
@@ -12,34 +15,13 @@ verify_jwt = false
 [functions.index-github-content]
 verify_jwt = false
 
-[functions.log-auth-attempt]
-verify_jwt = false
-
-[functions.geolocate-ip]
-verify_jwt = false
-
-[functions.get-mapbox-token]
-verify_jwt = false
-
 [functions.send-visitor-alert]
 verify_jwt = false
 
-[functions.send-threat-alert]
+[functions.send-recruiter-alert]
 verify_jwt = false
 
 [functions.weekly-digest]
-verify_jwt = false
-
-[functions.analyze-security]
-verify_jwt = false
-
-[functions.send-password-reminder]
-verify_jwt = false
-
-[functions.send-geo-block-alert]
-verify_jwt = false
-
-[functions.send-recruiter-alert]
 verify_jwt = false
 
 [functions.cleanup-expired-blocks]
@@ -48,5 +30,5 @@ verify_jwt = false
 [functions.on-project-change]
 verify_jwt = false
 
-[functions.generate-cert-description]
+[functions.send-rate-limit-alert]
 verify_jwt = false

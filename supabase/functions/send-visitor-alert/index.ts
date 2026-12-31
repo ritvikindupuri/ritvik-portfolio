@@ -73,7 +73,7 @@ const handler = async (req: Request): Promise<Response> => {
   try {
     // Check rate limit
     const clientIP = getClientIP(req);
-    const rateLimit = checkRateLimit(clientIP, RATE_LIMIT_CONFIGS['visitor-alert']);
+    const rateLimit = await checkRateLimit(clientIP, RATE_LIMIT_CONFIGS['visitor-alert']);
     await logRateLimitEvent(clientIP, 'visitor-alert', rateLimit.allowed, rateLimit.remaining, req);
     
     if (!rateLimit.allowed) {

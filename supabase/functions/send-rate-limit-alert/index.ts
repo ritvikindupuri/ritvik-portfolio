@@ -233,6 +233,7 @@ function buildAlertEmail(data: RateLimitAlertRequest): string {
 const handler = async (req: Request): Promise<Response> => {
   const origin = req.headers.get('origin');
   const corsHeaders = getCorsHeaders(origin);
+  const { requireCronSecret } = await import("../_shared/auth.ts");
 
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
@@ -245,6 +246,9 @@ const handler = async (req: Request): Promise<Response> => {
       { status: 405, headers: corsHeaders }
     );
   }
+
+  const unauthorized = await requireCronSecret(req);
+  if (unauthorized) return unauthorized;
 
   try {
     const data: RateLimitAlertRequest = await req.json();

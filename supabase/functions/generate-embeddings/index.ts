@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { cronSecretHeaders, requireCronSecret } from "../_shared/auth.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -73,9 +74,7 @@ async function triggerGitHubIndexing(supabaseUrl: string, githubUrl: string, sou
     
     const response = await fetch(`${supabaseUrl}/functions/v1/index-github-content`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: await cronSecretHeaders(),
       body: JSON.stringify({
         github_url: githubUrl,
         source_type: sourceType,
@@ -123,6 +122,9 @@ Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
+
+  const unauthorized = await requireCronSecret(req);
+  if (unauthorized) return unauthorized;
 
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;

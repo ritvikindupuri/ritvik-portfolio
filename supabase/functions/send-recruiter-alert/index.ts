@@ -1,13 +1,18 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import {
+  getCorsHeaders,
+  handleCorsPreFlight,
+  getClientIP,
+  checkRateLimit,
+  rateLimitExceededResponse,
+  logRateLimitEvent,
+  RATE_LIMIT_CONFIGS,
+} from "../_shared/cors-rate-limit.ts";
+import { ALERT_WEBHOOK_URL, postAlertWebhook } from "../_shared/alert-webhook.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
 
 interface RecruiterAlertRequest {
   session_id: string;
@@ -66,11 +71,20 @@ function getSignalStrength(value: number, maxValue: number): string {
 }
 
 const handler = async (req: Request): Promise<Response> => {
-  if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
-  }
+  const preflight = handleCorsPreFlight(req);
+  if (preflight) return preflight;
+
+  const origin = req.headers.get("origin");
+  const corsHeaders = getCorsHeaders(origin);
 
   try {
+    const clientIP = getClientIP(req);
+    const rateLimit = await checkRateLimit(clientIP, RATE_LIMIT_CONFIGS["recruiter-alert"]);
+    await logRateLimitEvent(clientIP, "recruiter-alert", rateLimit.allowed, rateLimit.remaining, req);
+    if (!rateLimit.allowed) {
+      return rateLimitExceededResponse(origin, rateLimit.resetIn);
+    }
+
     const { 
       session_id, 
       recruiter_score, 
@@ -85,17 +99,37 @@ const handler = async (req: Request): Promise<Response> => {
       is_high_confidence = false
     }: RecruiterAlertRequest = await req.json();
 
-    // Get actual IP from request headers
-    const forwardedFor = req.headers.get("x-forwarded-for");
-    const realIp = req.headers.get("x-real-ip");
-    const cfConnectingIp = req.headers.get("cf-connecting-ip");
-    const ipAddress = forwardedFor?.split(',')[0]?.trim() || realIp || cfConnectingIp || "unknown";
+    const ipAddress = clientIP;
 
     console.log("Sending recruiter alert for session:", session_id, "Score:", recruiter_score);
 
     // Get location from IP
     const location = await getLocationFromIP(ipAddress);
     const locationStr = location ? `${location.city}, ${location.country}` : 'Unknown Location';
+
+    if (ALERT_WEBHOOK_URL) {
+      await postAlertWebhook("recruiter_alert", {
+        session_id,
+        ip_address: ipAddress,
+        location: location ? { city: location.city, country: location.country } : null,
+        location_label: locationStr,
+        recruiter_score,
+        is_high_confidence,
+        has_contact_intent,
+        contact_clicks,
+        resume_views,
+        resume_downloads,
+        session_duration_minutes,
+        sections_viewed,
+        chatbot_queries: chatbot_queries || [],
+        activities: (activities || []).map(a => ({ type: a.type, data: a.data ?? null, timestamp: a.timestamp })),
+        subject: `${is_high_confidence ? 'HIGH CONFIDENCE' : 'Likely'} Recruiter Detected (Score: ${recruiter_score})${has_contact_intent ? ' - Contact Intent' : ''} - ${locationStr}`,
+      });
+      return new Response(JSON.stringify({ success: true, delivery: "webhook" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
 
     if (!RESEND_API_KEY) {
       throw new Error("RESEND_API_KEY is not configured");

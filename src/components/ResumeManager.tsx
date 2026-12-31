@@ -43,11 +43,21 @@ export const ResumeManager = () => {
 
   const trackResumeEvent = async (eventType: "view" | "download") => {
     try {
-      await supabase.from("resume_analytics").insert({
-        event_type: eventType,
-        user_agent: navigator.userAgent,
-        referrer: document.referrer || null,
+      const { error } = await supabase.functions.invoke("log-visitor-activity", {
+        body: {
+          kind: "resume_analytics",
+          event_type: eventType,
+          user_agent: navigator.userAgent,
+          referrer: document.referrer || null,
+        },
       });
+      if (error) {
+        await supabase.from("resume_analytics").insert({
+          event_type: eventType,
+          user_agent: navigator.userAgent,
+          referrer: document.referrer || null,
+        });
+      }
     } catch (error) {
       console.error("Failed to track resume event:", error);
     }

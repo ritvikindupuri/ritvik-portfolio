@@ -25,6 +25,7 @@ import "prismjs/components/prism-markdown";
 // Initialize mermaid with the warm charcoal portfolio palette
 mermaid.initialize({
   startOnLoad: false,
+  securityLevel: 'strict',
   theme: 'dark',
   themeVariables: {
     primaryColor: '#c1a067',
