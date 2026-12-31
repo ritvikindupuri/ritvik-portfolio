@@ -95,10 +95,10 @@ export function Loop({
       transition={
         looping
           ? {
-              duration: hover ? 2.2 : 3.1,
+              duration: hover ? 2.45 : 3.35,
               times,
               repeat: Infinity,
-              repeatDelay: hover ? 0.45 : 0.75,
+              repeatDelay: hover ? 0.4 : 0.55,
               ease: "easeInOut",
             }
           : { duration: 0 }
