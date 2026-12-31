@@ -6,12 +6,11 @@ export const ProjectGlyph = ({
   name,
   play,
   hover,
-  idle,
 }: IconMotion & { name: ProjectIconId }) => {
   const Icon = PROJECT_ICON_ART[name] ?? ShieldFallbackIcon;
   return (
     <span data-icon={name} className="contents">
-      <Icon play={play} hover={hover} idle={idle} />
+      <Icon play={play} hover={hover} />
     </span>
   );
 };

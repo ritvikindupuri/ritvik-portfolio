@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 export type IconMotion = {
   play: boolean;
   hover: boolean;
-  idle: number;
 };
 
 export const ink = {
@@ -44,7 +43,6 @@ export function DrawPath({
 export function Beat({
   play,
   hover,
-  idle,
   hoverMotion,
   idleMotion,
   children,
@@ -54,13 +52,21 @@ export function Beat({
   children: ReactNode;
 }) {
   const reduce = useIconReduce();
-  const active = play && !reduce && (hover || idle > 0);
+  const looping = play && !reduce;
   return (
     <motion.g
-      key={hover ? `hover-${idle}` : `idle-${idle}`}
       initial={false}
-      animate={active ? (hover ? hoverMotion : idleMotion) : undefined}
-      transition={{ duration: hover ? 0.42 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+      animate={looping ? (hover ? hoverMotion : idleMotion) : undefined}
+      transition={
+        looping
+          ? {
+              duration: hover ? 1.7 : 2.35,
+              repeat: Infinity,
+              repeatDelay: hover ? 0.5 : 0.9,
+              ease: "easeInOut",
+            }
+          : { duration: 0 }
+      }
     >
       {children}
     </motion.g>

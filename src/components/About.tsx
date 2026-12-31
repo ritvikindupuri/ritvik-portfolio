@@ -11,7 +11,7 @@ export const About = () => {
   const [profileImage, setProfileImage] = useState<string>("");
   const reduceMotion = useReducedMotion();
   const aboutText =
-    "I'm a cybersecurity student at Purdue University, and I learn by building: hardening containers and Kubernetes clusters, writing IAM and admission controls, building and evaluating controls for AI agents, and automating security workflows. My first focus is cloud security and container security, and I want to do that work at a cybersecurity firm, on the cloud and container platforms companies run in production.";
+    "I'm Ritvik Indupuri, a cybersecurity student at Purdue University, and I learn by building: hardening containers and Kubernetes clusters, writing IAM and admission controls, building and evaluating controls for AI agents, and automating security workflows. My first focus is cloud security and container security, and I want to do that work at a cybersecurity firm, on the cloud and container platforms companies run in production.";
   const interests = [
     {
       icon: Cloud,
@@ -71,7 +71,7 @@ export const About = () => {
                 </div>
               )}
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">Cybersecurity, Purdue University, 2028</p>
+            <p className="mt-3 text-sm text-muted-foreground">B.S. in Cybersecurity · Purdue University · May 2028</p>
           </motion.div>
 
           <motion.div

@@ -11,12 +11,11 @@ function Frame({ children }: { children: ReactNode }) {
 export function FalcoTriageIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M10 30c0-8 5-14 14-14s14 6 14 14" />
-      <DrawPath play={props.play} delay={0.08} d="M16 30h16" />
-      <DrawPath play={props.play} delay={0.12} d="M24 16V10" />
-      <Beat {...props} hoverMotion={{ y: [0, -2, 0] }} idleMotion={{ rotate: [0, -8, 0] }}>
-        <path d="M20 34h8l-1.5 5h-5Z" {...ink} />
-        <circle cx="24" cy="30" r="1.4" fill="currentColor" />
+      <DrawPath play={props.play} d="M24 10 38 36H10Z" />
+      <DrawPath play={props.play} delay={0.08} d="M24 20v8" />
+      <Beat {...props} hoverMotion={{ scale: [1, 1.1, 1] }} idleMotion={{ y: [0, -1.5, 0] }}>
+        <circle cx="24" cy="32" r="1.4" fill="currentColor" />
+        <path d="M30 30.5 33 33.5 39 26.5" {...ink} />
       </Beat>
     </Frame>
   );
@@ -38,11 +37,11 @@ export function GlyphBreakerIcon(props: IconProps) {
 export function ContainerLabIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M10 16 24 10l14 6v16l-14 6-14-6Z" />
-      <DrawPath play={props.play} delay={0.08} d="M10 16l14 6 14-6M24 22v16" />
-      <Beat {...props} hoverMotion={{ x: [0, 2, 0] }} idleMotion={{ y: [0, -1.5, 0] }}>
-        <path d="M16 28h6" {...ink} />
-        <path d="M28 26.5 31.5 29 28 31.5" {...ink} />
+      <DrawPath play={props.play} d="M11 15 24 9l13 6v16l-13 6-13-6Z" />
+      <DrawPath play={props.play} delay={0.08} d="M11 15l13 6 13-6" />
+      <Beat {...props} hoverMotion={{ y: [0, -3, 0] }} idleMotion={{ y: [0, -2, 0] }}>
+        <path d="M24 34V22" {...ink} />
+        <path d="M20.5 25.5 24 22l3.5 3.5" {...ink} />
       </Beat>
     </Frame>
   );
@@ -51,11 +50,10 @@ export function ContainerLabIcon(props: IconProps) {
 export function ContainmentIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M11 13h26v22H11Z" />
-      <DrawPath play={props.play} delay={0.08} d="M28 13v22" />
-      <Beat {...props} hoverMotion={{ x: [0, 3, 0, 0] }} idleMotion={{ x: [0, 2, 0] }}>
-        <path d="M15 24h9" {...ink} />
-        <path d="M21 21.2 24.5 24 21 26.8" {...ink} />
+      <DrawPath play={props.play} d="M10 15 20 24 10 33" />
+      <DrawPath play={props.play} delay={0.08} d="M34 12v24" />
+      <Beat {...props} hoverMotion={{ x: [0, 3, 0] }} idleMotion={{ x: [0, 2, 0] }}>
+        <path d="M22 24h8" {...ink} />
       </Beat>
     </Frame>
   );
@@ -64,10 +62,10 @@ export function ContainmentIcon(props: IconProps) {
 export function CloudPilotIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M12 26h22a5.2 5.2 0 0 0 .2-10.4 7.4 7.4 0 0 0-14.2-1.5A4.8 4.8 0 0 0 12 26Z" />
-      <Beat {...props} hoverMotion={{ x: [0, 3, 0] }} idleMotion={{ x: [0, 2, 0] }}>
-        <path d="M14 35h16" {...ink} />
-        <path d="M26 31.5 31.5 35 26 38.5" {...ink} />
+      <DrawPath play={props.play} d="M11 24h22a5 5 0 0 0 .2-10 7.2 7.2 0 0 0-13.8-1.4A4.6 4.6 0 0 0 11 24Z" />
+      <Beat {...props} hoverMotion={{ scale: [1, 1.12, 1] }} idleMotion={{ y: [0, -1.5, 0] }}>
+        <circle cx="30" cy="32" r="5.5" {...ink} />
+        <path d="M34 36 39 41" {...ink} />
       </Beat>
     </Frame>
   );
@@ -89,12 +87,11 @@ export function ThreatLensIcon(props: IconProps) {
 export function BlastlineIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M12 22h22a5 5 0 0 0 .2-10 7.2 7.2 0 0 0-13.8-1.4A4.6 4.6 0 0 0 12 22Z" />
-      <Beat {...props} hoverMotion={{ scale: [1, 1.12, 1] }} idleMotion={{ y: [0, 1.5, 0] }}>
-        <path d="M24 26v5" {...ink} />
-        <path d="M18 28.5 15 34" {...ink} />
-        <path d="M30 28.5 33 34" {...ink} />
-        <path d="M20 36.5 24 33l4 3.5" {...ink} />
+      <DrawPath play={props.play} d="M12 18h20a4.6 4.6 0 0 0 .2-9.2 6.6 6.6 0 0 0-12.6-1.2A4.2 4.2 0 0 0 12 18Z" />
+      <circle cx="24" cy="23.5" r="1.5" fill="currentColor" />
+      <Beat {...props} hoverMotion={{ scale: [1, 1.16, 1] }} idleMotion={{ scale: [1, 1.1, 1] }}>
+        <path d="M16 29c2.4-3.4 13.6-3.4 16 0" {...ink} />
+        <path d="M11 37c4-6.2 22-6.2 26 0" {...ink} />
       </Beat>
     </Frame>
   );
@@ -139,11 +136,11 @@ export function CloudStrikeIcon(props: IconProps) {
 export function BuildBreakerIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M12 30 24 24l12 6-12 6Z" />
-      <DrawPath play={props.play} delay={0.06} d="M12 23 24 17l12 6-12 6Z" />
-      <Beat {...props} hoverMotion={{ y: [0, -2, 1, 0] }} idleMotion={{ rotate: [0, -4, 0] }}>
-        <path d="M12 16 24 10l12 6-12 6Z" {...ink} />
-        <path d="M22 12.5 26 16" {...ink} />
+      <DrawPath play={props.play} d="M10 14h18v22H10Z" />
+      <DrawPath play={props.play} delay={0.06} d="M14 20h10M14 26h7" />
+      <Beat {...props} hoverMotion={{ x: [0, 3, 0] }} idleMotion={{ x: [0, 2, 0] }}>
+        <path d="M28 30h10" {...ink} />
+        <path d="M34.5 26.8 39 30l-4.5 3.2" {...ink} />
       </Beat>
     </Frame>
   );
@@ -168,11 +165,11 @@ export function OriginTraceIcon(props: IconProps) {
 export function ShellReachIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M11 14h26v22H11Z" />
-      <DrawPath play={props.play} delay={0.06} d="M11 19h26" />
-      <Beat {...props} hoverMotion={{ x: [0, 4, 2, 0] }} idleMotion={{ x: [0, 2, 0] }}>
-        <path d="M16 28h12" {...ink} />
-        <path d="M25 25.5 29 28l-4 2.5" {...ink} />
+      <DrawPath play={props.play} d="M9 15 18 24 9 33" />
+      <DrawPath play={props.play} delay={0.08} d="M20 33h7" />
+      <Beat {...props} hoverMotion={{ x: [0, 3, 0] }} idleMotion={{ x: [0, 2, 0] }}>
+        <path d="M22 18h14" {...ink} />
+        <path d="M32 14.5 37.5 18 32 21.5" {...ink} />
       </Beat>
     </Frame>
   );
@@ -208,11 +205,12 @@ export function WiresharkMcpIcon(props: IconProps) {
 export function AgentStrikeIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M24 10v6M24 32v6M10 24h6M32 24h6" />
-      <circle cx="24" cy="24" r="7" {...ink} />
-      <Beat {...props} hoverMotion={{ scale: [1, 1.2, 1] }} idleMotion={{ rotate: [0, 20, 0] }}>
-        <circle cx="24" cy="24" r="2" fill="currentColor" />
-        <path d="M30 16 34 12" {...ink} />
+      <DrawPath play={props.play} d="M24 14v-4" />
+      <circle cx="22" cy="24" r="9" {...ink} />
+      <Beat {...props} hoverMotion={{ rotate: [0, -12, 0] }} idleMotion={{ x: [0, 1.5, 0] }}>
+        <circle cx="19" cy="23" r="1.2" fill="currentColor" />
+        <circle cx="25" cy="23" r="1.2" fill="currentColor" />
+        <path d="M31 16 38 30" {...ink} />
       </Beat>
     </Frame>
   );
@@ -335,12 +333,11 @@ export function TraceveilIcon(props: IconProps) {
 export function LiveCveIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M11 15h22v20H11Z" />
-      <DrawPath play={props.play} delay={0.06} d="M11 21h22" />
-      <DrawPath play={props.play} delay={0.1} d="M16 28h8" />
-      <Beat {...props} hoverMotion={{ scale: [1, 1.2, 1] }} idleMotion={{ opacity: [1, 0.4, 1] }}>
-        <circle cx="30" cy="28" r="3" {...ink} />
-        <path d="M30 26.4v3.2M28.4 28h3.2" {...ink} />
+      <DrawPath play={props.play} d="M10 14h22v22H10Z" />
+      <DrawPath play={props.play} delay={0.06} d="M10 20h22" />
+      <Beat {...props} hoverMotion={{ scale: [1, 1.12, 1] }} idleMotion={{ y: [0, -1.5, 0] }}>
+        <path d="M18 25.5 26 30l-8 4.5Z" {...ink} />
+        <path d="M34 16 38 20 34 24 30 20Z" {...ink} />
       </Beat>
     </Frame>
   );
@@ -349,11 +346,11 @@ export function LiveCveIcon(props: IconProps) {
 export function ResilienceOpsIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M10 18h10v12H10ZM28 18h10v12H28Z" />
-      <Beat {...props} hoverMotion={{ rotate: [0, -25, 0] }} idleMotion={{ rotate: [0, 12, 0] }}>
-        <path d="M20 24h8" {...ink} />
-        <path d="M25 21.2 28.4 24 25 26.8" {...ink} />
-        <path d="M30 14a8 8 0 0 1 2 8" {...ink} />
+      <DrawPath play={props.play} d="M12 16h24v18H12Z" />
+      <DrawPath play={props.play} delay={0.08} d="M18 25h5l2-4 3 8 2-4h4" />
+      <Beat {...props} hoverMotion={{ rotate: [0, 18, 0] }} idleMotion={{ rotate: [0, 12, 0] }}>
+        <path d="M32 12a8 8 0 1 1-3 1.2" {...ink} />
+        <path d="M32 12v4h-4" {...ink} />
       </Beat>
     </Frame>
   );
@@ -400,11 +397,11 @@ export function PatchGapIcon(props: IconProps) {
 export function CoreOpsIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M11 12h26v24H11Z" />
-      <DrawPath play={props.play} delay={0.06} d="M11 18h26" />
-      <circle cx="15" cy="15" r="0.9" fill="currentColor" />
-      <Beat {...props} hoverMotion={{ scaleY: [1, 1.2, 1] }} idleMotion={{ x: [0, 1.5, 0] }}>
-        <path d="M15 28h5l2.5-6 4 12 2.5-6H33" {...ink} />
+      <DrawPath play={props.play} d="M8 15h15v18H8Z" />
+      <DrawPath play={props.play} delay={0.08} d="M31 11v26" />
+      <Beat {...props} hoverMotion={{ x: [0, -2.5, 0] }} idleMotion={{ x: [0, -1.5, 0] }}>
+        <path d="M35 24h6" {...ink} />
+        <path d="M38.2 21.2 41.5 24l-3.3 2.8" {...ink} />
       </Beat>
     </Frame>
   );
@@ -413,13 +410,12 @@ export function CoreOpsIcon(props: IconProps) {
 export function ForkGuardIcon(props: IconProps) {
   return (
     <Frame>
-      <DrawPath play={props.play} d="M15 11v8c0 4 3 6 9 6" />
-      <DrawPath play={props.play} delay={0.06} d="M33 11v8c0 4-3 6-9 6v5" />
-      <circle cx="15" cy="11" r="2.3" {...ink} />
-      <circle cx="33" cy="11" r="2.3" {...ink} />
-      <circle cx="24" cy="26" r="2.3" {...ink} />
-      <Beat {...props} hoverMotion={{ y: [0, 2, 0] }} idleMotion={{ scale: [1, 1.06, 1] }}>
-        <path d="M24 30 32 33v4.2c0 3-2.4 5-8 6.6-5.6-1.6-8-3.6-8-6.6V33Z" {...ink} />
+      <DrawPath play={props.play} d="M10 12h28v26H10Z" />
+      <Beat {...props} hoverMotion={{ scale: [1, 1.14, 1] }} idleMotion={{ scale: [1, 1.08, 1] }}>
+        <path d="M24 18v5M24 29v5" {...ink} />
+        <path d="M17 25h5M26 25h5" {...ink} />
+        <path d="M19.5 20.5 22 23M28.5 20.5 26 23" {...ink} />
+        <circle cx="24" cy="25" r="2" {...ink} />
       </Beat>
     </Frame>
   );
@@ -620,6 +616,60 @@ export function ContainerFallbackIcon(props: IconProps) {
   );
 }
 
+export function LumeIcon(props: IconProps) {
+  return (
+    <Frame>
+      <DrawPath play={props.play} d="M11 9h16l6 6v24H11Z" />
+      <DrawPath play={props.play} delay={0.06} d="M27 9v6h6" />
+      <DrawPath play={props.play} delay={0.1} d="M16 22h12M16 27h8" />
+      <Beat {...props} hoverMotion={{ y: [0, 5, 0] }} idleMotion={{ y: [0, 3.5, 0] }}>
+        <path d="M14 31h18" {...ink} />
+        <circle cx="32" cy="34" r="4.2" {...ink} />
+        <path d="M35 37 39 41" {...ink} />
+      </Beat>
+    </Frame>
+  );
+}
+
+export function McpAuditorIcon(props: IconProps) {
+  return (
+    <Frame>
+      <DrawPath play={props.play} d="M8 16h14v16H8Z" />
+      <DrawPath play={props.play} delay={0.08} d="M26 16h14v16H26Z" />
+      <Beat {...props} hoverMotion={{ x: [0, 2, 0] }} idleMotion={{ y: [0, -1.5, 0] }}>
+        <path d="M12 24h6" {...ink} />
+        <path d="M30 21.5 36 27.5M36 21.5 30 27.5" {...ink} />
+      </Beat>
+    </Frame>
+  );
+}
+
+export function AwsIrPackIcon(props: IconProps) {
+  return (
+    <Frame>
+      <DrawPath play={props.play} d="M10 22h20a4.6 4.6 0 0 0 .2-9.2 6.6 6.6 0 0 0-12.6-1.2A4.2 4.2 0 0 0 10 22Z" />
+      <DrawPath play={props.play} delay={0.08} d="M14 28h16v10H14Z" />
+      <Beat {...props} hoverMotion={{ y: [0, -2, 0] }} idleMotion={{ y: [0, -1.5, 0] }}>
+        <path d="M18 32h8M18 35h5" {...ink} />
+        <path d="M32 14v4" {...ink} />
+        <circle cx="32" cy="21" r="1.2" fill="currentColor" />
+      </Beat>
+    </Frame>
+  );
+}
+
+export function ToolFallbackIcon(props: IconProps) {
+  return (
+    <Frame>
+      <DrawPath play={props.play} d="M16 30 30 16" />
+      <DrawPath play={props.play} delay={0.08} d="M28 12h6v6" />
+      <Beat {...props} hoverMotion={{ rotate: [0, 12, 0] }} idleMotion={{ rotate: [0, 8, 0] }}>
+        <path d="M14 32h6v4h-6Z" {...ink} />
+      </Beat>
+    </Frame>
+  );
+}
+
 export function AgentFallbackIcon(props: IconProps) {
   return (
     <Frame>
@@ -677,6 +727,10 @@ export const PROJECT_ICON_ART: Record<ProjectIconId, (props: IconProps) => React
   aegis: AegisIcon,
   aether: AetherIcon,
   chaff: ChaffIcon,
+  lume: LumeIcon,
+  "mcp-auditor": McpAuditorIcon,
+  "aws-ir-pack": AwsIrPackIcon,
+  tool: ToolFallbackIcon,
   shield: ShieldFallbackIcon,
   network: NetworkFallbackIcon,
   cloud: CloudFallbackIcon,

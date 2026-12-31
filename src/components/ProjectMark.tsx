@@ -8,7 +8,6 @@ export const ProjectMark = (props: ProjectIconInput & { title: string }) => {
   const reduce = Boolean(useReducedMotion());
   const [play, setPlay] = useState(false);
   const [hover, setHover] = useState(false);
-  const [idle, setIdle] = useState(0);
   const icon = resolveProjectIcon(props);
 
   useEffect(() => {
@@ -20,7 +19,7 @@ export const ProjectMark = (props: ProjectIconInput & { title: string }) => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setPlay(true);
+        setPlay(entry.isIntersecting);
       },
       { threshold: 0.4 },
     );
@@ -42,15 +41,9 @@ export const ProjectMark = (props: ProjectIconInput & { title: string }) => {
     };
   }, [reduce]);
 
-  useEffect(() => {
-    if (!play || reduce) return;
-    const timer = window.setInterval(() => setIdle((value) => value + 1), 4200);
-    return () => window.clearInterval(timer);
-  }, [play, reduce]);
-
   return (
     <div ref={ref} className="project-mark">
-      <ProjectGlyph key={play ? "play" : "static"} name={icon} play={play && !reduce} hover={hover} idle={idle} />
+      <ProjectGlyph key={play ? "play" : "static"} name={icon} play={play && !reduce} hover={hover} />
     </div>
   );
 };

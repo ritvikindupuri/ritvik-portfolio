@@ -44,6 +44,10 @@ export const PROJECT_ICON_IDS = [
   "aegis",
   "aether",
   "chaff",
+  "lume",
+  "mcp-auditor",
+  "aws-ir-pack",
+  "tool",
   "shield",
   "network",
   "cloud",
@@ -133,6 +137,16 @@ export const PROJECT_ICON_REGISTRY: Record<string, ProjectIconId> = {
   "falcon-intelligence": "aether",
   aether: "aether",
   chaff: "chaff",
+  "lume---skill-detection": "lume",
+  lumeskilldetection: "lume",
+  mcppackageimpersonationauditor: "mcp-auditor",
+  awsirpack: "aws-ir-pack",
+  awsirpackguarddutycloudtrailincidentresponse: "aws-ir-pack",
+};
+
+const TOOL_FALLBACK: Record<string, ProjectIconId> = {
+  "mcp registry": "agent",
+  "claude skill": "tool",
 };
 
 function isIconId(value: string): value is ProjectIconId {
@@ -166,5 +180,8 @@ export function resolveProjectIcon(input: ProjectIconInput): ProjectIconId {
 
   const category = normalizeProjectCategory(input.category);
   if (category) return CATEGORY_FALLBACK[category];
+  const toolCategory = input.category?.trim().toLowerCase() || "";
+  if (toolCategory && TOOL_FALLBACK[toolCategory]) return TOOL_FALLBACK[toolCategory];
+  if (toolCategory) return "tool";
   return "shield";
 }
