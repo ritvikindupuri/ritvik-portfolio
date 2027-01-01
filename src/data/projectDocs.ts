@@ -3,6 +3,7 @@
  * Paths are served from public/docs on Cloudflare Pages.
  */
 const docsByGithub: Record<string, string> = {
+  "https://github.com/ritvikindupuri/Mantis": "/docs/mantis.pdf",
   "https://github.com/ritvikindupuri/PatchGap": "/docs/patchgap.pdf",
   "https://github.com/ritvikindupuri/AgentStrike": "/docs/agentstrike.pdf",
   "https://github.com/ritvikindupuri/AgentPot": "/docs/agentpot.pdf",
